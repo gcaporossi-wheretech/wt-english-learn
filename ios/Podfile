@@ -1,0 +1,7 @@
+platform :ios, '26.4'
+
+target 'EnglishTutor' do
+  use_frameworks!
+  # Azure Speech: riconoscimento continuo e Pronunciation Assessment (con prosodia, en-US)
+  pod 'MicrosoftCognitiveServicesSpeech-iOS', '~> 1.52'
+end

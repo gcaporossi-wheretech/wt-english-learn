@@ -1,0 +1,61 @@
+# Compila l'app iOS su un runner macOS: serve a trovare gli errori di compilazione senza un Mac.
+# Non firma e non carica nulla: build per il simulatore, senza certificati.
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios-build.yml"]
+  pull_request:
+    paths: ["ios/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Genera il progetto
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          pod install
+
+      - name: Compila per il simulatore
+        run: |
+          xcodebuild build \
+            -workspace EnglishTutor.xcworkspace \
+            -scheme EnglishTutor \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            > build.log 2>&1 || FAILED=1
+          # Nel log del job solo errori ed esito; il log completo è nell'artifact.
+          grep -E "error:|\*\* BUILD" build.log | sort -u | head -200 || true
+          exit ${FAILED:-0}
+
+      - name: Log completo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ios/build.log
+          retention-days: 7

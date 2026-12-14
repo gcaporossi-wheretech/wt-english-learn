@@ -1,0 +1,74 @@
+# App iOS (SwiftUI + CarPlay)
+
+Il prodotto è l'app nativa: conversazione a mani libere con il tutor, anche in auto con CarPlay. Usa lo stesso proxy su App Runner della PWA (`backend/`), che resta il banco di prova.
+
+## Cosa c'è
+
+| Cartella | Contenuto |
+|---|---|
+| `EnglishTutor/App` | Entry point, `ConversationEngine` (stati, turni, barge-in, salvataggio), configurazione |
+| `EnglishTutor/Speech` | Azure Speech: riconoscimento continuo, Pronunciation Assessment non scriptato con prosodia, fine turno dopo 1,2 s di silenzio |
+| `EnglishTutor/Tutor` | Client del proxy (SSE, TTS, attualità, token Azure), divisione in frasi, coda audio con prefetch |
+| `EnglishTutor/Audio` | Sessione audio `.playAndRecord` / `.voiceChat` (cancellazione d'eco per il barge-in), Bluetooth |
+| `EnglishTutor/Data` | Modelli SwiftData: sessioni, turni con misure di pronuncia, risultati dei test di livello |
+| `EnglishTutor/UI` | Schermata principale, attualità, impostazioni (APP_TOKEN nel Keychain) |
+| `EnglishTutor/CarPlay` | Scena CarPlay: lista con due voci e `CPVoiceControlTemplate` che segue lo stato della conversazione |
+
+Il codice è scritto ma **non ancora compilato**: il primo giro sul Mac servirà a sistemare gli errori di compilazione (nomi esatti delle API dell'SDK Azure in Swift, concorrenza Swift 6).
+
+## Come si usa: conversazione, non percorsi
+
+Si parla liberamente con il tutor, su un argomento tuo o su un tema di attualità. Il tutor corregge al volo (una cosa per volta, con riformulazione), nomina le parole pronunciate male e le parole deboli compaiono a schermo con i suoni da curare. In qualunque momento puoi chiedere a voce:
+
+| Dici | Succede |
+|---|---|
+| "Slower, please" / "Too fast" | La voce rallenta (TTS a 0,8×) e il tutor usa frasi più semplici, finché non chiedi "normal speed" o "faster" |
+| "Sorry?" / "Say that again" | Ripete l'ultima battuta, più piano |
+| "What does *X* mean?" | Spiega la parola in inglese semplice, con un esempio e la pronuncia; in italiano solo se lo chiedi |
+| "How do you say *…* in English?" | Ti dà il modo più naturale per dirlo, anche partendo dall'italiano |
+| "How do I pronounce *X*?" | La dice piano, spiega il suono difficile e te la fa ripetere |
+| "Was that correct?" / "Correct me" | Corregge tutto l'ultimo turno, grammatica e pronuncia |
+| "Just chat" / "Don't correct me now" | Smette di correggere (ma tiene nota per il riepilogo) |
+| "Let's wrap up" | Riepilogo parlato della sessione |
+
+La velocità passa dal prompt: il tutor apre la risposta con `<speed=slow|normal|fast>`, il proxy toglie il tag e manda l'evento `speed`, l'app la usa per tutte le frasi seguenti.
+
+## Build sul Mac AWS
+
+```bash
+brew install xcodegen cocoapods
+cd ios
+xcodegen generate
+pod install
+open EnglishTutor.xcworkspace
+```
+
+- Imposta `PROXY_BASE_URL` in `project.yml` con l'URL di App Runner.
+- Team `9NHXY5FY2B` (WhereTech) già impostato in `project.yml`.
+- Al primo avvio apri Impostazioni nell'app e inserisci l'`APP_TOKEN`.
+- Distribuzione: archivio da Xcode e upload su TestFlight.
+
+## CarPlay
+
+Da iOS 26.4 Apple ammette la categoria **voice-based conversation** (app che rispondono a domande e svolgono azioni con la voce, pensata per i modelli generativi). Regole principali:
+
+- entitlement `com.apple.developer.carplay-voice-based-conversation`, concesso da Apple dopo richiesta e revisione;
+- template ammessi: lista, griglia, tab bar, informazioni, punti di interesse, action sheet, alert e `CPVoiceControlTemplate`;
+- l'app deve portare subito alla conversazione vocale, con pochi elementi a schermo e al massimo tre livelli di template;
+- la sessione audio resta attiva solo durante la conversazione e non deve interrompere l'audio dell'auto senza motivo.
+
+L'entitlement è già stato assegnato da Apple all'account (14/12/2026). Passi sul portale Apple Developer:
+
+1. **Identifiers** → App ID `it.wheretech.englishlearn` (crealo se non c'è) → scheda **Capabilities / Capability Requests** (le "managed capabilities") → attiva **CarPlay Voice Based Conversation** e salva.
+2. **Profiles** → crea o rigenera i profili *Development* e *App Store* (serve per TestFlight) per quell'App ID: i profili vecchi non contengono l'entitlement.
+3. In Xcode lascia la firma automatica sul team `9NHXY5FY2B`, oppure scarica i profili nuovi (Settings → Accounts → Download Manual Profiles).
+4. Prova nel simulatore CarPlay di Xcode (I/O → External Displays → CarPlay), poi in auto con TestFlight.
+
+Fonti: [documentazione Apple](https://developer.apple.com/documentation/carplay/voice-based-conversation), [entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-voice-based-conversation).
+
+## Da fare
+
+- Primo build e correzione degli errori di compilazione.
+- Test di livello iniziale e periodici (`docs/test-di-livello.md`, epic ENGL-22).
+- Sync iCloud (CloudKit) per SwiftData.
+- Taratura della fine turno (1,2 s) e del barge-in in auto, con il rumore di fondo reale.

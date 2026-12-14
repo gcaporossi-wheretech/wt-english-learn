@@ -1,0 +1,45 @@
+# Progetto Xcode generato con XcodeGen sul Mac di build: `xcodegen && pod install`
+name: EnglishTutor
+options:
+  bundleIdPrefix: it.wheretech
+  deploymentTarget:
+    iOS: "26.4"   # categoria CarPlay "voice-based conversation" disponibile da iOS 26.4
+settings:
+  base:
+    DEVELOPMENT_TEAM: 9NHXY5FY2B   # team WhereTech
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+schemes:
+  # Schema condiviso: senza, xcodebuild da riga di comando (CI) non trova nulla da compilare.
+  EnglishTutor:
+    build:
+      targets:
+        EnglishTutor: all
+targets:
+  EnglishTutor:
+    type: application
+    platform: iOS
+    sources: [EnglishTutor]
+    info:
+      path: EnglishTutor/Support/Info.plist
+      properties:
+        CFBundleDisplayName: English Tutor
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: Il tutor ascolta la tua voce per conversare e valutare la pronuncia.
+        UIBackgroundModes: [audio]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            CPTemplateApplicationSceneSessionRoleApplication:
+              - UISceneConfigurationName: CarPlay
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).CarPlaySceneDelegate
+        ProxyBaseURL: $(PROXY_BASE_URL)
+    entitlements:
+      path: EnglishTutor/Support/EnglishTutor.entitlements
+      properties:
+        com.apple.developer.carplay-voice-based-conversation: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.wheretech.englishlearn
+        PROXY_BASE_URL: https://CAMBIA-ME.awsapprunner.com
+        TARGETED_DEVICE_FAMILY: "1"

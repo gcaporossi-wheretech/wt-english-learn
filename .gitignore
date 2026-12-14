@@ -1,0 +1,30 @@
+# Segreti
+.env
+.env.*
+*.pem
+local.settings.json
+
+# Node / web / workers
+node_modules/
+dist/
+.wrangler/
+
+# Azure Functions
+bin/
+obj/
+.azure/
+
+# Xcode / Swift
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.build/
+.swiftpm/
+# progetto generato da XcodeGen e dipendenze CocoaPods
+Pods/
+*.xcodeproj/
+*.xcworkspace/
+
+# OS
+.DS_Store
+Thumbs.db

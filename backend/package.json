@@ -1,0 +1,29 @@
+{
+  "name": "wt-english-learn-backend",
+  "version": "1.0.0",
+  "description": "Proxy stateless del tutor vocale: Claude in streaming e TTS, chiavi solo lato server",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "@hono/node-server": "2.1.12",
+    "hono": "5.0.3",
+    "microsoft-cognitiveservices-speech-sdk": "1.53.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

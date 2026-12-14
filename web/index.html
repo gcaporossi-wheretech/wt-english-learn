@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>English Tutor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>English Tutor</h1>
+    <button id="settingsBtn" class="ghost" aria-label="Impostazioni">⚙︎</button>
+  </header>
+
+  <main id="transcript" aria-live="polite"></main>
+
+  <section id="status" role="status">Tocca il microfono e parla in inglese.</section>
+
+  <footer>
+    <button id="micBtn" class="mic" aria-label="Parla">🎤</button>
+    <div class="row">
+      <button id="wrapBtn" class="ghost">Fine sessione</button>
+      <button id="newBtn" class="ghost">Nuova</button>
+      <button id="exportBtn" class="ghost">Esporta</button>
+    </div>
+    <form id="typeForm" class="row">
+      <input id="typeInput" type="text" placeholder="…oppure scrivi" autocomplete="off">
+      <button type="submit" class="ghost">Invia</button>
+    </form>
+    <div id="latency" class="muted"></div>
+    <div id="engine" class="muted"></div>
+  </footer>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Impostazioni</h2>
+      <label>Token di accesso<input id="tokenInput" type="password" autocomplete="off"></label>
+      <label>Punti deboli (uno per riga, facoltativo)<textarea id="weakInput" rows="3"></textarea></label>
+      <label class="inline"><input id="browserTtsInput" type="checkbox"> Usa la voce del browser (gratis)</label>
+      <menu><button value="ok">Salva</button></menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

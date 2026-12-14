@@ -1,0 +1,27 @@
+:root { --bg:#f6f7f9; --fg:#1b1f24; --accent:#1f3a5f; --tutor:#e6eef7; --me:#fff; --muted:#6b7280; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111418; --fg:#e7e9ec; --accent:#7fa7d9; --tutor:#1c2633; --me:#1a1d22; --muted:#9aa3ad; } }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:16px/1.45 -apple-system, system-ui, sans-serif; }
+body { display:flex; flex-direction:column; max-width:720px; margin:0 auto; padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom); }
+header { display:flex; justify-content:space-between; align-items:center; }
+h1 { font-size:1.2rem; margin:12px 0; }
+main { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:8px 0; }
+.msg { padding:10px 12px; border-radius:12px; max-width:88%; white-space:pre-wrap; }
+.msg.user { align-self:flex-end; background:var(--me); border:1px solid #d0d5dc33; }
+.msg.assistant { align-self:flex-start; background:var(--tutor); }
+#status { color:var(--muted); font-size:.9rem; min-height:1.4em; text-align:center; }
+footer { display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 0 12px; }
+.row { display:flex; gap:8px; width:100%; justify-content:center; }
+button { font:inherit; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:8px 14px; }
+button.ghost { background:transparent; color:var(--accent); }
+button.mic { width:84px; height:84px; border-radius:50%; font-size:2rem; }
+button.mic.listening { background:#c0392b; border-color:#c0392b; animation:pulse 1.2s infinite; }
+@keyframes pulse { 50% { transform:scale(1.06); } }
+input[type=text], input[type=password], textarea { font:inherit; flex:1; padding:8px; border-radius:8px; border:1px solid #9aa3ad66; background:var(--me); color:var(--fg); width:100%; }
+.muted { color:var(--muted); font-size:.8rem; }
+dialog { border:none; border-radius:12px; background:var(--bg); color:var(--fg); width:min(92vw, 420px); }
+dialog label { display:block; margin:10px 0; }
+dialog label.inline { display:flex; gap:8px; align-items:center; }
+menu { display:flex; justify-content:flex-end; padding:0; }
+.msg .weak { text-decoration: underline wavy #d35400; text-underline-offset: 3px; cursor: help; }
+.msg .scores { margin-top: 6px; font-size: .78rem; color: var(--muted); }

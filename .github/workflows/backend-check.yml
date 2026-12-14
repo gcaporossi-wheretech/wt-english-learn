@@ -1,0 +1,28 @@
+# Controllo del proxy: installa le dipendenze dal lockfile e fa typecheck e build.
+name: Backend check
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend-check.yml"]
+  pull_request:
+    paths: ["backend/**"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build

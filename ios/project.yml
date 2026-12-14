@@ -41,5 +41,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: it.wheretech.englishlearn
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         PROXY_BASE_URL: https://CAMBIA-ME.awsapprunner.com
         TARGETED_DEVICE_FAMILY: "1"

@@ -1,5 +1,5 @@
 # Compila l'app iOS su un runner macOS: serve a trovare gli errori di compilazione senza un Mac.
-# Non firma e non carica nulla: build per il simulatore, senza certificati.
+# Non firma e non carica nulla: build per iPhone senza certificati.
 name: iOS build
 
 on:
@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    # Intel: i runner macOS arm64 restano in coda per carenza di capacità (14/12/2026).
+    runs-on: macos-26-intel
     timeout-minutes: 30
     defaults:
       run:
@@ -38,14 +39,14 @@ jobs:
           xcodegen generate
           pod install
 
-      - name: Compila per il simulatore
+      - name: Compila per iPhone (senza firma)
         run: |
           xcodebuild build \
             -workspace EnglishTutor.xcworkspace \
             -scheme EnglishTutor \
             -configuration Debug \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
             > build.log 2>&1 || FAILED=1
           # Nel log del job solo errori ed esito; il log completo è nell'artifact.

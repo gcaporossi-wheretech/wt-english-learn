@@ -14,7 +14,7 @@ Il prodotto è l'app nativa: conversazione a mani libere con il tutor, anche in 
 | `EnglishTutor/UI` | Schermata principale, attualità, impostazioni (APP_TOKEN nel Keychain) |
 | `EnglishTutor/CarPlay` | Scena CarPlay: lista con due voci e `CPVoiceControlTemplate` che segue lo stato della conversazione |
 
-Il codice è scritto ma **non ancora compilato**: il primo giro sul Mac servirà a sistemare gli errori di compilazione (nomi esatti delle API dell'SDK Azure in Swift, concorrenza Swift 6).
+Il codice **compila** (14/12/2026, Xcode 26.6 su GitHub Actions, build per iPhone senza firma) ma **non è mai stato eseguito** su un dispositivo: ascolto, barge-in, voce e CarPlay vanno ancora provati sul telefono.
 
 ## Come si usa: conversazione, non percorsi
 
@@ -33,7 +33,25 @@ Si parla liberamente con il tutor, su un argomento tuo o su un tema di attualit�
 
 La velocità passa dal prompt: il tutor apre la risposta con `<speed=slow|normal|fast>`, il proxy toglie il tag e manda l'evento `speed`, l'app la usa per tutte le frasi seguenti.
 
-## Build sul Mac AWS
+## Build senza Mac (GitHub Actions)
+
+Il repo è su GitHub (`gcaporossi-wheretech/wt-english-learn`, privato) e compila su runner macOS:
+
+| Workflow | Quando parte | Cosa fa |
+|---|---|---|
+| `iOS build` | a ogni push che tocca `ios/` | Genera il progetto e compila in Release per iPhone, senza firma. Serve a trovare gli errori di compilazione; il log completo è nell'artifact `build-log` |
+| `iOS TestFlight` | a mano (Actions → iOS TestFlight → Run workflow) | Firma con il team WhereTech e carica su TestFlight. Il numero di build è il numero dell'esecuzione |
+
+`iOS TestFlight` vuole, nelle impostazioni del repo (Settings → Secrets and variables → Actions):
+
+- secret `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`: chiave API di App Store Connect (Users and Access → Integrations → App Store Connect API), ruolo **Admin** perché la firma automatica nel cloud non è concessa ai ruoli inferiori;
+- variable `PROXY_BASE_URL`: l'URL del proxy su App Runner.
+
+Prima del primo caricamento, su App Store Connect va creata l'app con bundle id `it.wheretech.englishlearn` e sull'App ID va attivata la capability CarPlay (vedi sotto).
+
+I runner sono `macos-26-intel`: il 14/12/2026 quelli arm64 (`macos-26`) non prendevano i job per carenza di capacità.
+
+## Build su un Mac
 
 ```bash
 brew install xcodegen cocoapods
@@ -68,7 +86,8 @@ Fonti: [documentazione Apple](https://developer.apple.com/documentation/carplay/
 
 ## Da fare
 
-- Primo build e correzione degli errori di compilazione.
+- Deploy del proxy su App Runner e primo caricamento su TestFlight (il workflow `iOS TestFlight` non è ancora mai stato eseguito).
+- Prima prova sul telefono: l'app compila ma non è mai stata eseguita.
 - Test di livello iniziale e periodici (`docs/test-di-livello.md`, epic ENGL-22).
 - Sync iCloud (CloudKit) per SwiftData.
 - Taratura della fine turno (1,2 s) e del barge-in in auto, con il rumore di fondo reale.

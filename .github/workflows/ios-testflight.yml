@@ -1,0 +1,106 @@
+# Firma l'app e la carica su TestFlight. Si avvia a mano: Actions > iOS TestFlight > Run workflow.
+#
+# Serve, nelle impostazioni del repo (Settings > Secrets and variables > Actions):
+#   secret   ASC_KEY_ID      Key ID della chiave API di App Store Connect
+#   secret   ASC_ISSUER_ID   Issuer ID (stessa pagina della chiave)
+#   secret   ASC_KEY_P8      contenuto del file AuthKey_<KeyID>.p8
+#   variable PROXY_BASE_URL  URL del proxy su App Runner, es. https://xxxx.eu-west-1.awsapprunner.com
+#
+# La firma è automatica: Xcode crea certificati e profili con la chiave API, che deve avere
+# il ruolo Admin (la firma gestita nel cloud non è concessa ai ruoli inferiori).
+name: iOS TestFlight
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    # Intel: i runner macOS arm64 restano in coda per carenza di capacità (14/12/2026).
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      PROXY_BASE_URL: ${{ vars.PROXY_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Controllo della configurazione
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          missing=""
+          [ -n "$ASC_KEY_ID" ] || missing="$missing ASC_KEY_ID"
+          [ -n "$ASC_ISSUER_ID" ] || missing="$missing ASC_ISSUER_ID"
+          [ -n "$ASC_KEY_P8" ] || missing="$missing ASC_KEY_P8"
+          [ -n "$PROXY_BASE_URL" ] || missing="$missing PROXY_BASE_URL"
+          if [ -n "$missing" ]; then
+            echo "::error::Mancano nelle impostazioni del repo:$missing"
+            exit 1
+          fi
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Genera il progetto
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          pod install
+
+      - name: Archivio firmato
+        run: |
+          xcodebuild archive \
+            -workspace EnglishTutor.xcworkspace \
+            -scheme EnglishTutor \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/EnglishTutor.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            PROXY_BASE_URL="$PROXY_BASE_URL" \
+            > archive.log 2>&1 || FAILED=1
+          grep -E "error:|\*\* ARCHIVE" archive.log | sort -u | head -100 || true
+          exit ${FAILED:-0}
+
+      - name: Caricamento su TestFlight
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/EnglishTutor.xcarchive" \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > export.log 2>&1 || FAILED=1
+          grep -E "error|\*\* EXPORT|Upload" export.log | sort -u | head -100 || true
+          exit ${FAILED:-0}
+
+      - name: Log completi
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testflight-logs
+          path: |
+            ios/archive.log
+            ios/export.log
+          retention-days: 7
+
+      - name: Pulizia della chiave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

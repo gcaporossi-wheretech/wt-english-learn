@@ -24,6 +24,11 @@ targets:
       path: EnglishTutor/Support/Info.plist
       properties:
         CFBundleDisplayName: English Tutor
+        # Versione e numero di build dalle impostazioni: la CI di TestFlight incrementa il build a ogni caricamento.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Solo HTTPS standard: evita la domanda sulla crittografia a ogni build su TestFlight.
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         NSMicrophoneUsageDescription: Il tutor ascolta la tua voce per conversare e valutare la pronuncia.
         UIBackgroundModes: [audio]
@@ -42,5 +47,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: it.wheretech.englishlearn
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
         PROXY_BASE_URL: https://CAMBIA-ME.awsapprunner.com
         TARGETED_DEVICE_FAMILY: "1"

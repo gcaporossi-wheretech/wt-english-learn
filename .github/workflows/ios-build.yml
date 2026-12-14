@@ -44,7 +44,7 @@ jobs:
           xcodebuild build \
             -workspace EnglishTutor.xcworkspace \
             -scheme EnglishTutor \
-            -configuration Debug \
+            -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \

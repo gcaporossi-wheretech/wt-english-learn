@@ -59,7 +59,10 @@ jobs:
           xcodegen generate
           pod install
 
-      - name: Archivio firmato
+      # L'archivio si firma ad hoc: con la firma automatica xcodebuild vuole un profilo di sviluppo,
+      # che Apple non genera se il team non ha dispositivi registrati. La firma ad hoc conserva gli
+      # entitlement nel binario; la firma di distribuzione la mette il passo di esportazione.
+      - name: Archivio
         run: |
           xcodebuild archive \
             -workspace EnglishTutor.xcworkspace \
@@ -67,10 +70,10 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/EnglishTutor.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY=- \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            PROVISIONING_PROFILE_SPECIFIER= \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             PROXY_BASE_URL="$PROXY_BASE_URL" \
             > archive.log 2>&1 || FAILED=1

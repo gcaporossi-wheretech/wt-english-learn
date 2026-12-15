@@ -14,7 +14,8 @@ const taxonomy = await (await fetch(base + "/api/taxonomy", { headers })).json()
 exercise.exerciseType = Object.keys(taxonomy.exerciseTypes)[0];
 const messages = [{ role: "user", content: "I'm ready, let's start." }];
 let sawEnd = false, text = "";
-for (let i = 0; i < 3 && !sawEnd; i++) {
+// Fino a 10 giri: un tutor vero apre con la consegna e chiude dopo gli item, non al terzo turno.
+for (let i = 0; i < 10 && !sawEnd; i++) {
   const res = await post("/api/exercise", { messages, exercise });
   if (!res.ok) { check("exercise", false, `${res.status} ${await res.text()}`); break; }
   const events = await sse(res);

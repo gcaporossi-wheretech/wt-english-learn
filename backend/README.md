@@ -83,6 +83,14 @@ Schema uguale alle altre app: chiavi in AWS Secrets Manager, lette da App Runner
 
 App Runner chiude le richieste oltre i 120 secondi: una risposta del tutor dura pochi secondi, mentre analisi e test (Opus) restano sotto con effort `medium`, `max_tokens` limitato e le scadenze interne descritte sopra. I client usano un timeout di 125 s.
 
+### Stato del deploy (15/12/2026)
+
+Già creati in `eu-west-1`: repository ECR `wt-english-learn` (l'immagine la costruisce il workflow `Backend deploy` a ogni push su `main`, con il ruolo OIDC `wt-english-learn-github-deploy`), ruoli `wt-english-learn-apprunner-ecr` e `wt-english-learn-apprunner-instance`, segreto `wt-english-learn/app-token`. I passi 2 e 4 qui sopra sono quindi fatti. Restano i due segreti con le chiavi (passo 1) e poi:
+
+```bash
+bash backend/scripts/apprunner-create.sh   # crea il servizio e stampa l'URL
+```
+
 ## Risorsa Azure Speech
 
 Una risorsa *Speech* (o *AI Services*) nel tenant Azure, regione europea (es. `westeurope`), serve sia per riconoscimento e pronuncia sia per la voce del tutor. Il tier gratuito F0 copre 5 ore al mese di riconoscimento e 0,5 milioni di caratteri di voce neurale, utile per provare; poi Standard S0. La chiave sta in Secrets Manager come le altre e non lascia il proxy: il client riceve solo token da 10 minuti per il riconoscimento, e la voce la sintetizza il proxy.

@@ -12,6 +12,11 @@ name: iOS TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      carplay:
+        description: "Includi CarPlay (solo dopo che Apple ha assegnato la capability al bundle id)"
+        type: boolean
+        default: false
 
 concurrency:
   group: ios-testflight
@@ -59,7 +64,22 @@ jobs:
           xcodegen generate
           pod install
 
-      - name: Archivio firmato
+      # Finché Apple non assegna "CarPlay Voice Based Conversation" al bundle id, il profilo di
+      # distribuzione non può contenere l'entitlement e l'esportazione fallisce: la build esce senza
+      # entitlement e senza scena CarPlay. I file del repo non cambiano.
+      - name: Senza CarPlay
+        if: ${{ !inputs.carplay }}
+        run: |
+          printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+            '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
+            '<plist version="1.0"><dict/></plist>' > EnglishTutor/Support/EnglishTutor.entitlements
+          /usr/libexec/PlistBuddy -c "Delete :UIApplicationSceneManifest:UISceneConfigurations:CPTemplateApplicationSceneSessionRoleApplication" EnglishTutor/Support/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :UIApplicationSceneManifest" EnglishTutor/Support/Info.plist
+
+      # L'archivio si firma ad hoc: con la firma automatica xcodebuild vuole un profilo di sviluppo,
+      # che Apple non genera se il team non ha dispositivi registrati. La firma ad hoc conserva gli
+      # entitlement nel binario; la firma di distribuzione la mette il passo di esportazione.
+      - name: Archivio
         run: |
           xcodebuild archive \
             -workspace EnglishTutor.xcworkspace \
@@ -67,10 +87,10 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/EnglishTutor.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY=- \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            PROVISIONING_PROFILE_SPECIFIER= \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             PROXY_BASE_URL="$PROXY_BASE_URL" \
             > archive.log 2>&1 || FAILED=1

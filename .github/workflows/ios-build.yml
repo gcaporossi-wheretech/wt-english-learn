@@ -5,9 +5,9 @@ name: iOS build
 on:
   push:
     branches: [main]
-    paths: ["ios/**", ".github/workflows/ios-build.yml"]
+    paths: ["ios/**", "schema/taxonomy.json", ".github/workflows/ios-build.yml"]
   pull_request:
-    paths: ["ios/**"]
+    paths: ["ios/**", "schema/taxonomy.json"]
   workflow_dispatch:
 
 concurrency:

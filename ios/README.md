@@ -12,7 +12,12 @@ Il prodotto è l'app nativa: conversazione a mani libere con il tutor, anche in 
 | `EnglishTutor/Audio` | Sessione audio `.playAndRecord` / `.voiceChat` (cancellazione d'eco per il barge-in), Bluetooth |
 | `EnglishTutor/Data` | Modelli SwiftData: sessioni, turni con misure di pronuncia, risultati dei test di livello |
 | `EnglishTutor/UI` | Schermata principale, attualità, impostazioni (APP_TOKEN nel Keychain) |
-| `EnglishTutor/CarPlay` | Scena CarPlay: lista con due voci e `CPVoiceControlTemplate` che segue lo stato della conversazione |
+| `EnglishTutor/Learning` | Registro errori: `WeakPointEngine` (logica pura), `WeakPointText` (stringhe `weakPoints`, scelta dell'esercizio), `WeakPointRegistry` (SwiftData), `AnalysisService` (analisi di fine sessione) |
+| `EnglishTutor/Assessment` | Test di livello: `AssessmentEngine` (4 sezioni, ripresa), `AssessmentScoring` (conversioni, `version`), `AssessmentAnalytics` (rumore, forma successiva), cache delle forme |
+| `EnglishTutor/Notifications` | Promemoria del test periodico e gestione del tocco sulla notifica |
+| `EnglishTutor/CarPlay` | Scena CarPlay: lista (libera, attualità, esercizio a voce) e `CPVoiceControlTemplate` che segue lo stato della conversazione |
+
+L'elenco dei tipi pubblici per chi scrive le schermate è in `ARCHITETTURA.md`.
 
 Il codice **compila** (14/12/2026, Xcode 26.6 su GitHub Actions, build per iPhone senza firma) ma **non è mai stato eseguito** su un dispositivo: ascolto, barge-in, voce e CarPlay vanno ancora provati sul telefono.
 
@@ -88,6 +93,9 @@ Fonti: [documentazione Apple](https://developer.apple.com/documentation/carplay/
 
 - Deploy del proxy su App Runner e primo caricamento su TestFlight (il workflow `iOS TestFlight` non è ancora mai stato eseguito).
 - Prima prova sul telefono: l'app compila ma non è mai stata eseguita.
-- Test di livello iniziale e periodici (`docs/test-di-livello.md`, epic ENGL-22).
+- Schermate di `docs/ux-ui.md` (tab, onboarding, conversazione, riepilogo, esercizi, registro, test, profilo, grafici, impostazioni) sopra le API di `ARCHITETTURA.md`.
+- Verifica in CI della nuova logica (mai compilata) e prova sul telefono di: test di livello (Azure scripted, ascolto con voci), esercizi a voce, promemoria, pausa/ripresa, CarPlay.
+- Pulsante "Termina" in CarPlay: non aggiunto (non risulta che `CPVoiceControlTemplate` ammetta pulsanti nella barra); la fine è a voce.
+- Livello del microfono (`inputLevel`): approssimato dall'attività di riconoscimento; un misuratore vero richiede un flusso audio proprio verso Azure.
 - Sync iCloud (CloudKit) per SwiftData.
 - Taratura della fine turno (1,2 s) e del barge-in in auto, con il rumore di fondo reale.

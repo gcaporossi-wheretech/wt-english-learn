@@ -1,0 +1,427 @@
+{
+  "version": 1,
+  "note": "Fonte unica della tassonomia (docs/contratti.md §9). Gli enum degli schemi JSON devono coincidere con gli id di categories.",
+  "categories": [
+    {
+      "id": "grammar_tense_aspect",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Tempi verbali e aspetto",
+      "description": "Present simple/continuous, past simple/continuous, past perfect, irregular forms"
+    },
+    {
+      "id": "grammar_present_perfect_vs_past",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Present perfect o past simple",
+      "description": "Present perfect against past simple, for, since, ago"
+    },
+    {
+      "id": "grammar_future_forms",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Forme del futuro",
+      "description": "will, going to, present tenses for the future, future after when/if/as soon as"
+    },
+    {
+      "id": "grammar_conditionals",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Periodo ipotetico",
+      "description": "If-clauses, would in the if-clause"
+    },
+    {
+      "id": "grammar_subject_verb_agreement",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_repeat",
+      "titleIt": "Accordo soggetto-verbo",
+      "description": "Third person -s, there is/are, agreement with long subjects"
+    },
+    {
+      "id": "grammar_modal_verbs",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Verbi modali",
+      "description": "Modals with to, negation of must, can/could/may/should"
+    },
+    {
+      "id": "grammar_passive_voice",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Forma passiva",
+      "description": "Form or use of the passive"
+    },
+    {
+      "id": "grammar_articles",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_repeat",
+      "titleIt": "Articoli",
+      "description": "Missing, unnecessary or wrong articles"
+    },
+    {
+      "id": "grammar_prepositions",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_repeat",
+      "titleIt": "Preposizioni",
+      "description": "Prepositions after verbs, adjectives, nouns; time and place"
+    },
+    {
+      "id": "grammar_word_order",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Ordine delle parole",
+      "description": "Word order, adverb position, indirect questions"
+    },
+    {
+      "id": "grammar_countable_uncountable",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_repeat",
+      "titleIt": "Nomi numerabili e non",
+      "description": "Uncountable nouns, irregular plurals"
+    },
+    {
+      "id": "grammar_verb_patterns",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_repeat",
+      "titleIt": "Gerundio o infinito",
+      "description": "Gerund or infinitive after a verb, verb + object + infinitive"
+    },
+    {
+      "id": "grammar_question_formation",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Formazione delle domande",
+      "description": "Missing auxiliary, no inversion"
+    },
+    {
+      "id": "grammar_relative_clauses_pronouns",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Relative e pronomi",
+      "description": "Relative clauses, repeated pronoun, which/what/that"
+    },
+    {
+      "id": "grammar_comparatives_quantifiers",
+      "group": "grammar",
+      "mixGroup": "grammar",
+      "drillFamily": "grammar_transform",
+      "titleIt": "Comparativi e quantificatori",
+      "description": "Comparatives, much/many, few/little, enough, too"
+    },
+    {
+      "id": "lexis_wrong_word",
+      "group": "lexis",
+      "mixGroup": "lexis",
+      "drillFamily": "lexis_transfer",
+      "titleIt": "Parola sbagliata",
+      "description": "Wrong word that is not a false friend"
+    },
+    {
+      "id": "lexis_collocation",
+      "group": "lexis",
+      "mixGroup": "lexis",
+      "drillFamily": "lexis_transfer",
+      "titleIt": "Collocazioni",
+      "description": "Unnatural verb + noun or adjective + noun combination"
+    },
+    {
+      "id": "lexis_phrasal_verbs",
+      "group": "lexis",
+      "mixGroup": "lexis",
+      "drillFamily": "lexis_transfer",
+      "titleIt": "Phrasal verb",
+      "description": "Wrong phrasal verb, particle or object position"
+    },
+    {
+      "id": "lexis_word_formation",
+      "group": "lexis",
+      "mixGroup": "lexis",
+      "drillFamily": "lexis_transfer",
+      "titleIt": "Formazione delle parole",
+      "description": "Wrong part of speech or derivation"
+    },
+    {
+      "id": "lexis_limited_range",
+      "group": "lexis",
+      "mixGroup": "lexis",
+      "drillFamily": "lexis_transfer",
+      "titleIt": "Lessico troppo generico",
+      "description": "Generic words where precision is needed (style upgrade, not an error)"
+    },
+    {
+      "id": "false_friend_word",
+      "group": "transfer",
+      "mixGroup": "transfer",
+      "drillFamily": "lexis_transfer",
+      "titleIt": "Falsi amici",
+      "description": "Italian false friend (eventually, actually, sensible, library, ...)"
+    },
+    {
+      "id": "calque_from_italian",
+      "group": "transfer",
+      "mixGroup": "transfer",
+      "drillFamily": "lexis_transfer",
+      "titleIt": "Calchi dall'italiano",
+      "description": "Word-for-word calque of a structure or idiom, omitted subject"
+    },
+    {
+      "id": "pronunciation_th",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_sounds",
+      "titleIt": "Suono th",
+      "description": "/θ/ and /ð/ rendered as /t/, /d/, /f/ or /s/"
+    },
+    {
+      "id": "pronunciation_vowel_length",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_sounds",
+      "titleIt": "Vocali lunghe e brevi",
+      "description": "/ɪ/ against /iː/, /ʊ/ against /uː/"
+    },
+    {
+      "id": "pronunciation_vowel_quality",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_sounds",
+      "titleIt": "Qualità delle vocali",
+      "description": "/æ/, /ʌ/, /ɜː/, /ɒ/ confused or replaced by Italian vowels"
+    },
+    {
+      "id": "pronunciation_schwa_reduction",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_word",
+      "titleIt": "Schwa e vocali ridotte",
+      "description": "Unstressed vowels pronounced in full instead of reduced"
+    },
+    {
+      "id": "pronunciation_word_stress",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_word",
+      "titleIt": "Accento di parola",
+      "description": "Stress on the wrong syllable"
+    },
+    {
+      "id": "pronunciation_h_sound",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_sounds",
+      "titleIt": "Suono h",
+      "description": "Initial /h/ dropped or overdone"
+    },
+    {
+      "id": "pronunciation_final_consonants",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_word",
+      "titleIt": "Consonanti finali",
+      "description": "Epenthetic vowel at the end of a word, final devoicing"
+    },
+    {
+      "id": "pronunciation_inflection_endings",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_word",
+      "titleIt": "Desinenze -ed e -s",
+      "description": "-ed and -s endings"
+    },
+    {
+      "id": "pronunciation_consonant_clusters",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_word",
+      "titleIt": "Gruppi consonantici",
+      "description": "Consonant clusters, initial s + consonant"
+    },
+    {
+      "id": "pronunciation_silent_letters_spelling",
+      "group": "pronunciation",
+      "mixGroup": "speech",
+      "drillFamily": "pron_word",
+      "titleIt": "Lettere mute",
+      "description": "Silent letters pronounced, reading as spelled"
+    },
+    {
+      "id": "prosody_sentence_stress",
+      "group": "prosody",
+      "mixGroup": "speech",
+      "drillFamily": "prosody",
+      "titleIt": "Accento di frase",
+      "description": "Stress on function words, key word not stressed"
+    },
+    {
+      "id": "prosody_intonation_contour",
+      "group": "prosody",
+      "mixGroup": "speech",
+      "drillFamily": "prosody",
+      "titleIt": "Intonazione",
+      "description": "Flat intonation, wrong rise or fall in questions, lists, statements"
+    },
+    {
+      "id": "prosody_rhythm_connected_speech",
+      "group": "prosody",
+      "mixGroup": "speech",
+      "drillFamily": "prosody",
+      "titleIt": "Ritmo e parlato connesso",
+      "description": "Syllable-timed rhythm, no weak forms, no linking"
+    },
+    {
+      "id": "prosody_pausing_chunking",
+      "group": "prosody",
+      "mixGroup": "speech",
+      "drillFamily": "prosody",
+      "titleIt": "Pause e fraseggio",
+      "description": "Pauses inside phrases, no phrasing"
+    },
+    {
+      "id": "register_politeness_softening",
+      "group": "register",
+      "mixGroup": "style",
+      "drillFamily": "style",
+      "titleIt": "Cortesia e attenuazione",
+      "description": "Too direct: imperatives, \"I want\", \"you must\", unsoftened disagreement"
+    },
+    {
+      "id": "register_formality_mismatch",
+      "group": "register",
+      "mixGroup": "style",
+      "drillFamily": "style",
+      "titleIt": "Formalità sbagliata",
+      "description": "Too informal or too stiff for the situation"
+    },
+    {
+      "id": "discourse_connectors_cohesion",
+      "group": "discourse",
+      "mixGroup": "style",
+      "drillFamily": "style",
+      "titleIt": "Connettivi",
+      "description": "Wrong, missing or calqued connectors"
+    },
+    {
+      "id": "discourse_structure_signposting",
+      "group": "discourse",
+      "mixGroup": "style",
+      "drillFamily": "style",
+      "titleIt": "Struttura del discorso",
+      "description": "No opening point, announced list or conclusion"
+    },
+    {
+      "id": "fluency_hesitation_and_repairs",
+      "group": "fluency",
+      "mixGroup": "style",
+      "drillFamily": "style",
+      "titleIt": "Esitazioni e ripartenze",
+      "description": "Filled pauses, Italian fillers, restarts, abandoned sentences"
+    },
+    {
+      "id": "other_error",
+      "group": "other",
+      "mixGroup": "other",
+      "drillFamily": "grammar_repeat",
+      "titleIt": "Altro errore",
+      "description": "Real error that fits nothing above; use rarely"
+    }
+  ],
+  "groups": {
+    "grammar": "Grammatica",
+    "lexis": "Lessico",
+    "transfer": "Trasferimento dall'italiano",
+    "pronunciation": "Pronuncia",
+    "prosody": "Prosodia",
+    "register": "Registro",
+    "discourse": "Discorso",
+    "fluency": "Fluenza",
+    "other": "Altro"
+  },
+  "exerciseTypes": {
+    "repeat_and_correct": {
+      "titleIt": "Ripeti e correggi",
+      "items": 7,
+      "minutes": 5
+    },
+    "transform_sentence": {
+      "titleIt": "Trasforma la frase",
+      "items": 7,
+      "minutes": 5
+    },
+    "minimal_pairs": {
+      "titleIt": "Coppie minime",
+      "items": 5,
+      "minutes": 5
+    },
+    "listen_and_repeat_words": {
+      "titleIt": "Ascolta e ripeti",
+      "items": 7,
+      "minutes": 5
+    },
+    "prosody_shadowing": {
+      "titleIt": "Shadowing di intonazione",
+      "items": 5,
+      "minutes": 4
+    },
+    "produce_in_context": {
+      "titleIt": "Rispondi usando la forma",
+      "items": 7,
+      "minutes": 5
+    },
+    "targeted_role_play": {
+      "titleIt": "Role play mirato",
+      "items": 5,
+      "minutes": 4
+    }
+  },
+  "drillTable": {
+    "grammar_transform": {
+      "controlled": "transform_sentence",
+      "guided": "produce_in_context",
+      "free": "produce_in_context"
+    },
+    "grammar_repeat": {
+      "controlled": "repeat_and_correct",
+      "guided": "produce_in_context",
+      "free": "produce_in_context"
+    },
+    "lexis_transfer": {
+      "controlled": "repeat_and_correct",
+      "guided": "produce_in_context",
+      "free": "targeted_role_play"
+    },
+    "pron_sounds": {
+      "controlled": "minimal_pairs",
+      "guided": "listen_and_repeat_words",
+      "free": "produce_in_context"
+    },
+    "pron_word": {
+      "controlled": "listen_and_repeat_words",
+      "guided": "listen_and_repeat_words",
+      "free": "produce_in_context"
+    },
+    "prosody": {
+      "controlled": "prosody_shadowing",
+      "guided": "prosody_shadowing",
+      "free": "targeted_role_play"
+    },
+    "style": {
+      "controlled": "transform_sentence",
+      "guided": "targeted_role_play",
+      "free": "targeted_role_play"
+    }
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "formId": "form-05",
+  "version": 1,
+  "purpose": "periodic",
+  "reading": {
+    "sentences": [
+      {
+        "id": "form-05-r1",
+        "focus": "th",
+        "targets": [
+          "pronunciation_th"
+        ],
+        "text": "Together with the other three authors, Beth thought the process was worth the three-month effort."
+      },
+      {
+        "id": "form-05-r2",
+        "focus": "vowel_length",
+        "targets": [
+          "pronunciation_vowel_length"
+        ],
+        "text": "If the ship in the feed is not green, please check the sheet and fix the bit that is still in the queue."
+      },
+      {
+        "id": "form-05-r3",
+        "focus": "word_stress",
+        "targets": [
+          "pronunciation_word_stress",
+          "pronunciation_schwa_reduction"
+        ],
+        "text": "The automation of the deployment is a significant improvement for the operations department."
+      },
+      {
+        "id": "form-05-r4",
+        "focus": "h_and_endings",
+        "targets": [
+          "pronunciation_h_sound",
+          "pronunciation_inflection_endings"
+        ],
+        "text": "We hosted the build on a server, and the hotfix that Henry pushed had passed all the checks."
+      },
+      {
+        "id": "form-05-r5",
+        "focus": "final_consonants_clusters",
+        "targets": [
+          "pronunciation_final_consonants",
+          "pronunciation_consonant_clusters"
+        ],
+        "text": "Strict version control prevents the specific errors that stop the pipeline in the last step."
+      },
+      {
+        "id": "form-05-r6",
+        "focus": "intonation",
+        "targets": [
+          "prosody_intonation_contour",
+          "prosody_sentence_stress"
+        ],
+        "text": "Will the pipeline deploy to staging first, or straight to production?"
+      }
+    ],
+    "paragraph": {
+      "id": "form-05-rp",
+      "focus": "technical_paragraph",
+      "targets": [
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "pronunciation_schwa_reduction"
+      ],
+      "text": "A deployment pipeline builds the software, runs the automated tests and publishes the result without manual steps. When a developer pushes a change, the pipeline compiles the code, runs unit and integration tests, and creates a package. If every test passes, the package is deployed to a staging environment, where we run a short smoke test. After approval, the same package goes to production. The benefit is that releases become routine and predictable, and a failed step stops the process before customers are affected."
+    }
+  },
+  "speaking": {
+    "tasks": [
+      {
+        "id": "form-05-s1",
+        "type": "self_introduction",
+        "prompt": "You are at a networking event after a conference. Introduce yourself to someone you have just met, and describe what your company does.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-05-s2",
+        "type": "explain_to_non_technical",
+        "prompt": "Explain to a non-technical manager what automating the deployment of software means and what the company gains.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-05-s3",
+        "type": "defend_opinion",
+        "prompt": "Is it better to release software often in small steps, or less often in bigger releases? Give your opinion and defend it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-05-s4",
+        "type": "difficult_question_in_demo",
+        "prompt": "In a demo, a partner says: \"Last quarter you promised this feature and it is still not there. What happened?\" Answer as you would in the demo.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "passages": [
+      {
+        "id": "form-05-l1",
+        "kind": "voicemail",
+        "targetLevel": "B1",
+        "voice": "en-US-GuyNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Hi, this is Dan from Greenfield Farms. I'm calling about the soil moisture sensors you installed in March. Three of them stopped sending data on Sunday, and I think it's the batteries. They are in the east field, the one near the river. Could someone come and check them this week? I'm on the farm every morning before nine. Also, can you tell me how to export the readings to Excel? My accountant wants a monthly report. Thanks. Bye.",
+        "questions": [
+          {
+            "id": "form-05-l1q1",
+            "text": "What problem does Dan describe?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Three sensors stopped sending data."
+              },
+              {
+                "key": "B",
+                "text": "The app crashed."
+              },
+              {
+                "key": "C",
+                "text": "The map is wrong."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-05-l1q2",
+            "text": "Where are the sensors?",
+            "options": [
+              {
+                "key": "A",
+                "text": "In the west field."
+              },
+              {
+                "key": "B",
+                "text": "In the east field, near the river."
+              },
+              {
+                "key": "C",
+                "text": "In the north barn."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-05-l1q3",
+            "text": "What else does Dan want?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A refund."
+              },
+              {
+                "key": "B",
+                "text": "A discount."
+              },
+              {
+                "key": "C",
+                "text": "To know how to export the readings to Excel."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-05-l1o",
+          "text": "What are Dan's two requests?",
+          "criteria": [
+            "Someone to check the three sensors in the east field, possibly the batteries",
+            "How to export the readings to Excel for a monthly report"
+          ]
+        }
+      },
+      {
+        "id": "form-05-l2",
+        "kind": "meeting_excerpt",
+        "targetLevel": "B2",
+        "voice": "en-GB-RyanNeural",
+        "accent": "en-GB",
+        "speed": "normal",
+        "text": "So, the question is whether to move to weekly releases. At the moment we release every six weeks, and each release is a big event: lots of testing, a few late nights, and usually a few surprises afterwards. If we release every week, each change is smaller, so it's easier to find the cause of a problem. The risk is that customers get annoyed by constant updates, but that's only true if they need to do something each time, and with a hosted service they don't. Alex worries that we'd have no time to test properly. I'd say the answer is more automated testing, not fewer releases.",
+        "questions": [
+          {
+            "id": "form-05-l2q1",
+            "text": "How often do they release now?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Every week."
+              },
+              {
+                "key": "B",
+                "text": "Every six months."
+              },
+              {
+                "key": "C",
+                "text": "Every six weeks."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-05-l2q2",
+            "text": "Why are small releases easier to manage?",
+            "options": [
+              {
+                "key": "A",
+                "text": "There are fewer customers."
+              },
+              {
+                "key": "B",
+                "text": "Each change is smaller, so problems are easier to trace."
+              },
+              {
+                "key": "C",
+                "text": "Less testing is needed."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-05-l2q3",
+            "text": "What does the speaker say about Alex's concern?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The answer is more automated testing, not fewer releases."
+              },
+              {
+                "key": "B",
+                "text": "Alex is right and they should not change."
+              },
+              {
+                "key": "C",
+                "text": "Testing is not important."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-05-l2o",
+          "text": "What is the risk of weekly releases, and why does the speaker say it does not apply?",
+          "criteria": [
+            "Customers might be annoyed by constant updates",
+            "It only matters if they have to do something each time, and with a hosted service they do not"
+          ]
+        }
+      },
+      {
+        "id": "form-05-l3",
+        "kind": "conference_question",
+        "targetLevel": "B2",
+        "voice": "en-IN-PrabhatNeural",
+        "accent": "en-IN",
+        "speed": "normal",
+        "text": "Hello, thank you for the interesting session. I lead the GIS group of a large telecom company in Bangalore. We maintain a network with about three million assets, such as poles and cables, and we have five hundred people editing them. The challenge is data quality: nobody checks the work until problems appear in the field. I wonder what kind of automated checks you would put in place, and whether it's better to block bad edits immediately or to allow them and fix them later in a review queue. The editors complain that strict rules slow them down.",
+        "questions": [
+          {
+            "id": "form-05-l3q1",
+            "text": "What kind of company does the speaker work for?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A bank."
+              },
+              {
+                "key": "B",
+                "text": "A mining company."
+              },
+              {
+                "key": "C",
+                "text": "A telecom company."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-05-l3q2",
+            "text": "How many people edit the data?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Fifty."
+              },
+              {
+                "key": "B",
+                "text": "Five hundred."
+              },
+              {
+                "key": "C",
+                "text": "Five thousand."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-05-l3q3",
+            "text": "What do the editors complain about?",
+            "options": [
+              {
+                "key": "A",
+                "text": "That strict rules slow them down."
+              },
+              {
+                "key": "B",
+                "text": "That the tools are slow."
+              },
+              {
+                "key": "C",
+                "text": "That the data is too old."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-05-l3o",
+          "text": "What is the data quality problem, and what choice is the speaker asking about?",
+          "criteria": [
+            "Nobody checks the work until problems appear in the field",
+            "Block bad edits immediately, or allow them and fix them later in a review queue"
+          ]
+        }
+      },
+      {
+        "id": "form-05-l4",
+        "kind": "partner_call",
+        "targetLevel": "B2+",
+        "voice": "en-GB-SoniaNeural",
+        "accent": "en-GB",
+        "speed": "fast",
+        "text": "I wanted to ring you personally, because I think you deserve a straight answer. We've decided not to extend the pilot. It's nothing to do with the technology, which has impressed everyone, and the users like it. The reason is internal. We've had a reorganisation, and the department that sponsored the pilot has been merged with another one, so the budget has gone. I don't want to leave you in the dark, though: there's a chance that the new IT director may want to revisit it in the first quarter, if you can send me a one-page summary of the results, with numbers, that I can pass on. I can't promise anything, but I'd rather give it a chance.",
+        "questions": [
+          {
+            "id": "form-05-l4q1",
+            "text": "What has been decided?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Not to extend the pilot."
+              },
+              {
+                "key": "B",
+                "text": "To buy the product."
+              },
+              {
+                "key": "C",
+                "text": "To extend the pilot."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-05-l4q2",
+            "text": "Why has this been decided?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The users disliked it."
+              },
+              {
+                "key": "B",
+                "text": "A reorganisation removed the budget."
+              },
+              {
+                "key": "C",
+                "text": "The technology was disappointing."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-05-l4q3",
+            "text": "What does she ask the listener to send?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A one-page summary of the results, with numbers."
+              },
+              {
+                "key": "B",
+                "text": "A discount offer."
+              },
+              {
+                "key": "C",
+                "text": "A new demo."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-05-l4o",
+          "text": "Why is the pilot not being extended, and what chance does she see for the future?",
+          "criteria": [
+            "A reorganisation: the sponsoring department was merged and the budget has gone, not the technology",
+            "The new IT director may revisit it in the first quarter if she gets a summary with numbers",
+            "She cannot promise anything"
+          ]
+        }
+      },
+      {
+        "id": "form-05-l5",
+        "kind": "briefing",
+        "targetLevel": "C1",
+        "voice": "en-US-DavisNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "I'd like to challenge one assumption that I keep hearing, which is that moving to the cloud will automatically save money. In our case, it doesn't. When we compare the last twelve months, our hosting bill is about twenty percent higher than the on-premises cost. Where we do save is people's time: no more patching servers, no weekend maintenance, and a much faster way to set up a new environment. But those savings don't appear in the infrastructure budget; they show up in the engineering team's capacity, which is harder to measure. So when finance asks whether the cloud is cheaper, the honest answer is no, but whether it's better value, I'd say yes, provided we can prove the engineering benefit.",
+        "questions": [
+          {
+            "id": "form-05-l5q1",
+            "text": "By how much is the hosting bill higher than before?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About two percent."
+              },
+              {
+                "key": "B",
+                "text": "About twenty percent."
+              },
+              {
+                "key": "C",
+                "text": "About twice as much."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-05-l5q2",
+            "text": "Where do the savings appear?",
+            "options": [
+              {
+                "key": "A",
+                "text": "In the infrastructure budget."
+              },
+              {
+                "key": "B",
+                "text": "In the engineering team's time."
+              },
+              {
+                "key": "C",
+                "text": "In licence costs."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-05-l5q3",
+            "text": "What is the speaker's overall position?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The cloud is not cheaper, but it may be better value if the engineering benefit can be proved."
+              },
+              {
+                "key": "B",
+                "text": "The cloud is cheaper."
+              },
+              {
+                "key": "C",
+                "text": "The cloud is a mistake."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-05-l5o",
+          "text": "Which assumption does the speaker challenge, and what does he tell finance?",
+          "criteria": [
+            "That the cloud automatically saves money: his hosting bill is about twenty percent higher",
+            "The savings are in engineering time: patching, maintenance, new environments",
+            "To finance: not cheaper, but possibly better value if the benefit can be shown"
+          ]
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "items": [
+      {
+        "id": "form-05-g01",
+        "type": "complete_the_sentence",
+        "category": "grammar_present_perfect_vs_past",
+        "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
+        "prompt": "We ___ (release) three versions this year so far.",
+        "expected": "have released",
+        "accept": [
+          "'ve released"
+        ],
+        "typicalError": "We released three versions this year so far"
+      },
+      {
+        "id": "form-05-g02",
+        "type": "complete_the_sentence",
+        "category": "grammar_prepositions",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "Thanks for your help ___ the migration.",
+        "expected": "with",
+        "accept": [],
+        "typicalError": "help for / help in"
+      },
+      {
+        "id": "form-05-g03",
+        "type": "complete_the_sentence",
+        "category": "grammar_articles",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "The server is down, so please call ___ administrator.",
+        "expected": "the",
+        "accept": [
+          "our",
+          "an"
+        ],
+        "typicalError": "article omitted"
+      },
+      {
+        "id": "form-05-g04",
+        "type": "correct_the_sentence",
+        "category": "false_friend_word",
+        "instruction": "Listen. One word is wrong. Say the sentence again, correctly.",
+        "prompt": "The client pretends a full refund.",
+        "expected": "The client demands a full refund.",
+        "accept": [
+          "The client is asking for a full refund.",
+          "The client expects a full refund.",
+          "The client wants a full refund.",
+          "The client is requesting a full refund."
+        ],
+        "typicalError": "pretend used for 'pretendere'"
+      },
+      {
+        "id": "form-05-g05",
+        "type": "correct_the_sentence",
+        "category": "grammar_word_order",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "Can you tell me how much costs the licence?",
+        "expected": "Can you tell me how much the licence costs?",
+        "accept": [
+          "Could you tell me how much the licence costs?"
+        ],
+        "typicalError": "verb before subject in an indirect question"
+      },
+      {
+        "id": "form-05-g06",
+        "type": "choose_the_best",
+        "category": "lexis_collocation",
+        "instruction": "Which one sounds more natural? Say the whole natural sentence.",
+        "prompt": "Which sounds natural: \"We do business with European partners\" or \"We make business with European partners\"?",
+        "expected": "We do business with European partners.",
+        "accept": [
+          "do business with"
+        ],
+        "typicalError": "make business"
+      },
+      {
+        "id": "form-05-g07",
+        "type": "complete_the_sentence",
+        "category": "grammar_conditionals",
+        "instruction": "Say the whole sentence, with the correct forms of the verbs in brackets.",
+        "prompt": "If the vendor ___ (offer) a discount, we ___ (sign) today.",
+        "expected": "offered / would sign",
+        "accept": [
+          "offered / 'd sign",
+          "offered / could sign"
+        ],
+        "typicalError": "if the vendor would offer"
+      },
+      {
+        "id": "form-05-g08",
+        "type": "complete_the_sentence",
+        "category": "lexis_phrasal_verbs",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "We ran ___ of storage space last night.",
+        "expected": "out",
+        "accept": [],
+        "typicalError": "ran off / ran of"
+      },
+      {
+        "id": "form-05-g09",
+        "type": "correct_the_sentence",
+        "category": "grammar_countable_uncountable",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "She gave me many useful advices.",
+        "expected": "She gave me a lot of useful advice.",
+        "accept": [
+          "She gave me some useful advice.",
+          "She gave me lots of useful advice."
+        ],
+        "typicalError": "advices"
+      },
+      {
+        "id": "form-05-g10",
+        "type": "complete_the_sentence",
+        "category": "grammar_verb_patterns",
+        "instruction": "Say the whole sentence, with the correct form of the verb in brackets.",
+        "prompt": "He is used to ___ (work) with large datasets.",
+        "expected": "working",
+        "accept": [],
+        "typicalError": "used to work"
+      },
+      {
+        "id": "form-05-g11",
+        "type": "rephrase",
+        "category": "register_politeness_softening",
+        "instruction": "Say it again in a more polite way, as you would to a client.",
+        "prompt": "Make this more polite, as if you were writing to a client: \"Tell me the price.\"",
+        "expected": "Could you tell me the price, please?",
+        "accept": [
+          "Could you let me know the price?",
+          "Would you mind telling me the price?",
+          "Would it be possible to know the price?"
+        ],
+        "typicalError": "imperative with no softening"
+      },
+      {
+        "id": "form-05-g12",
+        "type": "correct_the_sentence",
+        "category": "grammar_passive_voice",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The files were been uploaded last night.",
+        "expected": "The files were uploaded last night.",
+        "accept": [
+          "The files got uploaded last night.",
+          "The files have been uploaded."
+        ],
+        "typicalError": "were been: double auxiliary in the passive"
+      }
+    ]
+  }
+}

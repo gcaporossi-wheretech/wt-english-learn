@@ -1,0 +1,667 @@
+{
+  "formId": "form-04",
+  "version": 1,
+  "purpose": "periodic",
+  "reading": {
+    "sentences": [
+      {
+        "id": "form-04-r1",
+        "focus": "th",
+        "targets": [
+          "pronunciation_th"
+        ],
+        "text": "The thirty-three tests showed that the other thresholds were neither too high nor too low."
+      },
+      {
+        "id": "form-04-r2",
+        "focus": "vowel_length",
+        "targets": [
+          "pronunciation_vowel_length"
+        ],
+        "text": "We need to feel confident that each address is still in the full list before we leave the site."
+      },
+      {
+        "id": "form-04-r3",
+        "focus": "word_stress",
+        "targets": [
+          "pronunciation_word_stress",
+          "pronunciation_schwa_reduction"
+        ],
+        "text": "The geographic coordinates and the administrative boundaries are essential for any reliable analysis."
+      },
+      {
+        "id": "form-04-r4",
+        "focus": "h_and_endings",
+        "targets": [
+          "pronunciation_h_sound",
+          "pronunciation_inflection_endings"
+        ],
+        "text": "Hundreds of homes had been geocoded wrongly, but he helped fix them, and the whole file was reloaded."
+      },
+      {
+        "id": "form-04-r5",
+        "focus": "final_consonants_clusters",
+        "targets": [
+          "pronunciation_final_consonants",
+          "pronunciation_consonant_clusters"
+        ],
+        "text": "The script checks each street name against the official list and flags the specific errors."
+      },
+      {
+        "id": "form-04-r6",
+        "focus": "intonation",
+        "targets": [
+          "prosody_intonation_contour",
+          "prosody_sentence_stress"
+        ],
+        "text": "Does the address exist, or is it just a street name without a number?"
+      }
+    ],
+    "paragraph": {
+      "id": "form-04-rp",
+      "focus": "technical_paragraph",
+      "targets": [
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "pronunciation_schwa_reduction"
+      ],
+      "text": "Geocoding converts a postal address into coordinates on the map. The quality of the result depends on the reference data, on how the address is written, and on the matching rules. A match score tells us how confident the geocoder is: we accept results above ninety, we review those between seventy and ninety, and we reject the rest. Common problems are abbreviations, missing house numbers and new streets that are not yet in the reference data. We track the match rate every month and report it to the customer."
+    }
+  },
+  "speaking": {
+    "tasks": [
+      {
+        "id": "form-04-s1",
+        "type": "self_introduction",
+        "prompt": "Introduce yourself to a new colleague from another country who joins a project: your role, your background, and what you are working on.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-04-s2",
+        "type": "explain_to_non_technical",
+        "prompt": "Explain to a non-technical manager why the quality of address data matters for a service that sends technicians to customers.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-04-s3",
+        "type": "defend_opinion",
+        "prompt": "Should public geographic data be free for everyone? Give your opinion and defend it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-04-s4",
+        "type": "difficult_question_in_demo",
+        "prompt": "A customer says during a demo: \"The result on the map is wrong for my address. Is this a bug?\" Answer as you would in the demo.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "passages": [
+      {
+        "id": "form-04-l1",
+        "kind": "voicemail",
+        "targetLevel": "B1",
+        "voice": "en-US-JennyNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Hello, it's Marta from the warehouse team. I'm calling about the delivery app you installed last week. Drivers say that the map doesn't show the new industrial area, so they can't find the customers there. Could you check if the data is up to date? Also, one of the drivers lost his tablet, so we need a new one and a new login. It's a bit urgent because we have forty deliveries in that area tomorrow morning. You can call me on my mobile any time before six. Thanks a lot.",
+        "questions": [
+          {
+            "id": "form-04-l1q1",
+            "text": "What problem do the drivers have?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The map does not show the new industrial area."
+              },
+              {
+                "key": "B",
+                "text": "The app keeps crashing."
+              },
+              {
+                "key": "C",
+                "text": "The login does not work."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-04-l1q2",
+            "text": "How many deliveries are planned for tomorrow morning in that area?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Fourteen."
+              },
+              {
+                "key": "B",
+                "text": "Forty."
+              },
+              {
+                "key": "C",
+                "text": "Four hundred."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-04-l1q3",
+            "text": "What else does Marta need?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A bigger map."
+              },
+              {
+                "key": "B",
+                "text": "A training session."
+              },
+              {
+                "key": "C",
+                "text": "A replacement tablet and a new login."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-04-l1o",
+          "text": "Summarise the two problems and explain why it is urgent.",
+          "criteria": [
+            "The map misses the new industrial area",
+            "A driver lost a tablet, so a new device and login are needed",
+            "Forty deliveries in that area tomorrow morning"
+          ]
+        }
+      },
+      {
+        "id": "form-04-l2",
+        "kind": "meeting_excerpt",
+        "targetLevel": "B2",
+        "voice": "en-GB-LibbyNeural",
+        "accent": "en-GB",
+        "speed": "normal",
+        "text": "Okay, on the data quality issue: we found that about twelve percent of the addresses in the customer file don't geocode properly. Most of them are in small villages where the street names are in the local dialect or spelled differently. We could buy a better reference dataset, but that costs around fifteen thousand a year, and I'm not convinced it would solve the problem. A cheaper approach is to ask the customer to correct the worst addresses by hand, using a simple web form that we provide. The risk is that they'll say it's our job. So I'd start by showing them the list and the cost of the alternative, then let them decide.",
+        "questions": [
+          {
+            "id": "form-04-l2q1",
+            "text": "What percentage of the addresses fail to geocode?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About two percent."
+              },
+              {
+                "key": "B",
+                "text": "About twelve percent."
+              },
+              {
+                "key": "C",
+                "text": "About fifty percent."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-04-l2q2",
+            "text": "Why do so many fail?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Many are in small villages with local spellings."
+              },
+              {
+                "key": "B",
+                "text": "The file is corrupt."
+              },
+              {
+                "key": "C",
+                "text": "The software is out of date."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-04-l2q3",
+            "text": "What does the speaker plan to do first?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Correct the addresses themselves."
+              },
+              {
+                "key": "B",
+                "text": "Buy the dataset."
+              },
+              {
+                "key": "C",
+                "text": "Show the customer the list and the cost of the alternative."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-04-l2o",
+          "text": "What are the two ways of improving the data, and what is the risk of the cheaper one?",
+          "criteria": [
+            "Buy a better reference dataset, about fifteen thousand a year, with doubtful results",
+            "Ask the customer to correct the worst addresses with a web form",
+            "Risk: the customer may say it is the supplier's job"
+          ]
+        }
+      },
+      {
+        "id": "form-04-l3",
+        "kind": "conference_question",
+        "targetLevel": "B2",
+        "voice": "en-AU-WilliamNeural",
+        "accent": "en-AU",
+        "speed": "normal",
+        "text": "Good afternoon. I'm from a mining company in Western Australia. We use GIS to track equipment across several sites, and one of our problems is that the positions come from different systems, with different coordinate systems and different update rates. Some update every second, some every minute. It means that when we put everything on one map, vehicles seem to jump around. Is the best practice to standardise at the source, or to fix everything in the middle, at the integration layer? And how do you decide what update rate is good enough for a safety application?",
+        "questions": [
+          {
+            "id": "form-04-l3q1",
+            "text": "What industry is the speaker in?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Shipping."
+              },
+              {
+                "key": "B",
+                "text": "Mining."
+              },
+              {
+                "key": "C",
+                "text": "Farming."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-04-l3q2",
+            "text": "Why do the vehicles seem to jump around?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The positions have different coordinate systems and update rates."
+              },
+              {
+                "key": "B",
+                "text": "The GPS signal is poor."
+              },
+              {
+                "key": "C",
+                "text": "The software has bugs."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-04-l3q3",
+            "text": "What does the speaker ask about safety applications?",
+            "options": [
+              {
+                "key": "A",
+                "text": "How to train drivers."
+              },
+              {
+                "key": "B",
+                "text": "Which vendor is the safest."
+              },
+              {
+                "key": "C",
+                "text": "What update rate is good enough."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-04-l3o",
+          "text": "Why do vehicles seem to jump around on the map, and what choice is the speaker asking about?",
+          "criteria": [
+            "Positions come from different systems with different coordinate systems and update rates, from one second to one minute",
+            "Standardise at the source or fix it in the integration layer"
+          ]
+        }
+      },
+      {
+        "id": "form-04-l4",
+        "kind": "partner_call",
+        "targetLevel": "B2+",
+        "voice": "en-GB-RyanNeural",
+        "accent": "en-GB",
+        "speed": "fast",
+        "text": "Listen, I'll level with you. When we signed with you last year, we were promised a response within four hours on critical issues. Over the last quarter, the average has been closer to eleven, and twice we waited more than a day. I understand your team has been under pressure, and I don't want to turn this into a fight. But my CEO is asking questions, and I need to give him something. What I'd like is a short written plan, by Friday, explaining how you'll bring the response time back to four hours, and a credit on the next invoice for the periods when you missed the target. If we have that, I'm happy to continue. If not, I'll have to look at the alternatives.",
+        "questions": [
+          {
+            "id": "form-04-l4q1",
+            "text": "What was promised when they signed?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Weekly reports."
+              },
+              {
+                "key": "B",
+                "text": "A response within eleven hours."
+              },
+              {
+                "key": "C",
+                "text": "A response within four hours on critical issues."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-04-l4q2",
+            "text": "What has the average response time been recently?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About four hours."
+              },
+              {
+                "key": "B",
+                "text": "About eleven hours."
+              },
+              {
+                "key": "C",
+                "text": "About one day."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-04-l4q3",
+            "text": "What does the caller ask for?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A meeting with his CEO."
+              },
+              {
+                "key": "B",
+                "text": "A refund of the whole contract."
+              },
+              {
+                "key": "C",
+                "text": "A written plan by Friday and a credit on the next invoice."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-04-l4o",
+          "text": "How does the caller describe his own attitude, and what will he do if he does not get what he asks for?",
+          "criteria": [
+            "He understands the team is under pressure and does not want a fight",
+            "He will look at the alternatives"
+          ]
+        }
+      },
+      {
+        "id": "form-04-l5",
+        "kind": "briefing",
+        "targetLevel": "C1",
+        "voice": "en-US-AriaNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Let me explain why the migration is taking longer than we told you. In the beginning we assumed that the data was consistent, because the customer told us it was. When we started loading it, we found around thirty thousand duplicated parcels, and about a fifth of the records with no owner. We could have loaded the data anyway and cleaned it later, but that would have meant carrying the problems into the new system, which, in my experience, nobody ever really fixes afterwards. So we decided to stop and clean first. It's costing us three weeks, but the alternative would have cost us credibility, and I'd rather explain a delay now than defend bad data next year.",
+        "questions": [
+          {
+            "id": "form-04-l5q1",
+            "text": "What did the team find in the data?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Duplicated parcels and records with no owner."
+              },
+              {
+                "key": "B",
+                "text": "Missing servers."
+              },
+              {
+                "key": "C",
+                "text": "Corrupt backups."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-04-l5q2",
+            "text": "Why did they not load the data first and clean it later?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The new system could not accept it."
+              },
+              {
+                "key": "B",
+                "text": "Problems usually stay once they are in the new system."
+              },
+              {
+                "key": "C",
+                "text": "The customer refused."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-04-l5q3",
+            "text": "How long is the delay?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Three days."
+              },
+              {
+                "key": "B",
+                "text": "A month."
+              },
+              {
+                "key": "C",
+                "text": "Three weeks."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-04-l5o",
+          "text": "Why is the project late, and how does the speaker justify the decision?",
+          "criteria": [
+            "The data was not consistent: duplicated parcels and records with no owner",
+            "Cleaning first avoids carrying the problems into the new system",
+            "The speaker would rather explain a delay now than defend bad data later"
+          ]
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "items": [
+      {
+        "id": "form-04-g01",
+        "type": "complete_the_sentence",
+        "category": "grammar_present_perfect_vs_past",
+        "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
+        "prompt": "She ___ (work) here since she graduated.",
+        "expected": "has worked",
+        "accept": [
+          "has been working",
+          "'s worked",
+          "'s been working"
+        ],
+        "typicalError": "works here since"
+      },
+      {
+        "id": "form-04-g02",
+        "type": "complete_the_sentence",
+        "category": "grammar_prepositions",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "We rely ___ open-source libraries.",
+        "expected": "on",
+        "accept": [
+          "upon"
+        ],
+        "typicalError": "rely of / rely in"
+      },
+      {
+        "id": "form-04-g03",
+        "type": "complete_the_sentence",
+        "category": "grammar_articles",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "He is ___ engineer with ten years of experience.",
+        "expected": "an",
+        "accept": [],
+        "typicalError": "a engineer"
+      },
+      {
+        "id": "form-04-g04",
+        "type": "correct_the_sentence",
+        "category": "false_friend_word",
+        "instruction": "Listen. One word is wrong. Say the sentence again, correctly.",
+        "prompt": "The argument of our talk is geocoding quality.",
+        "expected": "The topic of our talk is geocoding quality.",
+        "accept": [
+          "The subject of our talk is geocoding quality.",
+          "Our talk is about geocoding quality.",
+          "The theme of our talk is geocoding quality."
+        ],
+        "typicalError": "argument used for 'argomento'"
+      },
+      {
+        "id": "form-04-g05",
+        "type": "correct_the_sentence",
+        "category": "grammar_word_order",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "We use always the latest version.",
+        "expected": "We always use the latest version.",
+        "accept": [
+          "We always use the newest version."
+        ],
+        "typicalError": "adverb after the verb, as in Italian"
+      },
+      {
+        "id": "form-04-g06",
+        "type": "choose_the_best",
+        "category": "lexis_collocation",
+        "instruction": "Which one sounds more natural? Say the whole natural sentence.",
+        "prompt": "Which sounds natural: \"a heavy workload\" or \"a strong workload\"?",
+        "expected": "A heavy workload.",
+        "accept": [
+          "heavy workload"
+        ],
+        "typicalError": "strong workload"
+      },
+      {
+        "id": "form-04-g07",
+        "type": "complete_the_sentence",
+        "category": "grammar_conditionals",
+        "instruction": "Say the whole sentence, with the correct forms of the verbs in brackets.",
+        "prompt": "If we ___ (have) a larger budget, we ___ (hire) two more developers.",
+        "expected": "had / would hire",
+        "accept": [
+          "had / 'd hire",
+          "had / could hire"
+        ],
+        "typicalError": "if we would have"
+      },
+      {
+        "id": "form-04-g08",
+        "type": "complete_the_sentence",
+        "category": "lexis_phrasal_verbs",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "Please fill ___ this form before the workshop.",
+        "expected": "in",
+        "accept": [
+          "out"
+        ],
+        "typicalError": "fill up"
+      },
+      {
+        "id": "form-04-g09",
+        "type": "correct_the_sentence",
+        "category": "grammar_countable_uncountable",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "We have too many equipments in the office.",
+        "expected": "We have too much equipment in the office.",
+        "accept": [
+          "We have too much equipment in our office."
+        ],
+        "typicalError": "equipments / many equipment"
+      },
+      {
+        "id": "form-04-g10",
+        "type": "complete_the_sentence",
+        "category": "grammar_verb_patterns",
+        "instruction": "Say the whole sentence, with the correct form of the verb in brackets.",
+        "prompt": "They insisted ___ (have) a written agreement.",
+        "expected": "on having",
+        "accept": [],
+        "typicalError": "insisted to have"
+      },
+      {
+        "id": "form-04-g11",
+        "type": "rephrase",
+        "category": "register_politeness_softening",
+        "instruction": "Say it again in a more polite way, as you would to a client.",
+        "prompt": "Make this more polite, as if you were speaking to a partner: \"I disagree with you.\"",
+        "expected": "I see it a little differently.",
+        "accept": [
+          "I'm not sure I agree with that.",
+          "I understand your point, but I see it differently.",
+          "I'm afraid I see it differently."
+        ],
+        "typicalError": "flat disagreement with no softening"
+      },
+      {
+        "id": "form-04-g12",
+        "type": "correct_the_sentence",
+        "category": "grammar_passive_voice",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The tool is using by thousands of people.",
+        "expected": "The tool is used by thousands of people.",
+        "accept": [
+          "The tool is being used by thousands of people."
+        ],
+        "typicalError": "present participle instead of past participle in the passive"
+      }
+    ]
+  }
+}

@@ -72,6 +72,7 @@ struct ContentView: View {
         case .listening: engine.partialText.isEmpty ? "Ti ascolto…" : "🎙 \(engine.partialText)"
         case .thinking: "Il tutor sta pensando…"
         case .speaking: "Il tutor parla. Puoi interromperlo parlando."
+        case .paused: "In pausa."
         case .error(let message): message
         }
     }
@@ -160,29 +161,35 @@ struct SettingsView: View {
     @Environment(ConversationEngine.self) private var engine
     @Environment(\.dismiss) private var dismiss
     @State private var token = Keychain.get("appToken") ?? ""
-    @State private var weakPoints = ""
+    @State private var proxyURL = AppSettings.proxyBaseURLOverride ?? ""
+    @State private var activePoints: [String] = []
 
     var body: some View {
         NavigationStack {
             Form {
                 Section("Accesso al proxy") {
                     SecureField("APP_TOKEN", text: $token)
+                    TextField("URL del proxy (vuoto = predefinito)", text: $proxyURL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
                     Text(AppConfig.proxyBaseURL.absoluteString).font(.caption).foregroundStyle(.secondary)
                 }
-                Section("Punti deboli attivi (uno per riga)") {
-                    TextEditor(text: $weakPoints).frame(minHeight: 100)
-                    Text("Dopo il test di livello li imposterà il profilo.").font(.caption).foregroundStyle(.secondary)
+                Section("Punti deboli attivi") {
+                    if activePoints.isEmpty {
+                        Text("Nessuno per ora: si calcolano dal test di livello e dalle sessioni.").font(.caption).foregroundStyle(.secondary)
+                    }
+                    ForEach(activePoints, id: \.self) { Text($0).font(.footnote) }
                 }
             }
             .navigationTitle("Impostazioni")
             .toolbar {
                 Button("Salva") {
                     Keychain.set(token.trimmingCharacters(in: .whitespacesAndNewlines), for: "appToken")
-                    engine.weakPoints = weakPoints.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                    AppSettings.proxyBaseURLOverride = proxyURL
                     dismiss()
                 }
             }
-            .onAppear { weakPoints = engine.weakPoints.joined(separator: "\n") }
+            .onAppear { activePoints = WeakPointRegistry.shared.weakPointStrings() }
         }
     }
 }

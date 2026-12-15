@@ -15,6 +15,8 @@ COPY --from=build /app/backend/node_modules ./backend/node_modules
 COPY --from=build /app/backend/dist ./backend/dist
 COPY backend/package.json ./backend/
 COPY prompts ./prompts
+COPY schema ./schema
+COPY assessment ./assessment
 COPY web ./web
 USER node
 EXPOSE 8080

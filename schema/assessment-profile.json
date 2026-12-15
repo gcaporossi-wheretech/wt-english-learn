@@ -1,0 +1,555 @@
+{
+  "title": "AssessmentProfile",
+  "description": "Output of the placement/periodic test evaluation (prompts/assessment-rubric.md). Keys are snake_case; the proxy converts them to camelCase and turns \"n/a\" level / 0 value into null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "areas",
+    "overall",
+    "speaking",
+    "item_scores",
+    "listening_open_scores",
+    "active_weak_points",
+    "critical_sounds",
+    "tutor_advice",
+    "reliability"
+  ],
+  "properties": {
+    "areas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pronunciation",
+        "fluency",
+        "grammar",
+        "lexis",
+        "listening"
+      ],
+      "properties": {
+        "pronunciation": {
+          "$ref": "#/$defs/criterion"
+        },
+        "fluency": {
+          "$ref": "#/$defs/criterion"
+        },
+        "grammar": {
+          "$ref": "#/$defs/criterion"
+        },
+        "lexis": {
+          "$ref": "#/$defs/criterion"
+        },
+        "listening": {
+          "$ref": "#/$defs/criterion"
+        }
+      }
+    },
+    "overall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "value"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "A2",
+            "A2+",
+            "B1",
+            "B1+",
+            "B2",
+            "B2+",
+            "C1",
+            "C1+",
+            "C2",
+            "n/a"
+          ],
+          "description": "CEFR level with half steps; \"n/a\" where the rubric says null"
+        },
+        "value": {
+          "type": "number",
+          "enum": [
+            0,
+            1,
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            4.5,
+            5
+          ],
+          "description": "1.0=A2 ... 5.0=C2; 0 where the rubric says null"
+        }
+      }
+    },
+    "speaking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criteria",
+        "tasks"
+      ],
+      "properties": {
+        "criteria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "range",
+            "grammatical_accuracy",
+            "fluency_coherence",
+            "interaction",
+            "professional_lexis"
+          ],
+          "properties": {
+            "range": {
+              "$ref": "#/$defs/criterion"
+            },
+            "grammatical_accuracy": {
+              "$ref": "#/$defs/criterion"
+            },
+            "fluency_coherence": {
+              "$ref": "#/$defs/criterion"
+            },
+            "interaction": {
+              "$ref": "#/$defs/criterion"
+            },
+            "professional_lexis": {
+              "$ref": "#/$defs/criterion"
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "insufficient",
+              "scores"
+            ],
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "insufficient": {
+                "type": "boolean"
+              },
+              "scores": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "range",
+                  "grammatical_accuracy",
+                  "fluency_coherence",
+                  "interaction",
+                  "professional_lexis"
+                ],
+                "properties": {
+                  "range": {
+                    "type": "number",
+                    "enum": [
+                      0,
+                      1,
+                      1.5,
+                      2,
+                      2.5,
+                      3,
+                      3.5,
+                      4,
+                      4.5,
+                      5
+                    ],
+                    "description": "1.0=A2 ... 5.0=C2; 0 where the rubric says null"
+                  },
+                  "grammatical_accuracy": {
+                    "type": "number",
+                    "enum": [
+                      0,
+                      1,
+                      1.5,
+                      2,
+                      2.5,
+                      3,
+                      3.5,
+                      4,
+                      4.5,
+                      5
+                    ],
+                    "description": "1.0=A2 ... 5.0=C2; 0 where the rubric says null"
+                  },
+                  "fluency_coherence": {
+                    "type": "number",
+                    "enum": [
+                      0,
+                      1,
+                      1.5,
+                      2,
+                      2.5,
+                      3,
+                      3.5,
+                      4,
+                      4.5,
+                      5
+                    ],
+                    "description": "1.0=A2 ... 5.0=C2; 0 where the rubric says null"
+                  },
+                  "interaction": {
+                    "type": "number",
+                    "enum": [
+                      0,
+                      1,
+                      1.5,
+                      2,
+                      2.5,
+                      3,
+                      3.5,
+                      4,
+                      4.5,
+                      5
+                    ],
+                    "description": "1.0=A2 ... 5.0=C2; 0 where the rubric says null"
+                  },
+                  "professional_lexis": {
+                    "type": "number",
+                    "enum": [
+                      0,
+                      1,
+                      1.5,
+                      2,
+                      2.5,
+                      3,
+                      3.5,
+                      4,
+                      4.5,
+                      5
+                    ],
+                    "description": "1.0=A2 ... 5.0=C2; 0 where the rubric says null"
+                  }
+                }
+              }
+            }
+          },
+          "description": "One item per speaking task s1..s4; scores are 0 when insufficient or when the criterion does not apply"
+        }
+      }
+    },
+    "item_scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "score",
+          "note",
+          "pattern"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number",
+            "enum": [
+              0,
+              0.5,
+              1
+            ]
+          },
+          "note": {
+            "type": "string",
+            "description": "One short note on the error observed, empty string if none"
+          },
+          "pattern": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Pattern key if an error is detected, otherwise null"
+          }
+        }
+      },
+      "description": "One item per grammar/vocabulary item"
+    },
+    "listening_open_scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "score"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "description": "One item per listening passage"
+    },
+    "active_weak_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "pattern",
+          "pattern_label",
+          "example_original",
+          "example_corrected",
+          "severity",
+          "practice_sentence"
+        ],
+        "properties": {
+          "category": {
+            "$ref": "#/$defs/category"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "pattern_label": {
+            "type": "string",
+            "description": "At most 8 words"
+          },
+          "example_original": {
+            "type": "string",
+            "description": "At most 15 words"
+          },
+          "example_corrected": {
+            "type": "string",
+            "description": "At most 15 words; for a sound the word with target IPA"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "practice_sentence": {
+            "type": "string",
+            "description": "8-18 words, GIS or professional context, uses the corrected form"
+          }
+        }
+      },
+      "description": "Exactly 3 items ranked by importance"
+    },
+    "critical_sounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ipa",
+          "words",
+          "category"
+        ],
+        "properties": {
+          "ipa": {
+            "type": "string"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Up to 4 example words"
+          },
+          "category": {
+            "$ref": "#/$defs/category"
+          }
+        }
+      },
+      "description": "Up to 5 items"
+    },
+    "tutor_advice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_speed",
+        "vocabulary_complexity",
+        "pronunciation_emphasis",
+        "notes"
+      ],
+      "properties": {
+        "start_speed": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "normal",
+            "fast"
+          ]
+        },
+        "vocabulary_complexity": {
+          "type": "string",
+          "enum": [
+            "b1",
+            "b2",
+            "c1"
+          ]
+        },
+        "pronunciation_emphasis": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Up to two sentences in English"
+        }
+      }
+    },
+    "reliability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flags",
+        "insufficient_sections"
+      ],
+      "properties": {
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "floor",
+              "short_response",
+              "speaking_invalid",
+              "noisy_audio",
+              "listening_closed_only",
+              "section_missing"
+            ]
+          },
+          "description": "Empty if none"
+        },
+        "insufficient_sections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "reading",
+              "speaking",
+              "listening",
+              "grammar"
+            ]
+          },
+          "description": "Empty if none"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "grammar_tense_aspect",
+        "grammar_present_perfect_vs_past",
+        "grammar_future_forms",
+        "grammar_conditionals",
+        "grammar_subject_verb_agreement",
+        "grammar_modal_verbs",
+        "grammar_passive_voice",
+        "grammar_articles",
+        "grammar_prepositions",
+        "grammar_word_order",
+        "grammar_countable_uncountable",
+        "grammar_verb_patterns",
+        "grammar_question_formation",
+        "grammar_relative_clauses_pronouns",
+        "grammar_comparatives_quantifiers",
+        "lexis_wrong_word",
+        "lexis_collocation",
+        "lexis_phrasal_verbs",
+        "lexis_word_formation",
+        "lexis_limited_range",
+        "false_friend_word",
+        "calque_from_italian",
+        "pronunciation_th",
+        "pronunciation_vowel_length",
+        "pronunciation_vowel_quality",
+        "pronunciation_schwa_reduction",
+        "pronunciation_word_stress",
+        "pronunciation_h_sound",
+        "pronunciation_final_consonants",
+        "pronunciation_inflection_endings",
+        "pronunciation_consonant_clusters",
+        "pronunciation_silent_letters_spelling",
+        "prosody_sentence_stress",
+        "prosody_intonation_contour",
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "register_politeness_softening",
+        "register_formality_mismatch",
+        "discourse_connectors_cohesion",
+        "discourse_structure_signposting",
+        "fluency_hesitation_and_repairs",
+        "other_error"
+      ]
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "A2",
+            "A2+",
+            "B1",
+            "B1+",
+            "B2",
+            "B2+",
+            "C1",
+            "C1+",
+            "C2",
+            "n/a"
+          ],
+          "description": "CEFR level with half steps; \"n/a\" where the rubric says null"
+        },
+        "value": {
+          "type": "number",
+          "enum": [
+            0,
+            1,
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            4.5,
+            5
+          ],
+          "description": "1.0=A2 ... 5.0=C2; 0 where the rubric says null"
+        },
+        "evidence": {
+          "type": "string",
+          "description": "One sentence with a short quote or number; empty string if n/a"
+        }
+      }
+    }
+  }
+}

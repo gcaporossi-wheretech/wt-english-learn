@@ -1,0 +1,661 @@
+{
+  "formId": "form-02",
+  "version": 1,
+  "purpose": "periodic",
+  "reading": {
+    "sentences": [
+      {
+        "id": "form-02-r1",
+        "focus": "th",
+        "targets": [
+          "pronunciation_th"
+        ],
+        "text": "Neither of the other methods was as thorough as the one that the author suggested."
+      },
+      {
+        "id": "form-02-r2",
+        "focus": "vowel_length",
+        "targets": [
+          "pronunciation_vowel_length"
+        ],
+        "text": "Please fill the cache before you leave, so each user will see the full map at once."
+      },
+      {
+        "id": "form-02-r3",
+        "focus": "word_stress",
+        "targets": [
+          "pronunciation_word_stress",
+          "pronunciation_schwa_reduction"
+        ],
+        "text": "The development of the interactive visualisation was a significant achievement for the technical department."
+      },
+      {
+        "id": "form-02-r4",
+        "focus": "h_and_endings",
+        "targets": [
+          "pronunciation_h_sound",
+          "pronunciation_inflection_endings"
+        ],
+        "text": "Her whole team has helped us handle the heavy load that had hit the hosted service."
+      },
+      {
+        "id": "form-02-r5",
+        "focus": "final_consonants_clusters",
+        "targets": [
+          "pronunciation_final_consonants",
+          "pronunciation_consonant_clusters"
+        ],
+        "text": "Special scripts rebuild the tile cache and send the status to the web server."
+      },
+      {
+        "id": "form-02-r6",
+        "focus": "intonation",
+        "targets": [
+          "prosody_intonation_contour",
+          "prosody_sentence_stress"
+        ],
+        "text": "Should we cache the tiles at night, or only when the traffic is low?"
+      }
+    ],
+    "paragraph": {
+      "id": "form-02-rp",
+      "focus": "technical_paragraph",
+      "targets": [
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "pronunciation_schwa_reduction"
+      ],
+      "text": "Map tiles are small images that the server prepares in advance for each zoom level. Without a cache, the server has to draw every map from scratch, which is slow when thousands of people open the application at the same time. With a cache, the browser simply downloads the tiles it needs. The disadvantage is that the tiles must be rebuilt when the data changes, so we update only the areas that have changed. For data that changes every minute, we use dynamic layers instead."
+    }
+  },
+  "speaking": {
+    "tasks": [
+      {
+        "id": "form-02-s1",
+        "type": "self_introduction",
+        "prompt": "Introduce yourself at the start of a call with a vendor you have not met: your name, your company, your responsibilities and your experience.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-02-s2",
+        "type": "explain_to_non_technical",
+        "prompt": "Explain to a non-technical director what caching map tiles means and why it makes the application faster.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-02-s3",
+        "type": "defend_opinion",
+        "prompt": "Is it a good idea to let AI tools write code for a production system? Give your opinion and defend it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-02-s4",
+        "type": "difficult_question_in_demo",
+        "prompt": "During a presentation, an attendee says: \"We tried something like this two years ago and it failed. What makes you think it will work now?\" Answer as you would on stage.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "passages": [
+      {
+        "id": "form-02-l1",
+        "kind": "voicemail",
+        "targetLevel": "B1",
+        "voice": "en-US-AriaNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Hi, it's Julia from the finance office at Northfield Water. I'm calling about the invoice for the licence renewal. We received it this morning, but the purchase order number is missing, and our system won't accept it without one. Could you send a corrected invoice by Friday? The correct number is forty-five, eleven ninety. Also, the amount is right, so nothing else needs to change. If you have questions, I'm in the office until five today. Thank you.",
+        "questions": [
+          {
+            "id": "form-02-l1q1",
+            "text": "What is wrong with the invoice?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The amount is wrong."
+              },
+              {
+                "key": "B",
+                "text": "The purchase order number is missing."
+              },
+              {
+                "key": "C",
+                "text": "The company name is wrong."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-02-l1q2",
+            "text": "When does Julia want the corrected invoice?",
+            "options": [
+              {
+                "key": "A",
+                "text": "By Friday."
+              },
+              {
+                "key": "B",
+                "text": "Today."
+              },
+              {
+                "key": "C",
+                "text": "Next month."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-02-l1q3",
+            "text": "What does Julia say about the amount?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is too high."
+              },
+              {
+                "key": "B",
+                "text": "It must be checked."
+              },
+              {
+                "key": "C",
+                "text": "It is correct."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-02-l1o",
+          "text": "What does Julia need, and what does she say does not need to change?",
+          "criteria": [
+            "A corrected invoice with the purchase order number, by Friday",
+            "The amount is right and nothing else needs to change"
+          ]
+        }
+      },
+      {
+        "id": "form-02-l2",
+        "kind": "meeting_excerpt",
+        "targetLevel": "B2",
+        "voice": "en-GB-RyanNeural",
+        "accent": "en-GB",
+        "speed": "normal",
+        "text": "So the performance tests came back this morning, and the results are mixed. The good news is that with tile caching switched on, the map loads in under a second for most users. The bad news is that the cache doesn't help with the editing layers, because they change all the time, and there the response time is still around four seconds. Sam suggests we simply tell customers to expect it. I disagree. Four seconds feels very slow when you're drawing a polygon. I'd rather spend a week optimising the queries, and if that doesn't work, then we talk about the message to customers.",
+        "questions": [
+          {
+            "id": "form-02-l2q1",
+            "text": "With caching, how fast does the map load for most users?",
+            "options": [
+              {
+                "key": "A",
+                "text": "In under a second."
+              },
+              {
+                "key": "B",
+                "text": "In about four seconds."
+              },
+              {
+                "key": "C",
+                "text": "In about ten seconds."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-02-l2q2",
+            "text": "Why does the cache not help the editing layers?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They are not published."
+              },
+              {
+                "key": "B",
+                "text": "They are too large."
+              },
+              {
+                "key": "C",
+                "text": "They change all the time."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-02-l2q3",
+            "text": "What does the speaker want to do?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Tell customers to expect delays."
+              },
+              {
+                "key": "B",
+                "text": "Spend a week optimising the queries first."
+              },
+              {
+                "key": "C",
+                "text": "Switch off the cache."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-02-l2o",
+          "text": "What does Sam suggest, and why does the speaker disagree?",
+          "criteria": [
+            "Sam: tell customers to expect the delay",
+            "Speaker: four seconds feels too slow when drawing a polygon, so optimise the queries first"
+          ]
+        }
+      },
+      {
+        "id": "form-02-l3",
+        "kind": "conference_question",
+        "targetLevel": "B2",
+        "voice": "en-IE-ConnorNeural",
+        "accent": "en-IE",
+        "speed": "normal",
+        "text": "Hello, I'm from a mapping company in Dublin. We've been using vector tiles for about a year and customers love how fast they are, but we have a problem with updates. When a road changes, it takes up to six hours for the new tiles to appear, because we rebuild the whole region every night. I wonder whether you'd recommend incremental updates, so only the changed area is rebuilt, or whether that's too complicated to maintain. And how do you deal with clients who've cached the old tiles in their browser?",
+        "questions": [
+          {
+            "id": "form-02-l3q1",
+            "text": "Where is the speaker's company based?",
+            "options": [
+              {
+                "key": "A",
+                "text": "In Cork."
+              },
+              {
+                "key": "B",
+                "text": "In Dublin."
+              },
+              {
+                "key": "C",
+                "text": "In Belfast."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-02-l3q2",
+            "text": "How long can an update take to appear?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Up to six hours."
+              },
+              {
+                "key": "B",
+                "text": "Up to a day."
+              },
+              {
+                "key": "C",
+                "text": "Up to an hour."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-02-l3q3",
+            "text": "What is the speaker asking about?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The price of vector tiles."
+              },
+              {
+                "key": "B",
+                "text": "How to replace vector tiles with raster tiles."
+              },
+              {
+                "key": "C",
+                "text": "Incremental updates and how to handle tiles cached in browsers."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-02-l3o",
+          "text": "What problem does the speaker describe, and what does he ask about browsers?",
+          "criteria": [
+            "New tiles take up to six hours because the whole region is rebuilt every night",
+            "How to deal with clients who have cached the old tiles in their browser"
+          ]
+        }
+      },
+      {
+        "id": "form-02-l4",
+        "kind": "partner_call",
+        "targetLevel": "B2+",
+        "voice": "en-GB-SoniaNeural",
+        "accent": "en-GB",
+        "speed": "fast",
+        "text": "I wanted to call before the contract goes to legal, because there's something I should be upfront about. Our team is happy with the platform, and technically we've got no complaints. What worries me is the exit. If we ever decide to leave, we want to be able to take our data out in an open format, with no extra fees, and ideally within thirty days of notice. At the moment the contract says ninety days and charges for the export. That's a deal-breaker for our legal department, even if it's unlikely we'd ever leave. If you could change that clause, we could sign within two weeks. If not, I'm afraid we'd have to renegotiate the entire thing, which would take until the autumn.",
+        "questions": [
+          {
+            "id": "form-02-l4q1",
+            "text": "What is the caller's main concern?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Technical problems."
+              },
+              {
+                "key": "B",
+                "text": "Being able to leave and take the data out."
+              },
+              {
+                "key": "C",
+                "text": "The price of the platform."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-02-l4q2",
+            "text": "What does the contract currently say about the export?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Ninety days, with fees."
+              },
+              {
+                "key": "B",
+                "text": "Thirty days, free of charge."
+              },
+              {
+                "key": "C",
+                "text": "Sixty days, with no export."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-02-l4q3",
+            "text": "What will happen if the clause is changed?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Legal will cancel the contract."
+              },
+              {
+                "key": "B",
+                "text": "They will renegotiate until the autumn."
+              },
+              {
+                "key": "C",
+                "text": "They can sign within two weeks."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-02-l4o",
+          "text": "What exactly does the caller want to change, and what happens if the supplier refuses?",
+          "criteria": [
+            "Exit clause: export in an open format, no fees, within thirty days (now ninety days plus fees)",
+            "If refused: renegotiate everything, until the autumn"
+          ]
+        }
+      },
+      {
+        "id": "form-02-l5",
+        "kind": "briefing",
+        "targetLevel": "C1",
+        "voice": "en-US-JennyNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Let me give you the headline from the audit first: we found no critical vulnerabilities, but we did find eleven medium-severity issues, and most of them share a root cause, which is that older services still accept weak authentication tokens. The fix itself is straightforward. The difficulty is that three customers have integrations built against those old tokens, and if we switch them off without warning, those integrations will break. So our plan is to announce the change in the next release notes, give customers ninety days, and only then enforce it. I know some people would prefer a faster timeline, and I'd normally agree, but given the nature of those customers, I think the ninety-day notice is the responsible option.",
+        "questions": [
+          {
+            "id": "form-02-l5q1",
+            "text": "How many medium-severity issues did the audit find?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Eleven."
+              },
+              {
+                "key": "B",
+                "text": "Three."
+              },
+              {
+                "key": "C",
+                "text": "Ninety."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-02-l5q2",
+            "text": "What is the common cause of most of them?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Missing encryption."
+              },
+              {
+                "key": "B",
+                "text": "Older services accept weak tokens."
+              },
+              {
+                "key": "C",
+                "text": "Unpatched servers."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-02-l5q3",
+            "text": "Why does the speaker want a ninety-day notice?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The audit requires it."
+              },
+              {
+                "key": "B",
+                "text": "Legal has asked for it."
+              },
+              {
+                "key": "C",
+                "text": "Customer integrations would break if the tokens were switched off at once."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-02-l5o",
+          "text": "What is the plan, and what does the speaker say about people who want a faster timeline?",
+          "criteria": [
+            "Announce in the release notes, give ninety days, then enforce",
+            "She normally agrees with a faster timeline but thinks ninety days is responsible given those customers"
+          ]
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "items": [
+      {
+        "id": "form-02-g01",
+        "type": "complete_the_sentence",
+        "category": "grammar_present_perfect_vs_past",
+        "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
+        "prompt": "He ___ (not, answer) our email yet.",
+        "expected": "has not answered",
+        "accept": [
+          "hasn't answered",
+          "has not replied",
+          "hasn't replied"
+        ],
+        "typicalError": "didn't answer / doesn't answer"
+      },
+      {
+        "id": "form-02-g02",
+        "type": "complete_the_sentence",
+        "category": "grammar_prepositions",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "We are responsible ___ the security of the data.",
+        "expected": "for",
+        "accept": [],
+        "typicalError": "responsible of"
+      },
+      {
+        "id": "form-02-g03",
+        "type": "complete_the_sentence",
+        "category": "grammar_articles",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "She works as ___ project manager for a large utility.",
+        "expected": "a",
+        "accept": [],
+        "typicalError": "article omitted"
+      },
+      {
+        "id": "form-02-g04",
+        "type": "correct_the_sentence",
+        "category": "false_friend_word",
+        "instruction": "Listen. One word is wrong. Say the sentence again, correctly.",
+        "prompt": "We will assist to the conference in Barcelona.",
+        "expected": "We will attend the conference in Barcelona.",
+        "accept": [
+          "We will be at the conference in Barcelona.",
+          "We are going to attend the conference in Barcelona.",
+          "We will go to the conference in Barcelona."
+        ],
+        "typicalError": "assist used for 'assistere'"
+      },
+      {
+        "id": "form-02-g05",
+        "type": "correct_the_sentence",
+        "category": "grammar_word_order",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "Yesterday called me the customer about the invoice.",
+        "expected": "Yesterday the customer called me about the invoice.",
+        "accept": [
+          "The customer called me yesterday about the invoice."
+        ],
+        "typicalError": "verb before subject"
+      },
+      {
+        "id": "form-02-g06",
+        "type": "choose_the_best",
+        "category": "lexis_collocation",
+        "instruction": "Which one sounds more natural? Say the whole natural sentence.",
+        "prompt": "Which sounds natural: \"We did some research\" or \"We made some research\"?",
+        "expected": "We did some research.",
+        "accept": [
+          "did some research"
+        ],
+        "typicalError": "made research"
+      },
+      {
+        "id": "form-02-g07",
+        "type": "complete_the_sentence",
+        "category": "grammar_conditionals",
+        "instruction": "Say the whole sentence, with the correct forms of the verbs in brackets.",
+        "prompt": "If I ___ (be) you, I ___ (not, accept) that deadline.",
+        "expected": "were / would not accept",
+        "accept": [
+          "was / would not accept",
+          "were / wouldn't accept",
+          "was / wouldn't accept"
+        ],
+        "typicalError": "if I would be"
+      },
+      {
+        "id": "form-02-g08",
+        "type": "complete_the_sentence",
+        "category": "lexis_phrasal_verbs",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "The meeting was called ___ because of the storm.",
+        "expected": "off",
+        "accept": [],
+        "typicalError": "called out"
+      },
+      {
+        "id": "form-02-g09",
+        "type": "correct_the_sentence",
+        "category": "grammar_countable_uncountable",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "We need new softwares for the field teams.",
+        "expected": "We need new software for the field teams.",
+        "accept": [
+          "We need some new software for the field teams."
+        ],
+        "typicalError": "softwares"
+      },
+      {
+        "id": "form-02-g10",
+        "type": "complete_the_sentence",
+        "category": "grammar_verb_patterns",
+        "instruction": "Say the whole sentence, with the correct form of the verb in brackets.",
+        "prompt": "She avoided ___ (answer) the question.",
+        "expected": "answering",
+        "accept": [],
+        "typicalError": "avoided to answer"
+      },
+      {
+        "id": "form-02-g11",
+        "type": "rephrase",
+        "category": "register_politeness_softening",
+        "instruction": "Say it again in a more polite way, as you would to a client.",
+        "prompt": "Make this more polite, as if you were writing to a client: \"I want a refund.\"",
+        "expected": "I would like a refund, please.",
+        "accept": [
+          "Could I get a refund, please?",
+          "I'd like to request a refund.",
+          "I would like to ask for a refund."
+        ],
+        "typicalError": "I want as a direct request"
+      },
+      {
+        "id": "form-02-g12",
+        "type": "correct_the_sentence",
+        "category": "grammar_passive_voice",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The meeting has been cancelled from the client.",
+        "expected": "The meeting has been cancelled by the client.",
+        "accept": [
+          "The client has cancelled the meeting."
+        ],
+        "typicalError": "from instead of by in the passive"
+      }
+    ]
+  }
+}

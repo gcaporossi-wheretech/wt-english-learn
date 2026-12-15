@@ -1,0 +1,664 @@
+{
+  "formId": "form-06",
+  "version": 1,
+  "purpose": "periodic",
+  "reading": {
+    "sentences": [
+      {
+        "id": "form-06-r1",
+        "focus": "th",
+        "targets": [
+          "pronunciation_th"
+        ],
+        "text": "Those three themes appear in both the north and the south, though the weather data is thinner there."
+      },
+      {
+        "id": "form-06-r2",
+        "focus": "vowel_length",
+        "targets": [
+          "pronunciation_vowel_length"
+        ],
+        "text": "Please keep the feed lean, and fill in each field before you leave the building."
+      },
+      {
+        "id": "form-06-r3",
+        "focus": "word_stress",
+        "targets": [
+          "pronunciation_word_stress",
+          "pronunciation_schwa_reduction"
+        ],
+        "text": "The visualisation of the infrastructure provides an opportunity for the municipality to evaluate its investments."
+      },
+      {
+        "id": "form-06-r4",
+        "focus": "h_and_endings",
+        "targets": [
+          "pronunciation_h_sound",
+          "pronunciation_inflection_endings"
+        ],
+        "text": "He had hoped that the helicopter data would help, but the hosted files were already outdated."
+      },
+      {
+        "id": "form-06-r5",
+        "focus": "final_consonants_clusters",
+        "targets": [
+          "pronunciation_final_consonants",
+          "pronunciation_consonant_clusters"
+        ],
+        "text": "Our strategy supports the standard scripts, and the special steps are stored on the web server."
+      },
+      {
+        "id": "form-06-r6",
+        "focus": "intonation",
+        "targets": [
+          "prosody_intonation_contour",
+          "prosody_sentence_stress"
+        ],
+        "text": "Can the model show the traffic, the buildings and the trees, or only the streets?"
+      }
+    ],
+    "paragraph": {
+      "id": "form-06-rp",
+      "focus": "technical_paragraph",
+      "targets": [
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "pronunciation_schwa_reduction"
+      ],
+      "text": "A digital twin of a city is a virtual model that is connected to real data. It combines buildings in three dimensions, the road network, utilities and live sensors, so that planners can see what is happening and test what could happen. For example, they can simulate a flood, check how many homes would be affected, and compare several protection plans before spending any money. The twin is only as useful as its data: if the sensors fail or the models are out of date, the conclusions will be wrong."
+    }
+  },
+  "speaking": {
+    "tasks": [
+      {
+        "id": "form-06-s1",
+        "type": "self_introduction",
+        "prompt": "Introduce yourself at a kickoff meeting with a customer: your name, your role, and what your team will do for them.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-06-s2",
+        "type": "explain_to_non_technical",
+        "prompt": "Explain to a non-technical manager what a digital twin of a city is and what it can be used for.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-06-s3",
+        "type": "defend_opinion",
+        "prompt": "Is a four-day working week realistic for a software company? Give your opinion and defend it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-06-s4",
+        "type": "difficult_question_in_demo",
+        "prompt": "A potential partner asks you: \"If your platform vendor changes its strategy, what happens to your products?\" Answer as you would in the meeting.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "passages": [
+      {
+        "id": "form-06-l1",
+        "kind": "voicemail",
+        "targetLevel": "B1",
+        "voice": "en-US-AriaNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Hi, it's Sandra from the Harbour Authority. I'm calling about our meeting next Monday. Unfortunately, our director can't come, because she has to be in court that day, so I'd like to move the meeting to Wednesday, if that works for you. It would be at the same time, ten o'clock, and in the same room on the second floor. I'll send you the updated agenda this afternoon, and there's one new item: the budget for the second year. Could you please confirm by email? Thanks very much.",
+        "questions": [
+          {
+            "id": "form-06-l1q1",
+            "text": "Why can't the director come on Monday?",
+            "options": [
+              {
+                "key": "A",
+                "text": "She is ill."
+              },
+              {
+                "key": "B",
+                "text": "She is on holiday."
+              },
+              {
+                "key": "C",
+                "text": "She has to be in court."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-06-l1q2",
+            "text": "What is the new day for the meeting?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Tuesday."
+              },
+              {
+                "key": "B",
+                "text": "Wednesday."
+              },
+              {
+                "key": "C",
+                "text": "Thursday."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-06-l1q3",
+            "text": "What is the new item on the agenda?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The budget for the second year."
+              },
+              {
+                "key": "B",
+                "text": "A site visit."
+              },
+              {
+                "key": "C",
+                "text": "A training session."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-06-l1o",
+          "text": "What does Sandra want to change, and what should you do?",
+          "criteria": [
+            "Move the meeting from Monday to Wednesday, same time and same room",
+            "Confirm by email",
+            "She will send an updated agenda with a new item about the budget for the second year"
+          ]
+        }
+      },
+      {
+        "id": "form-06-l2",
+        "kind": "meeting_excerpt",
+        "targetLevel": "B2",
+        "voice": "en-GB-SoniaNeural",
+        "accent": "en-GB",
+        "speed": "normal",
+        "text": "Right, let's decide about the mobile app. We have two options. We can build one app for both phone systems, which is faster and cheaper, but the maps will feel slightly less smooth. Or we can build two native apps, which costs about forty percent more and takes an extra three months. Our customers are mostly field workers with older phones, so I'm not sure native performance would make a visible difference. My view is we should go with the single app, and then check after six months whether performance complaints justify going native for the busiest screens.",
+        "questions": [
+          {
+            "id": "form-06-l2q1",
+            "text": "What is the advantage of one app for both systems?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Better maps."
+              },
+              {
+                "key": "B",
+                "text": "More features."
+              },
+              {
+                "key": "C",
+                "text": "It is faster and cheaper to build."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-06-l2q2",
+            "text": "How much more would two native apps cost?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About forty percent."
+              },
+              {
+                "key": "B",
+                "text": "About fourteen percent."
+              },
+              {
+                "key": "C",
+                "text": "About four times as much."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-06-l2q3",
+            "text": "What does the speaker propose?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Two native apps."
+              },
+              {
+                "key": "B",
+                "text": "One app, and a review after six months."
+              },
+              {
+                "key": "C",
+                "text": "To stop the project."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-06-l2o",
+          "text": "What does the speaker say about the customers' phones, and why does it matter?",
+          "criteria": [
+            "Customers are mostly field workers with older phones",
+            "So native performance may not make a visible difference"
+          ]
+        }
+      },
+      {
+        "id": "form-06-l3",
+        "kind": "conference_question",
+        "targetLevel": "B2",
+        "voice": "en-IE-EmilyNeural",
+        "accent": "en-IE",
+        "speed": "normal",
+        "text": "Hi there. I work for a university research group in Galway. We study coastal erosion, and we've got twenty years of satellite and survey data. We want to make it available to local councils, but they don't have GIS specialists. So I was wondering what's the simplest way to share it: a web app with a few ready-made views, or an open service that they can use with their own software? Also, how do you keep a dataset like this current when the funding for the project ends in two years?",
+        "questions": [
+          {
+            "id": "form-06-l3q1",
+            "text": "What does the research group study?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Coastal erosion."
+              },
+              {
+                "key": "B",
+                "text": "Flooding."
+              },
+              {
+                "key": "C",
+                "text": "Air quality."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-06-l3q2",
+            "text": "Who do they want to share the data with?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Farmers."
+              },
+              {
+                "key": "B",
+                "text": "Local councils."
+              },
+              {
+                "key": "C",
+                "text": "Schools."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-06-l3q3",
+            "text": "What is the speaker's long-term concern?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Privacy."
+              },
+              {
+                "key": "B",
+                "text": "The cost of satellite images."
+              },
+              {
+                "key": "C",
+                "text": "Keeping the dataset current after the funding ends."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-06-l3o",
+          "text": "Which two ways of sharing the data does the speaker mention, and why is this difficult for the councils?",
+          "criteria": [
+            "A web app with ready-made views, or an open service used with the councils' own software",
+            "The councils have no GIS specialists"
+          ]
+        }
+      },
+      {
+        "id": "form-06-l4",
+        "kind": "partner_call",
+        "targetLevel": "B2+",
+        "voice": "en-GB-RyanNeural",
+        "accent": "en-GB",
+        "speed": "fast",
+        "text": "I'll be honest, I was surprised by yesterday's demo. The software is impressive, but several things you showed us weren't in the proposal, and a couple of the things that were in the proposal, like the audit trail, weren't shown at all. I don't think anyone is trying to mislead us, but from where I'm sitting, it's hard to know what we're actually buying. What would help is a one-page comparison: what's included in the standard licence, what's an extra module, and what's still on the roadmap. With that, I can take it to my board next week. Without it, I'd have to recommend we pause.",
+        "questions": [
+          {
+            "id": "form-06-l4q1",
+            "text": "What surprised the caller?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The speed of the software."
+              },
+              {
+                "key": "B",
+                "text": "The price."
+              },
+              {
+                "key": "C",
+                "text": "The demo differed from the proposal."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-06-l4q2",
+            "text": "Which feature was not shown at all?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The audit trail."
+              },
+              {
+                "key": "B",
+                "text": "Offline mode."
+              },
+              {
+                "key": "C",
+                "text": "The map editor."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-06-l4q3",
+            "text": "What does the caller ask for?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A discount."
+              },
+              {
+                "key": "B",
+                "text": "A one-page comparison of what is included, what is extra and what is on the roadmap."
+              },
+              {
+                "key": "C",
+                "text": "A longer demo."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-06-l4o",
+          "text": "What is the caller's main difficulty, and what happens if he does not get what he asks for?",
+          "criteria": [
+            "It is hard to know what they are actually buying, because the demo and the proposal do not match",
+            "Without the comparison he would recommend pausing; the board meets next week"
+          ]
+        }
+      },
+      {
+        "id": "form-06-l5",
+        "kind": "briefing",
+        "targetLevel": "C1",
+        "voice": "en-US-GuyNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "One thing that doesn't get said often enough: the biggest risk in an AI project isn't the model, it's the data and the expectations. We piloted an assistant that answers questions about customers' maps. In testing, it was right about eighty-five percent of the time, which sounds good, until you realise that in a utility, a wrong answer about where a gas pipe runs can be dangerous. So the interesting design question became not how to make it more accurate, which has limits, but how to make it say \"I don't know\" when it's unsure, and how to show its sources. We've now made that a requirement before anything goes to production, and I'd recommend the same to anyone building in this area.",
+        "questions": [
+          {
+            "id": "form-06-l5q1",
+            "text": "How accurate was the assistant in testing?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About ninety-five percent."
+              },
+              {
+                "key": "B",
+                "text": "About fifty-eight percent."
+              },
+              {
+                "key": "C",
+                "text": "About eighty-five percent."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-06-l5q2",
+            "text": "Why is that accuracy not good enough?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A wrong answer about utilities can be dangerous."
+              },
+              {
+                "key": "B",
+                "text": "The customers refused it."
+              },
+              {
+                "key": "C",
+                "text": "It was too slow."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-06-l5q3",
+            "text": "What did the team decide?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To drop the project."
+              },
+              {
+                "key": "B",
+                "text": "To make the assistant say when it is unsure and show its sources."
+              },
+              {
+                "key": "C",
+                "text": "To hide its errors."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-06-l5o",
+          "text": "According to the speaker, what is the biggest risk in an AI project, and what requirement did the team introduce?",
+          "criteria": [
+            "The biggest risk is the data and the expectations, not the model",
+            "The assistant must say \"I don't know\" when unsure and show its sources before production"
+          ]
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "items": [
+      {
+        "id": "form-06-g01",
+        "type": "complete_the_sentence",
+        "category": "grammar_present_perfect_vs_past",
+        "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
+        "prompt": "I ___ (live) in Bologna since 2015.",
+        "expected": "have lived",
+        "accept": [
+          "have been living",
+          "'ve lived",
+          "'ve been living"
+        ],
+        "typicalError": "live / am living ... since"
+      },
+      {
+        "id": "form-06-g02",
+        "type": "complete_the_sentence",
+        "category": "grammar_prepositions",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "The decision is up ___ the steering committee.",
+        "expected": "to",
+        "accept": [],
+        "typicalError": "up of / up at"
+      },
+      {
+        "id": "form-06-g03",
+        "type": "complete_the_sentence",
+        "category": "grammar_articles",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "We are looking for ___ solution that scales well.",
+        "expected": "a",
+        "accept": [],
+        "typicalError": "article omitted"
+      },
+      {
+        "id": "form-06-g04",
+        "type": "correct_the_sentence",
+        "category": "false_friend_word",
+        "instruction": "Listen. One word is wrong. Say the sentence again, correctly.",
+        "prompt": "Eventually we could change our supplier next year.",
+        "expected": "Possibly we could change our supplier next year.",
+        "accept": [
+          "Maybe we could change our supplier next year.",
+          "Perhaps we could change our supplier next year.",
+          "We might change our supplier next year."
+        ],
+        "typicalError": "eventually used for 'eventualmente'"
+      },
+      {
+        "id": "form-06-g05",
+        "type": "correct_the_sentence",
+        "category": "grammar_word_order",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "She explained me the problem.",
+        "expected": "She explained the problem to me.",
+        "accept": [
+          "She explained the issue to me."
+        ],
+        "typicalError": "explain + indirect object without to"
+      },
+      {
+        "id": "form-06-g06",
+        "type": "choose_the_best",
+        "category": "lexis_collocation",
+        "instruction": "Which one sounds more natural? Say the whole natural sentence.",
+        "prompt": "Which sounds natural: \"a tight deadline\" or \"a narrow deadline\"?",
+        "expected": "A tight deadline.",
+        "accept": [
+          "tight deadline"
+        ],
+        "typicalError": "narrow deadline"
+      },
+      {
+        "id": "form-06-g07",
+        "type": "complete_the_sentence",
+        "category": "grammar_conditionals",
+        "instruction": "Say the whole sentence, with the correct forms of the verbs in brackets.",
+        "prompt": "If it ___ (be) up to me, I ___ (choose) the second option.",
+        "expected": "were / would choose",
+        "accept": [
+          "was / would choose",
+          "were / 'd choose",
+          "was / 'd choose"
+        ],
+        "typicalError": "if it would be"
+      },
+      {
+        "id": "form-06-g08",
+        "type": "complete_the_sentence",
+        "category": "lexis_phrasal_verbs",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "Let's catch ___ next week to discuss the roadmap.",
+        "expected": "up",
+        "accept": [],
+        "typicalError": "catch out / catch on"
+      },
+      {
+        "id": "form-06-g09",
+        "type": "correct_the_sentence",
+        "category": "grammar_countable_uncountable",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The feedbacks from the users were very positive.",
+        "expected": "The feedback from the users was very positive.",
+        "accept": [
+          "The feedback from users has been very positive.",
+          "The feedback from the users has been very positive."
+        ],
+        "typicalError": "feedbacks"
+      },
+      {
+        "id": "form-06-g10",
+        "type": "complete_the_sentence",
+        "category": "grammar_verb_patterns",
+        "instruction": "Say the whole sentence, with the correct form of the verb in brackets.",
+        "prompt": "We are considering ___ (move) to the cloud.",
+        "expected": "moving",
+        "accept": [],
+        "typicalError": "considering to move"
+      },
+      {
+        "id": "form-06-g11",
+        "type": "rephrase",
+        "category": "register_politeness_softening",
+        "instruction": "Say it again in a more polite way, as you would to a client.",
+        "prompt": "Make this more polite, as if you were writing to a client: \"You are wrong about the date.\"",
+        "expected": "I think there may be a misunderstanding about the date.",
+        "accept": [
+          "Could we double-check the date?",
+          "I may be mistaken, but I understood the date to be different.",
+          "I'm not sure that's the right date."
+        ],
+        "typicalError": "direct contradiction with no softening"
+      },
+      {
+        "id": "form-06-g12",
+        "type": "correct_the_sentence",
+        "category": "grammar_passive_voice",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The workshop will be hold in Rome.",
+        "expected": "The workshop will be held in Rome.",
+        "accept": [
+          "The workshop will take place in Rome.",
+          "We will hold the workshop in Rome."
+        ],
+        "typicalError": "base form instead of past participle in the passive"
+      }
+    ]
+  }
+}

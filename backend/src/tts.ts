@@ -13,6 +13,8 @@ const OPENAI_PACE: Record<Speed, string> = {
 
 const MAX_TTS_CHARS = 1000;
 
+export const MAX_TTS_CHARS_LIMIT = MAX_TTS_CHARS;
+
 export function ttsEnabled(): boolean {
   if (config.ttsProvider === "azure") return config.azureSpeechKey.length > 0;
   if (config.ttsProvider === "elevenlabs") {
@@ -22,14 +24,14 @@ export function ttsEnabled(): boolean {
 }
 
 /** Sintetizza una frase e restituisce la risposta del fornitore (audio mp3). */
-export async function synthesize(text: string, speed: Speed = "normal"): Promise<Response> {
-  if (!text || text.length > MAX_TTS_CHARS) {
-    throw new Error("Testo vuoto o troppo lungo per il TTS");
-  }
+export async function synthesize(text: string, speed: Speed = "normal", voice?: string): Promise<Response> {
   if (config.ttsProvider === "azure") {
+    // `voice` arriva già validato da server.ts (lista chiusa o AZURE_TTS_VOICE); xml:lang segue la voce.
+    const name = voice ?? config.azureTtsVoice;
+    const lang = /^[a-z]{2}-[A-Z]{2}/.exec(name)?.[0] ?? "en-US";
     const ssml =
-      `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">` +
-      `<voice name="${escapeXml(config.azureTtsVoice)}">` +
+      `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${lang}">` +
+      `<voice name="${escapeXml(name)}">` +
       `<prosody rate="${AZURE_RATE[speed]}">${escapeXml(text)}</prosody>` +
       `</voice></speak>`;
     return fetch(`https://${config.azureSpeechRegion}.tts.speech.microsoft.com/cognitiveservices/v1`, {

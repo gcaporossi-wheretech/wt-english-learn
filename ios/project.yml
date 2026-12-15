@@ -19,7 +19,11 @@ targets:
   EnglishTutor:
     type: application
     platform: iOS
-    sources: [EnglishTutor]
+    sources:
+      - EnglishTutor
+      # Tassonomia degli errori letta offline: si usa il file del repo, senza copie (docs/contratti.md §9).
+      - path: ../schema/taxonomy.json
+        buildPhase: resources
     info:
       path: EnglishTutor/Support/Info.plist
       properties:

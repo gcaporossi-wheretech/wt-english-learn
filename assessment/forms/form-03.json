@@ -1,0 +1,663 @@
+{
+  "formId": "form-03",
+  "version": 1,
+  "purpose": "periodic",
+  "reading": {
+    "sentences": [
+      {
+        "id": "form-03-r1",
+        "focus": "th",
+        "targets": [
+          "pronunciation_th"
+        ],
+        "text": "Neither this method nor that one protects the data throughout the third stage."
+      },
+      {
+        "id": "form-03-r2",
+        "focus": "vowel_length",
+        "targets": [
+          "pronunciation_vowel_length"
+        ],
+        "text": "Each new user will sit in the queue until the team reviews the request and fills in the field."
+      },
+      {
+        "id": "form-03-r3",
+        "focus": "word_stress",
+        "targets": [
+          "pronunciation_word_stress",
+          "pronunciation_schwa_reduction"
+        ],
+        "text": "The authentication of every administrator is an important requirement for the government organisation."
+      },
+      {
+        "id": "form-03-r4",
+        "focus": "h_and_endings",
+        "targets": [
+          "pronunciation_h_sound",
+          "pronunciation_inflection_endings"
+        ],
+        "text": "He helped us check whether the tokens that were issued had expired."
+      },
+      {
+        "id": "form-03-r5",
+        "focus": "final_consonants_clusters",
+        "targets": [
+          "pronunciation_final_consonants",
+          "pronunciation_consonant_clusters"
+        ],
+        "text": "Strong passwords and strict scopes stop most attacks on the web portal and its servers."
+      },
+      {
+        "id": "form-03-r6",
+        "focus": "intonation",
+        "targets": [
+          "prosody_intonation_contour",
+          "prosody_sentence_stress"
+        ],
+        "text": "Do you want single sign-on for the staff, the partners, or both?"
+      }
+    ],
+    "paragraph": {
+      "id": "form-03-rp",
+      "focus": "technical_paragraph",
+      "targets": [
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "pronunciation_schwa_reduction"
+      ],
+      "text": "Single sign-on lets people use one identity to access many applications. Instead of creating a separate password for each system, users authenticate once with the company directory, and the applications trust that identity. For an organisation, this means fewer forgotten passwords, faster onboarding and a single place to remove access when someone leaves. The main risk is that the identity provider becomes a critical dependency, so it must be highly available and well monitored. We also recommend enabling multi-factor authentication for all administrators."
+    }
+  },
+  "speaking": {
+    "tasks": [
+      {
+        "id": "form-03-s1",
+        "type": "self_introduction",
+        "prompt": "You are the first speaker on a panel. Introduce yourself and your company in about a minute, as the moderator asked.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-03-s2",
+        "type": "explain_to_non_technical",
+        "prompt": "Explain to a chief financial officer what single sign-on is and why a company should care about it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-03-s3",
+        "type": "defend_opinion",
+        "prompt": "Should a company standardise on a single cloud provider? Give your opinion and defend it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-03-s4",
+        "type": "difficult_question_in_demo",
+        "prompt": "In a demo, a client says: \"Our data is very sensitive. How can I be sure it will be safe with you?\" Answer as you would in the demo.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "passages": [
+      {
+        "id": "form-03-l1",
+        "kind": "voicemail",
+        "targetLevel": "B1",
+        "voice": "en-US-DavisNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Hi, this is Lisa from the city's planning department. I'm calling about the web map you built for us. We've had a look at it this morning and we really like it. There are just two small changes. First, can you make the title bigger? People using the tablets in the field can't read it easily. And second, we'd like the parks to be green instead of blue, because blue looks like water. If you could do it by next Wednesday, that would be great. We have a presentation on Thursday. Thanks, bye.",
+        "questions": [
+          {
+            "id": "form-03-l1q1",
+            "text": "What do they think of the web map?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They like it."
+              },
+              {
+                "key": "B",
+                "text": "It is too slow."
+              },
+              {
+                "key": "C",
+                "text": "It has many errors."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-03-l1q2",
+            "text": "Why do they want a bigger title?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The title is wrong."
+              },
+              {
+                "key": "B",
+                "text": "People cannot read it easily on tablets."
+              },
+              {
+                "key": "C",
+                "text": "The printer cuts it off."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-03-l1q3",
+            "text": "Why do they want the parks to be green?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is the city's colour."
+              },
+              {
+                "key": "B",
+                "text": "Green is cheaper to print."
+              },
+              {
+                "key": "C",
+                "text": "Blue looks like water."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-03-l1o",
+          "text": "What two changes does Lisa want, and by when?",
+          "criteria": [
+            "A bigger title, because it is hard to read on tablets",
+            "Parks in green instead of blue, because blue looks like water",
+            "By next Wednesday, before the Thursday presentation"
+          ]
+        }
+      },
+      {
+        "id": "form-03-l2",
+        "kind": "meeting_excerpt",
+        "targetLevel": "B2",
+        "voice": "en-GB-SoniaNeural",
+        "accent": "en-GB",
+        "speed": "normal",
+        "text": "Let's talk about the hiring plan. We've got budget for three developers this year, and I think we should hire two experienced people rather than three juniors. I know that's more expensive per head, but our bottleneck right now is code review, not typing speed. If we add three juniors, the seniors will spend all their time reviewing and nothing will move faster. Jo's point is that we'd get more capacity and could train people in our way of working. That's true, but it only pays off after about a year, and we don't have a year before the product launch.",
+        "questions": [
+          {
+            "id": "form-03-l2q1",
+            "text": "How many developers can they hire this year?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Five."
+              },
+              {
+                "key": "B",
+                "text": "Three."
+              },
+              {
+                "key": "C",
+                "text": "Two."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-03-l2q2",
+            "text": "What is the real bottleneck?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Typing speed."
+              },
+              {
+                "key": "B",
+                "text": "Testing."
+              },
+              {
+                "key": "C",
+                "text": "Code review."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-03-l2q3",
+            "text": "Why does the speaker reject Jo's suggestion?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It would pay off only after about a year, which is too late for the launch."
+              },
+              {
+                "key": "B",
+                "text": "It is too expensive."
+              },
+              {
+                "key": "C",
+                "text": "Junior developers are not available."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-03-l2o",
+          "text": "What does the speaker propose, and what is Jo's argument?",
+          "criteria": [
+            "Hire two experienced developers instead of three juniors",
+            "Jo: more capacity, and juniors can be trained in the company's way of working"
+          ]
+        }
+      },
+      {
+        "id": "form-03-l3",
+        "kind": "conference_question",
+        "targetLevel": "B2",
+        "voice": "en-CA-ClaraNeural",
+        "accent": "en-CA",
+        "speed": "normal",
+        "text": "Hi, thanks for the talk. I work for a provincial park service in Canada, and we're using drones to map forest areas. We collect about two hundred gigabytes per flight, and then we spend days processing the images on a single workstation. I was wondering whether you would process in the cloud instead, even though our connection in the field is quite poor, or whether it's better to upgrade the local hardware. Also, are there any privacy issues we should worry about with drones, even in remote areas?",
+        "questions": [
+          {
+            "id": "form-03-l3q1",
+            "text": "What does the park service use drones for?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Counting animals."
+              },
+              {
+                "key": "B",
+                "text": "Fighting fires."
+              },
+              {
+                "key": "C",
+                "text": "Mapping forest areas."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-03-l3q2",
+            "text": "How much data do they collect per flight?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About twenty gigabytes."
+              },
+              {
+                "key": "B",
+                "text": "About two hundred gigabytes."
+              },
+              {
+                "key": "C",
+                "text": "About two terabytes."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-03-l3q3",
+            "text": "What is the main problem the speaker describes?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Processing takes days on one workstation and the field connection is poor."
+              },
+              {
+                "key": "B",
+                "text": "The drones crash often."
+              },
+              {
+                "key": "C",
+                "text": "The park service has no budget."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-03-l3o",
+          "text": "What two questions does the speaker ask?",
+          "criteria": [
+            "Cloud processing or upgrading local hardware, given the poor connection",
+            "Whether there are privacy issues with drones in remote areas"
+          ]
+        }
+      },
+      {
+        "id": "form-03-l4",
+        "kind": "partner_call",
+        "targetLevel": "B2+",
+        "voice": "en-GB-LibbyNeural",
+        "accent": "en-GB",
+        "speed": "fast",
+        "text": "Hi, thanks for taking my call. I'll be quick. We've been thinking about how to handle the Italian market, and honestly we'd like to work with you rather than set up our own office. The idea is simple: you'd resell our analytics module to your customers, handle first-line support, and we'd provide second-line support and training. We would give you thirty percent margin on every licence. What worries me is whether your sales team is ready to sell something new, because we've seen distributors take on too many products and sell none of them well. So before we draft an agreement, I'd like to run a workshop with your sales people, maybe in the second week of October, to see if there's real appetite.",
+        "questions": [
+          {
+            "id": "form-03-l4q1",
+            "text": "What does the caller propose?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To open an office in Italy."
+              },
+              {
+                "key": "B",
+                "text": "To buy the listener's company."
+              },
+              {
+                "key": "C",
+                "text": "That the listener resells their module and handles first-line support."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-03-l4q2",
+            "text": "What margin does she offer?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Thirty percent."
+              },
+              {
+                "key": "B",
+                "text": "Thirteen percent."
+              },
+              {
+                "key": "C",
+                "text": "Forty percent."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-03-l4q3",
+            "text": "Why does she want a workshop?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To sign the agreement."
+              },
+              {
+                "key": "B",
+                "text": "To check whether the sales team has real appetite for the product."
+              },
+              {
+                "key": "C",
+                "text": "To train the support team."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-03-l4o",
+          "text": "What is the caller's concern about distributors, and what does she propose to do about it?",
+          "criteria": [
+            "Distributors take on too many products and sell none of them well",
+            "A workshop with the sales people, around the second week of October, before drafting an agreement"
+          ]
+        }
+      },
+      {
+        "id": "form-03-l5",
+        "kind": "briefing",
+        "targetLevel": "C1",
+        "voice": "en-US-GuyNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "A quick word on what the numbers actually say. Revenue is up eight percent year on year, which looks healthy until you notice that almost all of it comes from renewals; new customer acquisition is flat for the third quarter in a row. That's a problem because renewals will eventually plateau. When we dig into why, it's not the product, as customers who see a demo convert at nearly forty percent. The issue is that we simply don't get enough demos: our pipeline has dried up since we reduced conference attendance. So my recommendation is to reverse that decision, even though it costs money, and measure the result over two quarters before drawing conclusions.",
+        "questions": [
+          {
+            "id": "form-03-l5q1",
+            "text": "By how much is revenue up?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Forty percent."
+              },
+              {
+                "key": "B",
+                "text": "Eighteen percent."
+              },
+              {
+                "key": "C",
+                "text": "Eight percent."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-03-l5q2",
+            "text": "What has been flat for three quarters?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Renewals."
+              },
+              {
+                "key": "B",
+                "text": "New customer acquisition."
+              },
+              {
+                "key": "C",
+                "text": "Prices."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-03-l5q3",
+            "text": "What does the speaker identify as the cause?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Too few demos since the company attended fewer conferences."
+              },
+              {
+                "key": "B",
+                "text": "A weak product."
+              },
+              {
+                "key": "C",
+                "text": "High prices."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-03-l5o",
+          "text": "What does the speaker recommend, and how will the result be judged?",
+          "criteria": [
+            "Reverse the decision and attend conferences again, despite the cost",
+            "Measure the result over two quarters before drawing conclusions"
+          ]
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "items": [
+      {
+        "id": "form-03-g01",
+        "type": "complete_the_sentence",
+        "category": "grammar_present_perfect_vs_past",
+        "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
+        "prompt": "I ___ (know) the vendor's CTO for about ten years.",
+        "expected": "have known",
+        "accept": [
+          "'ve known"
+        ],
+        "typicalError": "I know ... for ten years"
+      },
+      {
+        "id": "form-03-g02",
+        "type": "complete_the_sentence",
+        "category": "grammar_prepositions",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "Our solution is compatible ___ all major browsers.",
+        "expected": "with",
+        "accept": [],
+        "typicalError": "compatible to / for"
+      },
+      {
+        "id": "form-03-g03",
+        "type": "complete_the_sentence",
+        "category": "grammar_articles",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "It is ___ honour to speak at this conference.",
+        "expected": "an",
+        "accept": [],
+        "typicalError": "a honour"
+      },
+      {
+        "id": "form-03-g04",
+        "type": "correct_the_sentence",
+        "category": "false_friend_word",
+        "instruction": "Listen. One word is wrong. Say the sentence again, correctly.",
+        "prompt": "We want to realize a new app for the field workers.",
+        "expected": "We want to build a new app for the field workers.",
+        "accept": [
+          "We want to create a new app for the field workers.",
+          "We want to develop a new app for the field workers.",
+          "We want to make a new app for the field workers."
+        ],
+        "typicalError": "realize used for 'realizzare'"
+      },
+      {
+        "id": "form-03-g05",
+        "type": "correct_the_sentence",
+        "category": "grammar_word_order",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "I think that is very important the documentation.",
+        "expected": "I think the documentation is very important.",
+        "accept": [
+          "I think that the documentation is very important.",
+          "I think it is very important to have the documentation."
+        ],
+        "typicalError": "subject placed after the adjective, as in Italian"
+      },
+      {
+        "id": "form-03-g06",
+        "type": "choose_the_best",
+        "category": "lexis_collocation",
+        "instruction": "Which one sounds more natural? Say the whole natural sentence.",
+        "prompt": "Which sounds natural: \"We held a workshop\" or \"We made a workshop\"?",
+        "expected": "We held a workshop.",
+        "accept": [
+          "We ran a workshop.",
+          "We organised a workshop.",
+          "held a workshop"
+        ],
+        "typicalError": "made a workshop"
+      },
+      {
+        "id": "form-03-g07",
+        "type": "complete_the_sentence",
+        "category": "grammar_conditionals",
+        "instruction": "Say the whole sentence, with the correct forms of the verbs in brackets.",
+        "prompt": "If we ___ (know) the price, we ___ (decide) today.",
+        "expected": "knew / would decide",
+        "accept": [
+          "knew / 'd decide",
+          "knew / could decide"
+        ],
+        "typicalError": "if we would know"
+      },
+      {
+        "id": "form-03-g08",
+        "type": "complete_the_sentence",
+        "category": "lexis_phrasal_verbs",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "The server broke ___ during the demo.",
+        "expected": "down",
+        "accept": [],
+        "typicalError": "broke off / broke out"
+      },
+      {
+        "id": "form-03-g09",
+        "type": "correct_the_sentence",
+        "category": "grammar_countable_uncountable",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "There is a lot of traffics on the network.",
+        "expected": "There is a lot of traffic on the network.",
+        "accept": [
+          "There is a lot of traffic on our network."
+        ],
+        "typicalError": "traffics"
+      },
+      {
+        "id": "form-03-g10",
+        "type": "complete_the_sentence",
+        "category": "grammar_verb_patterns",
+        "instruction": "Say the whole sentence, with the correct form of the verb in brackets.",
+        "prompt": "I look forward ___ (meet) you next week.",
+        "expected": "to meeting",
+        "accept": [],
+        "typicalError": "look forward to meet"
+      },
+      {
+        "id": "form-03-g11",
+        "type": "rephrase",
+        "category": "register_politeness_softening",
+        "instruction": "Say it again in a more polite way, as you would to a client.",
+        "prompt": "Make this more polite, as if you were writing to a client: \"Give me your decision.\"",
+        "expected": "Could you let me know your decision?",
+        "accept": [
+          "Could you please give me your decision?",
+          "I would appreciate it if you could let me know your decision.",
+          "Would you mind letting me know your decision?"
+        ],
+        "typicalError": "imperative with no softening"
+      },
+      {
+        "id": "form-03-g12",
+        "type": "correct_the_sentence",
+        "category": "grammar_passive_voice",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The release is plan for June.",
+        "expected": "The release is planned for June.",
+        "accept": [
+          "The release is scheduled for June.",
+          "We are planning the release for June."
+        ],
+        "typicalError": "past participle missing in the passive"
+      }
+    ]
+  }
+}

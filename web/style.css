@@ -25,3 +25,16 @@ dialog label.inline { display:flex; gap:8px; align-items:center; }
 menu { display:flex; justify-content:flex-end; padding:0; }
 .msg .weak { text-decoration: underline wavy #d35400; text-underline-offset: 3px; cursor: help; }
 .msg .scores { margin-top: 6px; font-size: .78rem; color: var(--muted); }
+[hidden] { display:none !important; }
+.row { flex-wrap:wrap; }
+select { font:inherit; width:100%; padding:8px; border-radius:8px; border:1px solid #9aa3ad66; background:var(--me); color:var(--fg); }
+.topic { display:flex; flex-direction:column; gap:6px; padding:6px 0; }
+.topic label { display:block; }
+dialog { max-height:90vh; overflow-y:auto; }
+dialog h3 { font-size:1rem; margin:14px 0 4px; }
+dialog ul { margin:4px 0; padding-left:18px; }
+.rv-lead { font-weight:600; }
+.rv-card { border:1px solid #9aa3ad44; border-radius:8px; padding:8px; margin:6px 0; display:flex; flex-direction:column; gap:3px; }
+.rv-old { text-decoration:line-through; color:var(--muted); }
+.rv-new { font-weight:600; }
+.rv-it { font-style:italic; }

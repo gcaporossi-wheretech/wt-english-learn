@@ -16,15 +16,22 @@ struct PronunciationSummary: Codable, Sendable, Equatable {
     let prosody: Int?
     let words: [Word]
     let prosodyIssues: [String]
+    /// Solo per la lettura con testo di riferimento (test di livello); assente nei turni di conversazione.
+    var completeness: Int? = nil
 
     /// Combina i risultati JSON di Azure (uno per frase riconosciuta). Stessa logica di web/speech.js.
-    static func from(segments: [[String: Any]]) -> PronunciationSummary? {
+    /// Con `referenceText` (lettura scripted) le parole omesse non entrano nelle medie e la completezza
+    /// si calcola sull'insieme dei segmenti; senza, il comportamento è quello della conversazione.
+    static func from(segments: [[String: Any]], referenceText: String? = nil) -> PronunciationSummary? {
         var totals = (overall: 0.0, accuracy: 0.0, fluency: 0.0, prosody: 0.0, prosodyN: 0.0, n: 0.0)
         var allWords: [[String: Any]] = []
         for seg in segments {
             guard let best = (seg["NBest"] as? [[String: Any]])?.first,
                   let pa = best["PronunciationAssessment"] as? [String: Any] else { continue }
-            let words = (best["Words"] as? [[String: Any]] ?? []).filter { $0["PronunciationAssessment"] != nil }
+            let words = (best["Words"] as? [[String: Any]] ?? []).filter { w in
+                guard let wpa = w["PronunciationAssessment"] as? [String: Any] else { return false }
+                return referenceText == nil || (wpa["ErrorType"] as? String) != "Omission"
+            }
             guard !words.isEmpty else { continue }
             let k = Double(words.count)
             totals.overall += (pa["PronScore"] as? Double ?? 0) * k
@@ -82,7 +89,34 @@ struct PronunciationSummary: Codable, Sendable, Equatable {
             fluency: avg(totals.fluency, totals.n),
             prosody: totals.prosodyN > 0 ? avg(totals.prosody, totals.prosodyN) : nil,
             words: Array(weak),
-            prosodyIssues: issues
+            prosodyIssues: issues,
+            completeness: referenceText.map { completeness(reference: $0, spoken: allWords) }
         )
+    }
+
+    /// Percentuale di parole del testo di riferimento effettivamente lette (confronto tra insiemi di parole,
+    /// così non dipende da come Azure ha segmentato il parlato).
+    private static func completeness(reference: String, spoken: [[String: Any]]) -> Int {
+        func tokens(_ text: String) -> [String] {
+            let pieces: [Substring] = text.lowercased().split(whereSeparator: { $0.isWhitespace })
+            var out: [String] = []
+            for piece in pieces {
+                let cleaned = String(piece.filter { ch in ch.isLetter || ch.isNumber })
+                if !cleaned.isEmpty { out.append(cleaned) }
+            }
+            return out
+        }
+        let refTokens = tokens(reference)
+        guard !refTokens.isEmpty else { return 0 }
+        var available: [String: Int] = [:]
+        for w in spoken {
+            for t in tokens(w["Word"] as? String ?? "") { available[t, default: 0] += 1 }
+        }
+        var matched = 0
+        for t in refTokens where (available[t] ?? 0) > 0 {
+            available[t, default: 0] -= 1
+            matched += 1
+        }
+        return Int((Double(matched) / Double(refTokens.count) * 100).rounded())
     }
 }

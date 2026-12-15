@@ -87,11 +87,20 @@ export async function getTodayTopics(): Promise<Topic[]> {
 
 /** Blocco di system prompt con l'argomento scelto (sta dopo il breakpoint di cache). */
 export function topicBlock(t: Topic): string {
+  if (t.area === "Own topic") {
+    return [
+      `Today's conversation topic, chosen by Gianluca: ${t.title}.`,
+      t.summary ? `Background: ${t.summary}` : "",
+      "Introduce the topic in one short sentence, then ask an open question about it. Stay on the topic unless he wants to change it.",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
   return [
     `Today's conversation topic, chosen by Gianluca from current news (${t.area}): ${t.title}.`,
-    `Background: ${t.summary}`,
+    t.summary ? `Background: ${t.summary}` : "",
     t.source ? `Source: ${t.source}.` : "",
-    `Suggested opening question: ${t.opener}`,
+    t.opener ? `Suggested opening question: ${t.opener}` : "",
     "Introduce the topic in two short sentences, then ask the opening question. Stay on the topic unless he wants to change it.",
   ]
     .filter(Boolean)

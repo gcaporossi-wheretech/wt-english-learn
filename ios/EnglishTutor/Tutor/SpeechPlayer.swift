@@ -51,6 +51,52 @@ final class SpeechPlayer: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDe
         isPlaying = false
     }
 
+    /// Dice una frase una volta sola e ritorna quando ha finito (correzioni, test di livello).
+    /// Con `voice` usa quella voce del proxy; con `allowSystemVoice = false` non ripiega sulla voce di sistema
+    /// (nel test d'ascolto una voce diversa falserebbe la misura). Ritorna false se non ha potuto riprodurre.
+    @discardableResult
+    func speakOnce(_ text: String, client: ProxyClient?, voice: String? = nil, speed: SpeechSpeed = .normal,
+                   allowSystemVoice: Bool = true) async -> Bool {
+        stop()
+        let gen = generation
+        var data: Data?
+        if let client { data = try? await client.tts(text, speed: speed, voice: voice) }
+        guard gen == generation else { return false }
+        if data == nil && !allowSystemVoice { return false }
+        return await play(data: data, fallbackText: text, speed: speed, generation: gen)
+    }
+
+    /// Riproduce audio già scaricato (prefetch del test d'ascolto).
+    @discardableResult
+    func speakOnce(audio: Data) async -> Bool {
+        stop()
+        return await play(data: audio, fallbackText: nil, speed: .normal, generation: generation)
+    }
+
+    private func play(data: Data?, fallbackText: String?, speed: SpeechSpeed, generation gen: Int) async -> Bool {
+        var started = false
+        isPlaying = true
+        await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
+            continuation = c
+            if let data, let p = try? AVAudioPlayer(data: data) {
+                player = p
+                p.delegate = self
+                p.play()
+                started = true
+            } else if let fallbackText {
+                let u = AVSpeechUtterance(string: fallbackText)
+                u.voice = AVSpeechSynthesisVoice(language: "en-GB")
+                u.rate = speed.systemRate
+                synthesizer.speak(u)
+                started = true
+            } else {
+                resumeContinuation()
+            }
+        }
+        if gen == generation { isPlaying = false }
+        return started && gen == generation
+    }
+
     private func playLoop(_ gen: Int) async {
         isPlaying = true
         while gen == generation, !queue.isEmpty {

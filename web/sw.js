@@ -1,6 +1,6 @@
 // Service worker minimo: mette in cache solo la shell della PWA, mai le chiamate /api.
-const CACHE = "tutor-shell-v2";
-const SHELL = ["./", "index.html", "style.css", "app.js", "speech.js", "manifest.webmanifest", "icon.svg"];
+const CACHE = "tutor-shell-v4";
+const SHELL = ["./", "index.html", "style.css", "app.js", "speech.js", "registry.js", "review.js", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

@@ -8,17 +8,18 @@ Progetto personale e riservato, usato anche come caso pilota interno per i patte
 
 | Cartella | Contenuto | Tappa |
 |---|---|---|
-| `prompts/` | System prompt del tutor, scenari professionali, prompt di analisi | 1 |
-| `backend/` | Proxy stateless su AWS App Runner che custodisce le chiavi (Secrets Manager) e serve la PWA | 2 |
+| `prompts/` | System prompt del tutor, dell'esercizio, dell'analisi di fine sessione, rubrica e tabelle del test | 1 |
+| `backend/` | Proxy stateless su AWS App Runner che custodisce le chiavi (Secrets Manager), serve la PWA e chiama Claude (dialogo, esercizi, analisi, test) | 2 |
 | `web/` | PWA, solo banco di prova | 2 |
-| `schema/` | Schema JSON degli errori per l'analisi di fine sessione | 3 |
-| `eval/` | Set di frasi con errori noti e correzione attesa | 3 |
+| `schema/` | Tassonomia delle 42 categorie di errore e schemi JSON dell'analisi di fine sessione e del profilo del test | 3 |
+| `assessment/` | Le 7 forme del test di livello (testi, risposte attese), lette dal proxy | ENGL-22 |
+| `eval/` | Set di frasi con errori noti e correzione attesa, con lo script `run.mjs` che li passa dall'analisi | 3 |
 | `ios/` | App nativa SwiftUI con CarPlay: il prodotto | 5 |
-| `docs/` | Design del test di livello e dei test periodici | ENGL-22 |
+| `docs/` | Contratti tra proxy e client (`contratti.md`), didattica, UX/UI, design del test di livello | ENGL-22 |
 
 ## Architettura in breve
 
-Azure Speech (nell'app, o nel browser per la PWA) trascrive e valuta la pronuncia (accuratezza, fluenza, prosodia, suoni deboli); Claude Sonnet 5.5 in streaming, tramite il proxy, conduce il dialogo e trasforma le misure in coaching parlato; la voce del tutor è la voce neurale di Azure Speech (stessa risorsa), frase per frase, con velocità regolabile a voce. A fine sessione la trascrizione va a Claude Opus 5.5 con structured outputs e gli errori finiscono nel registro. Nessuna chiave API nel client: app e browser ricevono solo token Azure da 10 minuti.
+Azure Speech (nell'app, o nel browser per la PWA) trascrive e valuta la pronuncia (accuratezza, fluenza, prosodia, suoni deboli); Claude Sonnet 5.5 in streaming, tramite il proxy, conduce il dialogo e gli esercizi a voce e trasforma le misure in coaching parlato; la voce del tutor è la voce neurale di Azure Speech (stessa risorsa), frase per frase, con velocità regolabile a voce. A fine sessione la trascrizione va a Claude Opus 5.5 (`/api/analyze`, structured outputs) e gli errori finiscono nel registro; lo stesso modello valuta il test di livello (`/api/assess`). Nessuna chiave API nel client: app e browser ricevono solo token Azure da 10 minuti.
 
 Dettagli e deploy: [backend/README.md](backend/README.md).
 

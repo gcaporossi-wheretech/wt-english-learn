@@ -5,6 +5,10 @@ System prompt del tutor e prompt degli scenari professionali (riunioni con Esri 
 | File | Uso |
 |---|---|
 | `tutor-system.md` | System prompt del tutor. Stesso testo per il progetto Claude (tappa 1) e per il proxy (tappa 2), che lo legge da qui. |
+| `exercise.md` | System prompt dell'esercizio a voce (`/api/exercise`); chiude con il tag `<end>`. |
+| `session-review.md` | Analisi di fine sessione (`/api/analyze`, Opus 5.5), con `schema/session-review.json`. |
+| `assessment-rubric.md` | Rubrica del test di livello (`/api/assess`), con `schema/assessment-profile.json`. |
+| `assessment-tables.md` | Tabelle di conversione percentuale/valore del test, secondo blocco di system di `/api/assess`. |
 
 Il prompt è in inglese perché il tutor parla solo inglese; le note in questa cartella sono in italiano.
 

@@ -1,0 +1,674 @@
+{
+  "formId": "form-00",
+  "version": 1,
+  "purpose": "baseline",
+  "reading": {
+    "sentences": [
+      {
+        "id": "form-00-r1",
+        "focus": "th",
+        "targets": [
+          "pronunciation_th"
+        ],
+        "text": "Neither of the three developers thought the new method was worth the risk."
+      },
+      {
+        "id": "form-00-r2",
+        "focus": "vowel_length",
+        "targets": [
+          "pronunciation_vowel_length"
+        ],
+        "text": "Please fill in the field sheet before you leave, so the team can review each feature."
+      },
+      {
+        "id": "form-00-r3",
+        "focus": "word_stress",
+        "targets": [
+          "pronunciation_word_stress",
+          "pronunciation_schwa_reduction"
+        ],
+        "text": "The analysis of the infrastructure data shows an important development in the geographic distribution."
+      },
+      {
+        "id": "form-00-r4",
+        "focus": "h_and_endings",
+        "targets": [
+          "pronunciation_h_sound",
+          "pronunciation_inflection_endings"
+        ],
+        "text": "We hosted a workshop and helped the whole team understand how the data had been published."
+      },
+      {
+        "id": "form-00-r5",
+        "focus": "final_consonants_clusters",
+        "targets": [
+          "pronunciation_final_consonants",
+          "pronunciation_consonant_clusters"
+        ],
+        "text": "The special script splits the large file and sends each chunk to a separate web server."
+      },
+      {
+        "id": "form-00-r6",
+        "focus": "intonation",
+        "targets": [
+          "prosody_intonation_contour",
+          "prosody_sentence_stress"
+        ],
+        "text": "Can you share the layer with the group, or should I export it as a file?"
+      }
+    ],
+    "paragraph": {
+      "id": "form-00-rp",
+      "focus": "technical_paragraph",
+      "targets": [
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "pronunciation_schwa_reduction"
+      ],
+      "text": "To publish a hosted feature layer, first project the data into Web Mercator, check that every geometry is valid, and remove duplicate records. Then upload the file geodatabase to the portal and choose how the layer should be shared. Users who edit data in the field need a different configuration from users who only view it, so we create separate views. Finally, we review the permissions, test the layer in a web map, and note any performance problems before the release."
+    }
+  },
+  "speaking": {
+    "tasks": [
+      {
+        "id": "form-00-s1",
+        "type": "self_introduction",
+        "prompt": "Introduce yourself to a new international partner: say who you are, what your company does and what your role is.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-00-s2",
+        "type": "explain_to_non_technical",
+        "prompt": "Explain to a non-technical manager what a hosted feature layer is and why it matters for the business.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-00-s3",
+        "type": "defend_opinion",
+        "prompt": "Some people say that software companies should always build their own tools instead of buying them. What is your opinion? Defend it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-00-s4",
+        "type": "difficult_question_in_demo",
+        "prompt": "You are giving a live demo. A customer says: \"This looks nice, but I'm worried the system won't scale when we have thousands of users.\" Answer as you would in the demo.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "passages": [
+      {
+        "id": "form-00-l1",
+        "kind": "voicemail",
+        "targetLevel": "B1",
+        "voice": "en-US-JennyNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Hi, this is Karen Mills from Brightwater County. I'm calling about the training session on Thursday. Unfortunately, we've had to move it from ten o'clock to two in the afternoon, because the meeting room is being used for an audit. Could you let me know if two works for your team? Also, please bring the spreadsheet with the field names, since we want to check it together. My number is in the email I sent yesterday. Thanks a lot, bye.",
+        "questions": [
+          {
+            "id": "form-00-l1q1",
+            "text": "Why has the time been changed?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The trainer is ill."
+              },
+              {
+                "key": "B",
+                "text": "The meeting room is needed for an audit."
+              },
+              {
+                "key": "C",
+                "text": "The county office is closed."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-00-l1q2",
+            "text": "What is the new time of the session?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Ten in the morning."
+              },
+              {
+                "key": "B",
+                "text": "Twelve noon."
+              },
+              {
+                "key": "C",
+                "text": "Two in the afternoon."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-00-l1q3",
+            "text": "What does Karen want the listener to do?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Bring the field-name spreadsheet and confirm the new time."
+              },
+              {
+                "key": "B",
+                "text": "Cancel the training session."
+              },
+              {
+                "key": "C",
+                "text": "Call her at the office tomorrow."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-00-l1o",
+          "text": "Summarise the message: what has changed, and what does Karen ask you to do?",
+          "criteria": [
+            "Training moved from 10:00 to 14:00 because of an audit",
+            "Asks whether the new time works for the team",
+            "Asks to bring the spreadsheet with the field names"
+          ]
+        }
+      },
+      {
+        "id": "form-00-l2",
+        "kind": "meeting_excerpt",
+        "targetLevel": "B2",
+        "voice": "en-GB-SoniaNeural",
+        "accent": "en-GB",
+        "speed": "normal",
+        "text": "Right, so, on the release. We agreed last week to ship the new editing tool on the fifteenth, but QA found two blocking bugs in the offline sync, and honestly I don't think we can fix them and retest by then. My suggestion is to release the editing tool on the fifteenth without offline mode, and to deliver offline in a point release at the end of the month. Marcus is worried that customers will see that as a half-finished product, but our main customer, the water utility, doesn't need offline until the spring. So I'd rather protect the date than the feature set.",
+        "questions": [
+          {
+            "id": "form-00-l2q1",
+            "text": "What is the problem with the release?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The editing tool is too slow."
+              },
+              {
+                "key": "B",
+                "text": "QA found blocking bugs in the offline sync."
+              },
+              {
+                "key": "C",
+                "text": "The main customer has cancelled."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-00-l2q2",
+            "text": "What does the speaker propose?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To delay the whole release to the end of the month."
+              },
+              {
+                "key": "B",
+                "text": "To remove the editing tool."
+              },
+              {
+                "key": "C",
+                "text": "To release without offline mode and add it later."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-00-l2q3",
+            "text": "Why does the speaker think the proposal is acceptable?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The main customer does not need offline until the spring."
+              },
+              {
+                "key": "B",
+                "text": "Marcus has already agreed to it."
+              },
+              {
+                "key": "C",
+                "text": "The bugs are not serious."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-00-l2o",
+          "text": "What is Marcus's concern, and how does the speaker respond to it?",
+          "criteria": [
+            "Marcus: customers will see a half-finished product",
+            "Speaker: the main customer does not need offline until spring, and she prefers to protect the date over the feature set"
+          ]
+        }
+      },
+      {
+        "id": "form-00-l3",
+        "kind": "conference_question",
+        "targetLevel": "B2",
+        "voice": "en-AU-NatashaNeural",
+        "accent": "en-AU",
+        "speed": "normal",
+        "text": "Thanks for the talk. I work for a regional transport agency, and we've been trying to move our road asset data into a cloud geodatabase. My question is about editing. When several people edit the same features at the same time, we keep getting version conflicts, and we lose about a day a week resolving them. Do you recommend branch versioning, or is it better to split the editing areas so people don't overlap in the first place? And is there a size above which you'd say don't bother with versions at all?",
+        "questions": [
+          {
+            "id": "form-00-l3q1",
+            "text": "What kind of data is the speaker moving to the cloud?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Satellite imagery."
+              },
+              {
+                "key": "B",
+                "text": "Parcel records."
+              },
+              {
+                "key": "C",
+                "text": "Road asset data."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-00-l3q2",
+            "text": "How much time do they lose because of conflicts?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About an hour a day."
+              },
+              {
+                "key": "B",
+                "text": "About a day a week."
+              },
+              {
+                "key": "C",
+                "text": "About a week a month."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-00-l3q3",
+            "text": "What is the speaker mainly asking?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Whether to use branch versioning or to split the editing areas."
+              },
+              {
+                "key": "B",
+                "text": "Whether to buy more licences."
+              },
+              {
+                "key": "C",
+                "text": "How to export the data to shapefiles."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-00-l3o",
+          "text": "What problem does the speaker describe, and which two options is she asking about?",
+          "criteria": [
+            "Version conflicts when several people edit at the same time, about a day a week lost",
+            "Options: branch versioning or splitting the editing areas",
+            "She also asks whether there is a size above which versions are not worth it"
+          ]
+        }
+      },
+      {
+        "id": "form-00-l4",
+        "kind": "partner_call",
+        "targetLevel": "B2+",
+        "voice": "en-GB-RyanNeural",
+        "accent": "en-GB",
+        "speed": "fast",
+        "text": "Look, I'll be straight with you. We've looked at the proposal twice, and the product is exactly what we need, but the licence model is a problem. Per-user pricing works for our office staff, but we have around three hundred contractors who would only use the app a few days a year, and at your list price that would triple our cost. We'd need either a pooled licence for occasional users or a cap on the total. If you can come back with something like that by the end of next week, I think I can get it through our steering committee in June. Otherwise, we'll probably go with the cheaper competitor and live with fewer features.",
+        "questions": [
+          {
+            "id": "form-00-l4q1",
+            "text": "What is the caller's main problem?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The product lacks features."
+              },
+              {
+                "key": "B",
+                "text": "The licence model does not suit occasional users."
+              },
+              {
+                "key": "C",
+                "text": "The proposal arrived late."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-00-l4q2",
+            "text": "What does the caller want from the supplier?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A free trial for the contractors."
+              },
+              {
+                "key": "B",
+                "text": "A faster delivery date."
+              },
+              {
+                "key": "C",
+                "text": "A pooled licence or a cap on the total cost."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-00-l4q3",
+            "text": "What will probably happen if the supplier does nothing?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The company will wait until June."
+              },
+              {
+                "key": "B",
+                "text": "The company will choose a cheaper competitor."
+              },
+              {
+                "key": "C",
+                "text": "The steering committee will cancel the project."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-00-l4o",
+          "text": "What timeline does the caller give, and what is it for?",
+          "criteria": [
+            "The supplier should reply by the end of next week",
+            "Then the caller can take it to the steering committee in June",
+            "Otherwise they will choose the competitor"
+          ]
+        }
+      },
+      {
+        "id": "form-00-l5",
+        "kind": "briefing",
+        "targetLevel": "C1",
+        "voice": "en-US-DavisNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Before we open the floor, let me flag three things about the quarter. First, the migration of the legacy mapping portal is two weeks behind, not because of the engineering, which has been solid, but because the customer's security team asked for a penetration test we hadn't planned. Second, adoption of the mobile app is ahead of target: we hoped for four hundred active users by June and we're at six hundred, though I'd be cautious about reading too much into that, as a third of them come from a single pilot. And third, we've decided not to renew the contract with our geocoding provider; accuracy hasn't been the issue, it's the cost per request, which has more than doubled since last year. We're evaluating two alternatives, one of them open source, and I'll circulate a comparison next month.",
+        "questions": [
+          {
+            "id": "form-00-l5q1",
+            "text": "Why is the portal migration late?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The engineering was underestimated."
+              },
+              {
+                "key": "B",
+                "text": "The team lost two developers."
+              },
+              {
+                "key": "C",
+                "text": "The customer's security team asked for an unplanned test."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-00-l5q2",
+            "text": "How many active mobile users are there now?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Six hundred."
+              },
+              {
+                "key": "B",
+                "text": "Four hundred."
+              },
+              {
+                "key": "C",
+                "text": "One thousand."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-00-l5q3",
+            "text": "Why does the speaker urge caution about the adoption figure?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The target was set too low."
+              },
+              {
+                "key": "B",
+                "text": "A large share of the users come from one pilot."
+              },
+              {
+                "key": "C",
+                "text": "The app crashes often."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-00-l5o",
+          "text": "Why is the company not renewing the geocoding contract, and what happens next?",
+          "criteria": [
+            "Not accuracy: the cost per request has more than doubled",
+            "Two alternatives are being evaluated, one of them open source",
+            "A comparison will be circulated next month"
+          ]
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "items": [
+      {
+        "id": "form-00-g01",
+        "type": "complete_the_sentence",
+        "category": "grammar_present_perfect_vs_past",
+        "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
+        "prompt": "We ___ (work) on this migration since March.",
+        "expected": "have been working",
+        "accept": [
+          "have worked",
+          "'ve been working",
+          "'ve worked"
+        ],
+        "typicalError": "We work / we are working on this migration since March"
+      },
+      {
+        "id": "form-00-g02",
+        "type": "complete_the_sentence",
+        "category": "grammar_prepositions",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "The performance depends ___ the size of the dataset.",
+        "expected": "on",
+        "accept": [],
+        "typicalError": "depends of"
+      },
+      {
+        "id": "form-00-g03",
+        "type": "complete_the_sentence",
+        "category": "grammar_articles",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "We need approval from ___ client before we start.",
+        "expected": "the",
+        "accept": [
+          "our",
+          "this",
+          "their"
+        ],
+        "typicalError": "from client (article omitted)"
+      },
+      {
+        "id": "form-00-g04",
+        "type": "correct_the_sentence",
+        "category": "false_friend_word",
+        "instruction": "Listen. One word is wrong. Say the sentence again, correctly.",
+        "prompt": "Actually we have forty customers in Italy, but we hope to grow.",
+        "expected": "Currently we have forty customers in Italy, but we hope to grow.",
+        "accept": [
+          "At the moment we have forty customers in Italy, but we hope to grow.",
+          "Right now we have forty customers in Italy, but we hope to grow.",
+          "Today we have forty customers in Italy, but we hope to grow."
+        ],
+        "typicalError": "actually used for 'attualmente'"
+      },
+      {
+        "id": "form-00-g05",
+        "type": "correct_the_sentence",
+        "category": "grammar_word_order",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "I don't know where is the configuration file.",
+        "expected": "I don't know where the configuration file is.",
+        "accept": [
+          "I don't know where the config file is."
+        ],
+        "typicalError": "direct-question word order in an indirect question"
+      },
+      {
+        "id": "form-00-g06",
+        "type": "choose_the_best",
+        "category": "lexis_collocation",
+        "instruction": "Which one sounds more natural? Say the whole natural sentence.",
+        "prompt": "Which sounds natural: \"We respect the deadline\" or \"We meet the deadline\"?",
+        "expected": "We meet the deadline.",
+        "accept": [
+          "We met the deadline.",
+          "meet"
+        ],
+        "typicalError": "respect the deadline"
+      },
+      {
+        "id": "form-00-g07",
+        "type": "complete_the_sentence",
+        "category": "grammar_conditionals",
+        "instruction": "Say the whole sentence, with the correct forms of the verbs in brackets.",
+        "prompt": "If I ___ (have) more time, I ___ (join) the call.",
+        "expected": "had / would join",
+        "accept": [
+          "had / 'd join",
+          "had / would have joined"
+        ],
+        "typicalError": "would have / would join; if I will have"
+      },
+      {
+        "id": "form-00-g08",
+        "type": "complete_the_sentence",
+        "category": "lexis_phrasal_verbs",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "We need to carry ___ a full security audit before the release.",
+        "expected": "out",
+        "accept": [],
+        "typicalError": "carry on"
+      },
+      {
+        "id": "form-00-g09",
+        "type": "correct_the_sentence",
+        "category": "grammar_countable_uncountable",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "We received many informations from the client.",
+        "expected": "We received a lot of information from the client.",
+        "accept": [
+          "We received lots of information from the client.",
+          "We received much information from the client.",
+          "We received some information from the client."
+        ],
+        "typicalError": "informations; many information"
+      },
+      {
+        "id": "form-00-g10",
+        "type": "complete_the_sentence",
+        "category": "grammar_verb_patterns",
+        "instruction": "Say the whole sentence, with the correct form of the verb in brackets.",
+        "prompt": "I suggest ___ (use) a different approach.",
+        "expected": "using",
+        "accept": [
+          "that we use",
+          "that we used"
+        ],
+        "typicalError": "I suggest to use"
+      },
+      {
+        "id": "form-00-g11",
+        "type": "rephrase",
+        "category": "register_politeness_softening",
+        "instruction": "Say it again in a more polite way, as you would to a client.",
+        "prompt": "Make this more polite, as if you were writing to a client: \"Send me the file now.\"",
+        "expected": "Could you send me the file, please?",
+        "accept": [
+          "Would you mind sending me the file?",
+          "Could you please send me the file when you can?",
+          "Would it be possible to send me the file?"
+        ],
+        "typicalError": "imperative with no softening"
+      },
+      {
+        "id": "form-00-g12",
+        "type": "correct_the_sentence",
+        "category": "grammar_passive_voice",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The server was crashed during the demo.",
+        "expected": "The server crashed during the demo.",
+        "accept": [
+          "The server went down during the demo."
+        ],
+        "typicalError": "passive form for an intransitive verb"
+      }
+    ]
+  }
+}

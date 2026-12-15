@@ -1,0 +1,666 @@
+{
+  "formId": "form-01",
+  "version": 1,
+  "purpose": "periodic",
+  "reading": {
+    "sentences": [
+      {
+        "id": "form-01-r1",
+        "focus": "th",
+        "targets": [
+          "pronunciation_th"
+        ],
+        "text": "Thomas thought that the thirtieth tile would load, but neither the third nor the fourth did."
+      },
+      {
+        "id": "form-01-r2",
+        "focus": "vowel_length",
+        "targets": [
+          "pronunciation_vowel_length"
+        ],
+        "text": "Each green pin on the map is linked to a bridge, a ship or a building that the team will inspect."
+      },
+      {
+        "id": "form-01-r3",
+        "focus": "word_stress",
+        "targets": [
+          "pronunciation_word_stress",
+          "pronunciation_schwa_reduction"
+        ],
+        "text": "The application uses information from several organisations to evaluate the economic importance of each location."
+      },
+      {
+        "id": "form-01-r4",
+        "focus": "h_and_endings",
+        "targets": [
+          "pronunciation_h_sound",
+          "pronunciation_inflection_endings"
+        ],
+        "text": "He helped to host the event, and the whole team was thrilled that the data had been updated."
+      },
+      {
+        "id": "form-01-r5",
+        "focus": "final_consonants_clusters",
+        "targets": [
+          "pronunciation_final_consonants",
+          "pronunciation_consonant_clusters"
+        ],
+        "text": "Strict standards require us to split large scripts and test each step on the web client."
+      },
+      {
+        "id": "form-01-r6",
+        "focus": "intonation",
+        "targets": [
+          "prosody_intonation_contour",
+          "prosody_sentence_stress"
+        ],
+        "text": "Is the layer visible to everyone, or only to the editors in the field?"
+      }
+    ],
+    "paragraph": {
+      "id": "form-01-rp",
+      "focus": "technical_paragraph",
+      "targets": [
+        "prosody_rhythm_connected_speech",
+        "prosody_pausing_chunking",
+        "pronunciation_schwa_reduction"
+      ],
+      "text": "Before a field team goes offline, we download the basemap and the layers they need to the device. Workers collect points, photos and notes, and the application stores everything locally until a connection is available. When they return to the office, the edits are synchronised with the server, and any conflicts are shown to the supervisor. If two people changed the same feature, the supervisor decides which version to keep. We recommend testing the full cycle on a small area before every project."
+    }
+  },
+  "speaking": {
+    "tasks": [
+      {
+        "id": "form-01-s1",
+        "type": "self_introduction",
+        "prompt": "You meet a journalist before a conference talk. Introduce yourself, your company, and what your team is working on this year.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-01-s2",
+        "type": "explain_to_non_technical",
+        "prompt": "Explain to a municipal manager why field workers need to collect data offline, and what can go wrong.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-01-s3",
+        "type": "defend_opinion",
+        "prompt": "Do you think software engineers should work remotely most of the time? Give your opinion and defend it.",
+        "prepSeconds": 10,
+        "maxSeconds": 90,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      },
+      {
+        "id": "form-01-s4",
+        "type": "difficult_question_in_demo",
+        "prompt": "In a demo, a customer says: \"Your competitor is cheaper and their product does the same. Why should we pay more?\" Answer as you would in the demo.",
+        "prepSeconds": 10,
+        "maxSeconds": 75,
+        "criteria": [
+          "range",
+          "grammatical_accuracy",
+          "fluency_coherence",
+          "interaction",
+          "professional_lexis"
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "passages": [
+      {
+        "id": "form-01-l1",
+        "kind": "voicemail",
+        "targetLevel": "B1",
+        "voice": "en-US-GuyNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Hello, this is Tom from Riverside Engineering. I'm calling about the site visit next Tuesday. The client has asked us to start earlier, at eight thirty instead of nine, because the road will be closed from ten. Please meet us at the north gate, not the main entrance, and remember to bring your safety boots and helmet. I'll also send you the list of sensors we need to check tonight. If you can't make eight thirty, call me before Monday evening. Thanks, bye.",
+        "questions": [
+          {
+            "id": "form-01-l1q1",
+            "text": "Why has the start time changed?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The road will be closed from ten."
+              },
+              {
+                "key": "B",
+                "text": "The sensors are not ready."
+              },
+              {
+                "key": "C",
+                "text": "The weather forecast is bad."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-01-l1q2",
+            "text": "Where should the listener meet the team?",
+            "options": [
+              {
+                "key": "A",
+                "text": "At the main entrance."
+              },
+              {
+                "key": "B",
+                "text": "At the north gate."
+              },
+              {
+                "key": "C",
+                "text": "In the car park."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-01-l1q3",
+            "text": "What will Tom do tonight?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Close the road."
+              },
+              {
+                "key": "B",
+                "text": "Call the client."
+              },
+              {
+                "key": "C",
+                "text": "Send a list of sensors."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-01-l1o",
+          "text": "Summarise what has changed about the visit and what you must bring.",
+          "criteria": [
+            "Start at eight thirty instead of nine because the road closes at ten",
+            "Meet at the north gate",
+            "Bring safety boots and a helmet"
+          ]
+        }
+      },
+      {
+        "id": "form-01-l2",
+        "kind": "meeting_excerpt",
+        "targetLevel": "B2",
+        "voice": "en-GB-LibbyNeural",
+        "accent": "en-GB",
+        "speed": "normal",
+        "text": "Okay, before we move on, I want to come back to the data migration. Last week we said we would move all four hundred layers in one go, but having looked at the logs, I think that's risky. About sixty of them are used by external customers, and if even one of those breaks, we'll be on the phone for a week. What I'd propose is to move the internal layers first, over this weekend, and keep the customer-facing ones until we've had two weeks of stable operation. Priya thinks this will delay the whole project, but I'd say the delay is small compared to the cost of a failed migration.",
+        "questions": [
+          {
+            "id": "form-01-l2q1",
+            "text": "How many layers are used by external customers?",
+            "options": [
+              {
+                "key": "A",
+                "text": "About forty."
+              },
+              {
+                "key": "B",
+                "text": "About sixty."
+              },
+              {
+                "key": "C",
+                "text": "About four hundred."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-01-l2q2",
+            "text": "What does the speaker propose?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To move the internal layers first and the customer-facing ones later."
+              },
+              {
+                "key": "B",
+                "text": "To move everything this weekend."
+              },
+              {
+                "key": "C",
+                "text": "To cancel the migration."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-01-l2q3",
+            "text": "Why does the speaker prefer the slower approach?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The migration tool is unreliable."
+              },
+              {
+                "key": "B",
+                "text": "Priya is on holiday."
+              },
+              {
+                "key": "C",
+                "text": "A failure on customer-facing layers would be costly."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-01-l2o",
+          "text": "What is Priya's objection, and how does the speaker answer it?",
+          "criteria": [
+            "Priya: it will delay the whole project",
+            "Speaker: the delay is small compared with the cost of a failed migration"
+          ]
+        }
+      },
+      {
+        "id": "form-01-l3",
+        "kind": "conference_question",
+        "targetLevel": "B2",
+        "voice": "en-IN-NeerjaNeural",
+        "accent": "en-IN",
+        "speed": "normal",
+        "text": "Thank you, that was very useful. I manage a small team at a city council in India, and we are starting to publish our open data. My question is about quality. We have around two thousand datasets, many with missing metadata, and we can't fix them all before the launch. Would you rather publish everything with a clear warning, or only a smaller set that is well documented? Our mayor wants a big number for the press, but my team is worried about the reputation of the portal.",
+        "questions": [
+          {
+            "id": "form-01-l3q1",
+            "text": "Where does the speaker work?",
+            "options": [
+              {
+                "key": "A",
+                "text": "At a city council."
+              },
+              {
+                "key": "B",
+                "text": "At a national agency."
+              },
+              {
+                "key": "C",
+                "text": "At a university."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-01-l3q2",
+            "text": "How many datasets do they have?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Twenty thousand."
+              },
+              {
+                "key": "B",
+                "text": "Two hundred."
+              },
+              {
+                "key": "C",
+                "text": "Two thousand."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-01-l3q3",
+            "text": "What is the speaker's team worried about?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The mayor will refuse to publish."
+              },
+              {
+                "key": "B",
+                "text": "The budget is too small."
+              },
+              {
+                "key": "C",
+                "text": "The reputation of the portal."
+              }
+            ],
+            "answer": "C"
+          }
+        ],
+        "open": {
+          "id": "form-01-l3o",
+          "text": "Which two options is the speaker asking about, and what does the mayor want?",
+          "criteria": [
+            "Publish everything with a warning, or a smaller well-documented set",
+            "The mayor wants a big number for the press"
+          ]
+        }
+      },
+      {
+        "id": "form-01-l4",
+        "kind": "partner_call",
+        "targetLevel": "B2+",
+        "voice": "en-GB-RyanNeural",
+        "accent": "en-GB",
+        "speed": "fast",
+        "text": "Right, thanks for joining at short notice. I'll get straight to it. The pilot went better than anyone expected: the field teams like the app, and the error rate in the inspection reports has dropped by roughly a third. The problem is that the pilot ran on twenty tablets, and the board now wants to roll it out to two hundred and fifty before the winter. Frankly, that's not realistic with our current support set-up. We've got two people handling tickets, and they're already stretched. So what I need from you is a proposal for managed support, ideally with a response time of four hours, and I need it before the board meets on the ninth, because otherwise they'll simply say no.",
+        "questions": [
+          {
+            "id": "form-01-l4q1",
+            "text": "What happened in the pilot?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The teams disliked the app."
+              },
+              {
+                "key": "B",
+                "text": "The error rate fell by about a third."
+              },
+              {
+                "key": "C",
+                "text": "The tablets failed."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-01-l4q2",
+            "text": "What does the board want?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To stop the project."
+              },
+              {
+                "key": "B",
+                "text": "To buy new tablets."
+              },
+              {
+                "key": "C",
+                "text": "To roll out to 250 devices before winter."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-01-l4q3",
+            "text": "Why does the caller say the rollout is unrealistic?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Only two people handle support and they are overloaded."
+              },
+              {
+                "key": "B",
+                "text": "The app is not stable."
+              },
+              {
+                "key": "C",
+                "text": "The tablets are too expensive."
+              }
+            ],
+            "answer": "A"
+          }
+        ],
+        "open": {
+          "id": "form-01-l4o",
+          "text": "What does the caller ask for, and by when?",
+          "criteria": [
+            "A proposal for managed support, ideally with a four-hour response time",
+            "Before the board meets on the ninth",
+            "Otherwise the board will say no"
+          ]
+        }
+      },
+      {
+        "id": "form-01-l5",
+        "kind": "briefing",
+        "targetLevel": "C1",
+        "voice": "en-US-AriaNeural",
+        "accent": "en-US",
+        "speed": "normal",
+        "text": "Quick update before we go into the detail. The good news first: the new routing engine passed acceptance testing last Friday, and the average calculation time fell from eleven seconds to under three. The less good news is that the improvement only holds for networks below about fifty thousand edges; beyond that, memory use grows faster than we modelled, and we're still investigating why. That matters because two of our three biggest customers are above that threshold. We've therefore agreed with the customers to go live in two phases: the smaller networks in March, and the large ones only once we have a fix, which I'd estimate for June, but I wouldn't put that in writing yet.",
+        "questions": [
+          {
+            "id": "form-01-l5q1",
+            "text": "What is the average calculation time after the change?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Under three seconds."
+              },
+              {
+                "key": "B",
+                "text": "Eleven seconds."
+              },
+              {
+                "key": "C",
+                "text": "Fifty seconds."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-01-l5q2",
+            "text": "What is the problem with larger networks?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Accuracy falls."
+              },
+              {
+                "key": "B",
+                "text": "The licences are insufficient."
+              },
+              {
+                "key": "C",
+                "text": "Memory use grows faster than expected."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-01-l5q3",
+            "text": "What can be inferred about the June date?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is a firm commitment."
+              },
+              {
+                "key": "B",
+                "text": "It is only an estimate that the speaker does not want to commit to."
+              },
+              {
+                "key": "C",
+                "text": "It is already in the contract."
+              }
+            ],
+            "answer": "B"
+          }
+        ],
+        "open": {
+          "id": "form-01-l5o",
+          "text": "What was agreed about the go-live, and why?",
+          "criteria": [
+            "Two phases: smaller networks in March, large networks once a fix exists",
+            "Because large networks have a memory problem and two of the three biggest customers are above the threshold"
+          ]
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "items": [
+      {
+        "id": "form-01-g01",
+        "type": "complete_the_sentence",
+        "category": "grammar_present_perfect_vs_past",
+        "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
+        "prompt": "They ___ (wait) for the licence for three weeks.",
+        "expected": "have been waiting",
+        "accept": [
+          "have waited",
+          "'ve been waiting",
+          "'ve waited"
+        ],
+        "typicalError": "are waiting / wait for three weeks"
+      },
+      {
+        "id": "form-01-g02",
+        "type": "complete_the_sentence",
+        "category": "grammar_prepositions",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "We are very interested ___ your offline solution.",
+        "expected": "in",
+        "accept": [],
+        "typicalError": "interested to"
+      },
+      {
+        "id": "form-01-g03",
+        "type": "complete_the_sentence",
+        "category": "grammar_articles",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "Can you send me ___ link to the shared folder?",
+        "expected": "the",
+        "accept": [
+          "a",
+          "the direct"
+        ],
+        "typicalError": "article omitted"
+      },
+      {
+        "id": "form-01-g04",
+        "type": "correct_the_sentence",
+        "category": "false_friend_word",
+        "instruction": "Listen. One word is wrong. Say the sentence again, correctly.",
+        "prompt": "The sensible information in this file must not leave the company.",
+        "expected": "The sensitive information in this file must not leave the company.",
+        "accept": [
+          "The confidential information in this file must not leave the company."
+        ],
+        "typicalError": "sensible used for 'sensibile'"
+      },
+      {
+        "id": "form-01-g05",
+        "type": "correct_the_sentence",
+        "category": "grammar_word_order",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "Never we share the access keys by email.",
+        "expected": "We never share the access keys by email.",
+        "accept": [
+          "We never share access keys by email."
+        ],
+        "typicalError": "adverb before the subject"
+      },
+      {
+        "id": "form-01-g06",
+        "type": "choose_the_best",
+        "category": "lexis_collocation",
+        "instruction": "Which one sounds more natural? Say the whole natural sentence.",
+        "prompt": "Which sounds natural: \"We rose an issue with the vendor\" or \"We raised an issue with the vendor\"?",
+        "expected": "We raised an issue with the vendor.",
+        "accept": [
+          "raised an issue"
+        ],
+        "typicalError": "rise / raise confusion"
+      },
+      {
+        "id": "form-01-g07",
+        "type": "complete_the_sentence",
+        "category": "grammar_conditionals",
+        "instruction": "Say the whole sentence, with the correct forms of the verbs in brackets.",
+        "prompt": "If we ___ (have) a bigger team, we ___ (support) more customers.",
+        "expected": "had / would support",
+        "accept": [
+          "had / 'd support",
+          "had / could support"
+        ],
+        "typicalError": "would have / would support"
+      },
+      {
+        "id": "form-01-g08",
+        "type": "complete_the_sentence",
+        "category": "lexis_phrasal_verbs",
+        "instruction": "Say the whole sentence, filling the gap with the right word.",
+        "prompt": "Let's go ___ the agenda again before the call.",
+        "expected": "over",
+        "accept": [
+          "through"
+        ],
+        "typicalError": "go on / go in"
+      },
+      {
+        "id": "form-01-g09",
+        "type": "correct_the_sentence",
+        "category": "grammar_countable_uncountable",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "Can you give me an advice about the licence?",
+        "expected": "Can you give me some advice about the licence?",
+        "accept": [
+          "Can you give me a piece of advice about the licence?",
+          "Can you give me advice about the licence?"
+        ],
+        "typicalError": "an advice"
+      },
+      {
+        "id": "form-01-g10",
+        "type": "complete_the_sentence",
+        "category": "grammar_verb_patterns",
+        "instruction": "Say the whole sentence, with the correct form of the verb in brackets.",
+        "prompt": "We decided ___ (postpone) the release.",
+        "expected": "to postpone",
+        "accept": [],
+        "typicalError": "decided postponing"
+      },
+      {
+        "id": "form-01-g11",
+        "type": "rephrase",
+        "category": "register_politeness_softening",
+        "instruction": "Say it again in a more polite way, as you would to a client.",
+        "prompt": "Make this more polite, as if you were writing to a client: \"You must reply today.\"",
+        "expected": "Could you please reply today?",
+        "accept": [
+          "It would be great if you could reply today.",
+          "Would you be able to reply today?",
+          "Would it be possible to reply today?"
+        ],
+        "typicalError": "must as a bare command"
+      },
+      {
+        "id": "form-01-g12",
+        "type": "correct_the_sentence",
+        "category": "grammar_passive_voice",
+        "instruction": "Listen. The sentence has a problem. Say it again, correctly.",
+        "prompt": "The new version will be release next Monday.",
+        "expected": "The new version will be released next Monday.",
+        "accept": [
+          "We will release the new version next Monday."
+        ],
+        "typicalError": "past participle missing in the passive"
+      }
+    ]
+  }
+}

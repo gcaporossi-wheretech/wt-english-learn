@@ -19,12 +19,24 @@
 
   <main id="transcript" aria-live="polite"></main>
 
+  <section id="topicBar" class="topic" hidden>
+    <label>Argomento
+      <select id="topicSelect"><option value="">Conversazione libera</option><option value="own">Un argomento mio…</option></select>
+    </label>
+    <input id="topicOwn" type="text" maxlength="120" placeholder="Di cosa vuoi parlare?" hidden>
+    <button id="topicStart" class="ghost" hidden>Inizia</button>
+    <div id="topicInfo" class="muted"></div>
+  </section>
+
   <section id="status" role="status">Tocca il microfono e parla in inglese.</section>
 
   <footer>
     <button id="micBtn" class="mic" aria-label="Parla">🎤</button>
     <div class="row">
       <button id="wrapBtn" class="ghost">Fine sessione</button>
+      <button id="analyzeBtn" class="ghost">Analizza</button>
+      <button id="exerciseBtn" class="ghost">Esercizio</button>
+      <button id="exitExBtn" class="ghost" hidden>Esci dall'esercizio</button>
       <button id="newBtn" class="ghost">Nuova</button>
       <button id="exportBtn" class="ghost">Esporta</button>
     </div>
@@ -40,9 +52,39 @@
     <form method="dialog">
       <h2>Impostazioni</h2>
       <label>Token di accesso<input id="tokenInput" type="password" autocomplete="off"></label>
-      <label>Punti deboli (uno per riga, facoltativo)<textarea id="weakInput" rows="3"></textarea></label>
+      <label>Punti deboli manuali (uno per riga, facoltativi: si aggiungono a quelli del registro)<textarea id="weakInput" rows="3"></textarea></label>
       <label class="inline"><input id="browserTtsInput" type="checkbox"> Usa la voce del browser (gratis)</label>
+      <div class="muted" id="registryInfo"></div>
+      <button type="button" id="resetRegistryBtn" class="ghost">Azzera registro errori</button>
       <menu><button value="ok">Salva</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="reviewDialog">
+    <form method="dialog">
+      <h2>Analisi della sessione</h2>
+      <div id="reviewBody"></div>
+      <menu><button value="ok">Chiudi</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="exerciseDialog">
+    <form method="dialog">
+      <h2>Esercizio a voce</h2>
+      <label>Punto debole attivo<select id="exPoint"></select></label>
+      <label>Punto debole (in inglese, max 200 caratteri)<textarea id="exWeak" rows="2" maxlength="200" required></textarea></label>
+      <label>Categoria<select id="exCategory"></select></label>
+      <label>Tipo di esercizio<select id="exType"></select></label>
+      <label>Livello<select id="exStage">
+        <option value="controlled">controlled: ripete o trasforma</option>
+        <option value="guided">guided: domande con suggerimento</option>
+        <option value="free">free: domande aperte</option>
+      </select></label>
+      <label>Giri (3-10)<input id="exItems" type="number" min="3" max="10" value="7" required></label>
+      <label>Esempi dal registro (uno per riga: detto | corretto)<textarea id="exExamples" rows="2"></textarea></label>
+      <label>Frasi modello (una per riga)<textarea id="exModels" rows="2"></textarea></label>
+      <div class="muted" id="exInfo"></div>
+      <menu><button value="cancel" class="ghost" formnovalidate>Annulla</button><button value="go">Avvia</button></menu>
     </form>
   </dialog>
 

@@ -19,7 +19,7 @@ Il prodotto è l'app nativa: conversazione a mani libere con il tutor, anche in 
 
 L'elenco dei tipi pubblici per chi scrive le schermate è in `ARCHITETTURA.md`.
 
-Il codice **compila** (14/12/2026, Xcode 26.6 su GitHub Actions, build per iPhone senza firma) ma **non è mai stato eseguito** su un dispositivo: ascolto, barge-in, voce e CarPlay vanno ancora provati sul telefono.
+Il codice compila, parte nel simulatore di GitHub Actions ed è su TestFlight (15/12/2026, Xcode 26.6), ma **non è ancora stato provato su un dispositivo**: ascolto, barge-in, voce e CarPlay vanno verificati sul telefono.
 
 ## Come si usa: conversazione, non percorsi
 
@@ -80,7 +80,7 @@ Da iOS 26.4 Apple ammette la categoria **voice-based conversation** (app che ris
 - l'app deve portare subito alla conversazione vocale, con pochi elementi a schermo e al massimo tre livelli di template;
 - la sessione audio resta attiva solo durante la conversazione e non deve interrompere l'audio dell'auto senza motivo.
 
-L'entitlement è già stato assegnato da Apple all'account (14/12/2026). Passi sul portale Apple Developer:
+L'entitlement **non è ancora assegnato** al bundle id `it.wheretech.englishlearn`: il 15/12/2026 l'esportazione è fallita con "CarPlay Voice Based Conversation capability needs to be assigned to your team and bundle identifier by Apple". Va chiesto da <https://developer.apple.com/contact/carplay/>. Fino ad allora il workflow `iOS TestFlight` produce la build senza entitlement e senza scena CarPlay (opzione `carplay` spenta); dopo l'approvazione si rilancia con l'opzione accesa. Passi sul portale Apple Developer, ad approvazione avvenuta:
 
 1. **Identifiers** → App ID `it.wheretech.englishlearn` (crealo se non c'è) → scheda **Capabilities / Capability Requests** (le "managed capabilities") → attiva **CarPlay Voice Based Conversation** e salva.
 2. **Profiles** → crea o rigenera i profili *Development* e *App Store* (serve per TestFlight) per quell'App ID: i profili vecchi non contengono l'entitlement.
@@ -91,8 +91,8 @@ Fonti: [documentazione Apple](https://developer.apple.com/documentation/carplay/
 
 ## Da fare
 
-- Deploy del proxy su App Runner e primo caricamento su TestFlight (il workflow `iOS TestFlight` non è ancora mai stato eseguito).
-- Prima prova sul telefono: l'app compila ma non è mai stata eseguita.
+- Prima prova sul telefono: la build 4 è su TestFlight dal 15/12/2026 (senza CarPlay), ma ascolto, barge-in e voce non sono ancora stati provati su un dispositivo.
+- Richiesta ad Apple dell'entitlement CarPlay.
 - Schermate di `docs/ux-ui.md` (tab, onboarding, conversazione, riepilogo, esercizi, registro, test, profilo, grafici, impostazioni) sopra le API di `ARCHITETTURA.md`.
 - Verifica in CI della nuova logica (mai compilata) e prova sul telefono di: test di livello (Azure scripted, ascolto con voci), esercizi a voce, promemoria, pausa/ripresa, CarPlay.
 - Pulsante "Termina" in CarPlay: non aggiunto (non risulta che `CPVoiceControlTemplate` ammetta pulsanti nella barra); la fine è a voce.

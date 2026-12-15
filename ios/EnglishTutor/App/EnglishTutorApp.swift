@@ -12,7 +12,7 @@ struct EnglishTutorApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView()
                 .environment(engine)
                 .task { await AppLaunch.run() }
         }

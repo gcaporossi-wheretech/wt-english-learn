@@ -30,10 +30,14 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/wt-english-learn-github-deploy
-          aws-region: ${{ env.AWS_REGION }}
+          # STS regionale non è attivo su eu-west-1 in questo account: il ruolo si assume da us-east-1.
+          aws-region: us-east-1
 
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2
+        env:
+          AWS_REGION: eu-west-1
+          AWS_DEFAULT_REGION: eu-west-1
 
       - name: Costruisci e carica l'immagine
         env:

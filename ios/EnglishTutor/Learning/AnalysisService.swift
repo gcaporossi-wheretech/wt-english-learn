@@ -91,7 +91,7 @@ final class AnalysisService {
         }
         return AnalyzeRequest(
             mode: session.mode,
-            topic: session.topicTitle.map { String($0.prefix(120)) },
+            topic: session.mode == "exercise" ? nil : session.topicTitle.map { String($0.prefix(120)) },
             exercise: exercise,
             activePoints: active,
             knownPatterns: registry.knownPatterns(),

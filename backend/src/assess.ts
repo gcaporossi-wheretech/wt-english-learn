@@ -107,8 +107,9 @@ export function validateAssessRequest(body: unknown): AssessRequest {
       out.pronunciation = {
         index: num(p.index, "computed.pronunciation.index"),
         level: text(p.level, "computed.pronunciation.level", 4),
-        reading: num(p.reading, "computed.pronunciation.reading"),
-        speaking: num(p.speaking, "computed.pronunciation.speaking"),
+        // Una delle due parti può mancare se Azure non ha dato misure per quella sezione.
+        reading: p.reading == null ? undefined : num(p.reading, "computed.pronunciation.reading"),
+        speaking: p.speaking == null ? undefined : num(p.speaking, "computed.pronunciation.speaking"),
       };
     }
     if (c.azureFluency != null) {
@@ -193,13 +194,14 @@ export function buildAssessMessage(req: AssessRequest): string {
 
   if (req.computed && Object.keys(req.computed).length > 0) {
     const c = req.computed as {
-      pronunciation?: { index: number; level: string; reading: number; speaking: number };
+      pronunciation?: { index: number; level: string; reading?: number; speaking?: number };
       azureFluency?: { score: number; level: string };
       listening?: { weightedClosed: number; level: string; closedCorrect: number[] };
     };
     const lines = ["Computed by the app:"];
     if (c.pronunciation) {
-      lines.push(`Pronunciation index ${c.pronunciation.index} (reading ${c.pronunciation.reading}, speaking ${c.pronunciation.speaking}), level ${c.pronunciation.level}`);
+      const part = (v?: number) => (v == null ? "not available" : String(v));
+      lines.push(`Pronunciation index ${c.pronunciation.index} (reading ${part(c.pronunciation.reading)}, speaking ${part(c.pronunciation.speaking)}), level ${c.pronunciation.level}`);
     }
     if (c.azureFluency) lines.push(`Automatic fluency score ${c.azureFluency.score}, level ${c.azureFluency.level}`);
     if (c.listening) {

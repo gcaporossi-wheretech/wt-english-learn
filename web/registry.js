@@ -123,10 +123,12 @@ export function computeRegistry(units, taxonomy) {
       chosen.push(p);
     }
     const challenger = pool.find((p) => !chosen.includes(p));
-    if (challenger && chosen.length >= MAX_ACTIVE) {
+    // Al massimo un cambio per analisi: se un posto si è appena riempito non si sostituisce nessuno.
+    const filled = chosen.some((p) => p.status !== "active");
+    if (challenger && !filled && chosen.length >= MAX_ACTIVE) {
       const replaceable = chosen.filter((p) => p.status !== "active" || i - p.activeSince >= MIN_ACTIVE_UNITS)
         .sort((a, b) => a.score - b.score)[0];
-      if (replaceable && challenger.score > replaceable.score * 1.25) {
+      if (replaceable && challenger.score >= replaceable.score * 1.25) {
         const rest = chosen.filter((p) => p !== replaceable);
         if (countGroup(rest, group(challenger)) < MAX_PER_GROUP) chosen = [...rest, challenger];
       }

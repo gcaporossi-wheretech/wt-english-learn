@@ -492,7 +492,7 @@ function renderTopicBar() {
   els.topicSelect.value = !t ? "" : t.area === "Own topic" ? "own" : idx >= 0 ? String(idx) : "";
   els.topicOwn.hidden = els.topicSelect.value !== "own";
   els.topicStart.hidden = !session.topic?.title;
-  els.topicInfo.textContent = t && t.area !== "Own topic" ? `${t.area}${t.source ? ` · ${t.source}` : ""}: ${t.summary}` : "";
+  els.topicInfo.textContent = t && t.area !== "Own topic" ? `${[t.area, t.source].filter(Boolean).join(" · ")}${t.area || t.source ? ": " : ""}${t.summary}` : "";
 }
 
 async function loadTopics() {
@@ -515,7 +515,7 @@ async function loadTopics() {
   }
   els.topicSelect.replaceChildren(
     new Option("Conversazione libera", ""),
-    ...topicsList.map((t, i) => new Option(`${t.area}: ${t.title}`.slice(0, 90), String(i))),
+    ...topicsList.map((t, i) => new Option((t.area ? `${t.area}: ${t.title}` : t.title).slice(0, 90), String(i))),
     new Option("Un argomento mio…", "own"),
   );
   renderTopicBar();

@@ -1,0 +1,92 @@
+name: iOS simulator
+
+# Avvia l'app in un simulatore e cattura le schermate: è l'unica esecuzione possibile senza un Mac.
+# Usa gli argomenti di lancio -uiTest* (ios/ARCHITETTURA.md): dati d'esempio in memoria, nessuna rete.
+on:
+  pull_request:
+    paths: ["ios/**", "schema/taxonomy.json", ".github/workflows/ios-simulator.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-simulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available | grep -i iphone | head -20
+
+      - name: Genera il progetto
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          pod install
+
+      - name: Compila per il simulatore
+        run: |
+          xcodebuild build \
+            -workspace EnglishTutor.xcworkspace \
+            -scheme EnglishTutor \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            ONLY_ACTIVE_ARCH=NO ARCHS="$(uname -m)" \
+            CODE_SIGNING_ALLOWED=NO \
+            > sim-build.log 2>&1 || FAILED=1
+          grep -E "error:|\*\* BUILD" sim-build.log | sort -u | head -200 || true
+          exit ${FAILED:-0}
+
+      - name: Avvia e cattura le schermate
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/EnglishTutor.app
+          BUNDLE=it.wheretech.englishlearn
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; c.sort(key=lambda t: t[0]); print(c[-1][1]['udid'])")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant microphone "$BUNDLE" || true
+          mkdir -p shots
+          FAILED=0
+          shot() {  # nome, argomenti di lancio
+            NAME=$1; shift
+            xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BUNDLE" "$@"
+            sleep 12
+            xcrun simctl io "$UDID" screenshot "shots/$NAME.png"
+            # Se il processo non c'è più, l'app è andata in crash in quella schermata.
+            if xcrun simctl spawn "$UDID" launchctl list | grep -q "$BUNDLE"; then echo "ok   $NAME"; else echo "CRASH $NAME"; FAILED=1; fi
+          }
+          shot 01-primo-avvio
+          shot 02-parla -uiTestSkipOnboarding -uiTestSampleData -uiTestTab parla
+          shot 03-esercizi -uiTestSkipOnboarding -uiTestSampleData -uiTestTab esercizi
+          shot 04-sessioni -uiTestSkipOnboarding -uiTestSampleData -uiTestTab sessioni
+          shot 05-progressi -uiTestSkipOnboarding -uiTestSampleData -uiTestTab progressi
+          shot 06-impostazioni -uiTestSkipOnboarding -uiTestSampleData -uiTestSettings
+          shot 07-vuota-progressi -uiTestSkipOnboarding -uiTestTab progressi
+          xcrun simctl spawn "$UDID" log show --last 5m --predicate 'process == "EnglishTutor"' --style compact > shots/app.log 2>&1 || true
+          ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i englishtutor && cp ~/Library/Logs/DiagnosticReports/*EnglishTutor* shots/ || true
+          exit $FAILED
+
+      - name: Schermate e log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator
+          path: |
+            ios/shots
+            ios/sim-build.log
+          retention-days: 7

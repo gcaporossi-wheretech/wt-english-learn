@@ -90,3 +90,17 @@ Una risorsa *Speech* (o *AI Services*) nel tenant Azure, regione europea (es. `w
 ## Voce del tutor
 
 Predefinita la voce neurale `en-US-AvaMultilingualNeural` (inglese americano, coerente con la valutazione della prosodia), via REST con SSML; la velocità chiesta a voce diventa `<prosody rate>` (-20% lento, +10% veloce). Il parametro `voice` di `/api/tts` permette di scegliere una delle voci dei brani di ascolto del test (inglese britannico, irlandese, australiano, indiano, canadese). Per provare altre voci come predefinita cambia `AZURE_TTS_VOICE` (elenco nella galleria voci di Azure Speech Studio). Se la voce risultasse troppo artificiale, `TTS_PROVIDER=elevenlabs` (con `ELEVENLABS_API_KEY` e `ELEVENLABS_VOICE_ID`) o `openai` restano disponibili senza toccare i client.
+
+## Prova a fumo senza chiavi
+
+`scripts/smoke/` contiene un finto servizio Anthropic e due prove che passano dal proxy vero: servono a controllare filtro dei tag, structured outputs, normalizzazione e la PWA, non la qualità delle risposte.
+
+```bash
+npm run build
+node scripts/smoke/mock-anthropic.mjs 8098 &
+ANTHROPIC_BASE_URL=http://127.0.0.1:8098 ANTHROPIC_API_KEY=test APP_TOKEN=test PORT=8099 node dist/server.js &
+node scripts/smoke/api.mjs                      # esercizio (evento end) e valutazione del test
+NODE_PATH=<cartella con playwright-core>/node_modules node scripts/smoke/browser.mjs   # PWA in Chrome: conversazione, analisi, esercizio
+```
+
+Con chiavi reali `api.mjs` si può puntare a un proxy vero: `node scripts/smoke/api.mjs https://<url> <APP_TOKEN>`.

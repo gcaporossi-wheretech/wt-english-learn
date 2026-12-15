@@ -1,0 +1,44 @@
+name: Backend deploy
+
+# Costruisce l'immagine del proxy e la carica su ECR (su questo PC non c'è Docker).
+# App Runner ha il deploy automatico sull'immagine :latest, quindi il push aggiorna il servizio.
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "web/**", "prompts/**", "schema/**", "assessment/**", ".github/workflows/backend-deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: backend-deploy
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-west-1
+  ECR_REPOSITORY: wt-english-learn
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/wt-english-learn-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Costruisci e carica l'immagine
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}
+        run: |
+          docker build -f backend/Dockerfile -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"

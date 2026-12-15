@@ -121,7 +121,7 @@ enum UITestDriver {
             line += " voce=" + (engine.latenciesMs.isEmpty ? "no" : "si")
             if let kind = engine.errorKind { line += " tipoErrore=" + String(describing: kind) }
             if line != last {
-                print("UITEST " + line)
+                UITestOptions.log(line)
                 last = line
             }
             try? await Task.sleep(for: .milliseconds(100))

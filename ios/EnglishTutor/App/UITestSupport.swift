@@ -25,7 +25,8 @@ enum UITestOptions {
 
     /// Riga di diagnostica per il log del simulatore. Non fa nulla senza gli argomenti automatici.
     static func log(_ message: String) {
-        if diagnostics { print("UITEST " + message) }
+        // Scrittura diretta: print su file è bufferizzato e le righe andrebbero perse se l'app viene chiusa.
+        if diagnostics { FileHandle.standardOutput.write(Data(("UITEST " + message + "\n").utf8)) }
     }
 
     /// Salva il token passato con `-uiTestToken` nel Keychain, dove lo legge `ProxyClient.current`.
@@ -34,7 +35,7 @@ enum UITestOptions {
         let value: String = arguments[index + 1]
         guard !value.isEmpty else { return }
         Keychain.set(value, for: "appToken")
-        print("UITEST token impostato (lunghezza \(value.count))")
+        FileHandle.standardOutput.write(Data("UITEST token impostato (lunghezza \(value.count))\n".utf8))
     }
 
     static var initialTab: AppTab? {

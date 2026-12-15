@@ -8,12 +8,34 @@ import SwiftData
 /// - `-uiTestTab parla|esercizi|sessioni|progressi`: scheda iniziale.
 /// - `-uiTestSettings`: apre subito le Impostazioni (da usare insieme a `-uiTestSkipOnboarding`).
 /// - `-uiTestSampleData`: archivio SwiftData in memoria con dati d'esempio (vedi `UITestSupport`).
+/// - `-uiTestToken <valore>`: salva il valore come token di accesso nel Keychain (mai stampato).
+/// - `-uiTestAutoConversation`: apre da sola la chiacchierata libera e invia un turno testuale (vedi `UITestDriver`).
+/// - `-uiTestAutoExercise`: avvia da solo l'esercizio consigliato (serve `-uiTestSampleData`).
+/// Con uno dei due `-uiTestAuto...` il motore scrive su stdout righe `UITEST ...` a ogni cambio di stato.
 enum UITestOptions {
     private static let arguments: [String] = ProcessInfo.processInfo.arguments
 
     static var skipOnboarding: Bool { arguments.contains("-uiTestSkipOnboarding") }
     static var openSettings: Bool { arguments.contains("-uiTestSettings") }
     static var sampleData: Bool { arguments.contains("-uiTestSampleData") }
+    static var autoConversation: Bool { arguments.contains("-uiTestAutoConversation") }
+    static var autoExercise: Bool { arguments.contains("-uiTestAutoExercise") }
+    /// Vero solo con uno dei due argomenti automatici: attiva diagnostica e tolleranza del microfono.
+    static var diagnostics: Bool { autoConversation || autoExercise }
+
+    /// Riga di diagnostica per il log del simulatore. Non fa nulla senza gli argomenti automatici.
+    static func log(_ message: String) {
+        if diagnostics { print("UITEST " + message) }
+    }
+
+    /// Salva il token passato con `-uiTestToken` nel Keychain, dove lo legge `ProxyClient.current`.
+    static func applyToken() {
+        guard let index = arguments.firstIndex(of: "-uiTestToken"), index + 1 < arguments.count else { return }
+        let value: String = arguments[index + 1]
+        guard !value.isEmpty else { return }
+        Keychain.set(value, for: "appToken")
+        print("UITEST token impostato (lunghezza \(value.count))")
+    }
 
     static var initialTab: AppTab? {
         guard let index = arguments.firstIndex(of: "-uiTestTab"), index + 1 < arguments.count else { return nil }
@@ -23,6 +45,86 @@ enum UITestOptions {
         if value == "sessioni" { return AppTab.sessions }
         if value == "progressi" { return AppTab.progress }
         return nil
+    }
+}
+
+/// Guida le conversazioni automatiche delle prove in CI e ne scrive lo stato su stdout (`UITEST ...`).
+@MainActor
+enum UITestDriver {
+    private static let userTurn: String = "Hello, I work here since ten years. Can you hear me?"
+
+    private static func describe(_ state: ConversationEngine.State) -> String {
+        switch state {
+        case .idle: return "idle"
+        case .starting: return "starting"
+        case .listening: return "listening"
+        case .thinking: return "thinking"
+        case .speaking: return "speaking"
+        case .paused: return "paused"
+        case .error(let message): return "error(" + message + ")"
+        }
+    }
+
+    static func run(router: AppRouter) async {
+        guard UITestOptions.diagnostics else { return }
+        let engine: ConversationEngine = ConversationEngine.shared
+        Task { await monitor(engine) }
+        guard UITestOptions.skipOnboarding else {
+            UITestOptions.log("serve -uiTestSkipOnboarding: nessun avvio automatico")
+            return
+        }
+        try? await Task.sleep(for: .seconds(1.5))
+
+        if UITestOptions.autoExercise {
+            guard let proposal = WeakPointRegistry.shared.recommendedExercise() else {
+                UITestOptions.log("nessun esercizio consigliato (serve -uiTestSampleData)")
+                return
+            }
+            UITestOptions.log("avvio esercizio " + proposal.weakPointKey)
+            router.startExercise(proposal)
+            return
+        }
+
+        UITestOptions.log("avvio chiacchierata libera")
+        router.startConversation(topic: nil, useDefault: true)
+        var sent = false
+        for _ in 0..<80 {
+            let state: ConversationEngine.State = engine.state
+            if state == .listening || state == .speaking {
+                await engine.sendUserText(userTurn)
+                sent = true
+                break
+            }
+            if case .error = state { break }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+        if sent {
+            UITestOptions.log("turno testuale inviato, turni=" + String(engine.session?.turns.count ?? 0))
+        } else {
+            UITestOptions.log("turno NON inviato: stato=" + describe(engine.state))
+        }
+    }
+
+    /// Controlla il motore ogni 100 ms e scrive una riga a ogni cambiamento.
+    private static func monitor(_ engine: ConversationEngine) async {
+        var last: String = ""
+        while !Task.isCancelled {
+            let turns: Int = engine.session?.turns.count ?? 0
+            var tutorText: Bool = false
+            if let session = engine.session {
+                tutorText = session.turns.contains { (turn: Turn) -> Bool in turn.role == "assistant" && !turn.content.isEmpty }
+            }
+            var line: String = "stato=" + describe(engine.state)
+            line += " turni=" + String(turns)
+            line += " testoTutor=" + (tutorText ? "si" : "no")
+            line += " voce=" + (engine.latenciesMs.isEmpty ? "no" : "si")
+            if let kind = engine.errorKind { line += " tipoErrore=" + String(describing: kind) }
+            if line != last {
+                print("UITEST " + line)
+                last = line
+            }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
     }
 }
 

@@ -65,7 +65,7 @@ jobs:
             NAME=$1; shift
             xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
             xcrun simctl launch "$UDID" "$BUNDLE" "$@"
-            sleep 12
+            sleep 35  # sul runner Intel il primo disegno arriva anche dopo 20 secondi
             xcrun simctl io "$UDID" screenshot "shots/$NAME.png"
             # Se il processo non c'è più, l'app è andata in crash in quella schermata.
             if xcrun simctl spawn "$UDID" launchctl list | grep -q "$BUNDLE"; then echo "ok   $NAME"; else echo "CRASH $NAME"; FAILED=1; fi

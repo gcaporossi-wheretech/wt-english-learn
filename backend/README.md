@@ -85,11 +85,25 @@ App Runner chiude le richieste oltre i 120 secondi: una risposta del tutor dura 
 
 ### Stato del deploy (15/12/2026)
 
-Già creati in `eu-west-1`: repository ECR `wt-english-learn` (l'immagine la costruisce il workflow `Backend deploy` a ogni push su `main`, con il ruolo OIDC `wt-english-learn-github-deploy`), ruoli `wt-english-learn-apprunner-ecr` e `wt-english-learn-apprunner-instance`, segreto `wt-english-learn/app-token`. I passi 2 e 4 qui sopra sono quindi fatti. Restano i due segreti con le chiavi (passo 1) e poi:
+Il servizio App Runner `wt-english-learn` esiste in `eu-west-1`: <https://ppsfkmzjxd.eu-west-1.awsapprunner.com>. L'immagine la costruisce il workflow `Backend deploy` a ogni push su `main` (ruolo OIDC `wt-english-learn-github-deploy`) e App Runner la ridistribuisce da sola. Ruoli: `wt-english-learn-apprunner-ecr` e `wt-english-learn-apprunner-instance`.
+
+Segreti in Secrets Manager:
+
+| Segreto | Stato |
+|---|---|
+| `wt-english-learn/app-token` | generato a caso; si legge con `aws secretsmanager get-secret-value --secret-id wt-english-learn/app-token --query SecretString --output text` |
+| `wt-english-learn/anthropic-api-key` | creato con un **segnaposto**: finché non lo sostituisci le chiamate a Claude falliscono |
+| `wt-english-learn/azure-speech-key` | da creare |
+
+Per mettere le chiavi vere:
 
 ```bash
-bash backend/scripts/apprunner-create.sh   # crea il servizio e stampa l'URL
+aws secretsmanager put-secret-value --region eu-west-1 --secret-id wt-english-learn/anthropic-api-key --secret-string '<chiave Anthropic>'
+aws secretsmanager create-secret --region eu-west-1 --name wt-english-learn/azure-speech-key --secret-string '<chiave Azure Speech>'
+bash backend/scripts/apprunner-deploy.sh   # aggiorna il servizio: rilegge i segreti e aggiunge Azure
 ```
+
+Se la risorsa Azure non è in `westeurope`: `AZURE_SPEECH_REGION=<regione> bash backend/scripts/apprunner-deploy.sh`.
 
 ## Risorsa Azure Speech
 

@@ -9,6 +9,7 @@ enum SettingsKey {
     static let hapticsEnabled = "hapticsEnabled"
     static let proxyBaseURLOverride = "proxyBaseURLOverride"
     static let reminderSnoozedUntil = "reminderSnoozedUntil"  // secondi dal 1970, "Più tardi" della card promemoria
+    static let initialVoiceSpeed = "initialVoiceSpeed"        // "auto" | "normal" | "slow"
     static let legacyWeakPoints = "weakPoints"
 }
 
@@ -80,6 +81,14 @@ enum AppSettings {
             if let newValue { defaults.set(newValue.timeIntervalSince1970, forKey: SettingsKey.reminderSnoozedUntil) }
             else { defaults.removeObject(forKey: SettingsKey.reminderSnoozedUntil) }
         }
+    }
+
+    /// Velocità della voce nel primo turno scelta dall'utente; nil = automatica (dal profilo del test).
+    static var initialVoiceSpeed: SpeechSpeed? {
+        let raw: String = defaults.string(forKey: SettingsKey.initialVoiceSpeed) ?? "auto"
+        if raw == "slow" { return SpeechSpeed.slow }
+        if raw == "normal" { return SpeechSpeed.normal }
+        return nil
     }
 
     /// Vecchio campo libero dei punti deboli (prima del registro).

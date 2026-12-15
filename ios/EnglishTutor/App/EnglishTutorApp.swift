@@ -25,8 +25,11 @@ struct EnglishTutorApp: App {
 enum AppLaunch {
     static func run() async {
         let registry = WeakPointRegistry.shared
-        registry.migrateLegacyWeakPoints()
-        registry.recompute()
+        // Con i dati d'esempio delle prove automatiche il registro resta com'è stato scritto.
+        if !UITestOptions.sampleData {
+            registry.migrateLegacyWeakPoints()
+            registry.recompute()
+        }
         await ReminderService.shared.refresh()
         // Sessioni chiuse con analisi in attesa o fallita: si rilanciano.
         await AnalysisService.shared.resumePending()

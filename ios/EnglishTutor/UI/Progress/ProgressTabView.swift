@@ -14,6 +14,12 @@ struct ProgressTabView: View {
         results.filter { $0.isCompleted }
     }
 
+    /// Data del prossimo test consigliato: ultimo test completato più l'intervallo del promemoria.
+    private var nextTestDate: Date? {
+        guard let last = completed.first else { return nil }
+        return last.takenAt.addingTimeInterval(Double(AppSettings.reminderWeeks) * 7 * 86400)
+    }
+
     private var activePoints: [WeakPoint] {
         Array(points.filter { $0.status == "active" }.prefix(3))
     }
@@ -101,6 +107,14 @@ struct ProgressTabView: View {
                           systemImage: "bell.badge.fill")
                         .font(.callout)
                         .foregroundStyle(AppColor.fg)
+                    if let due = nextTestDate {
+                        Text("Data consigliata: \(Fmt.day(due))")
+                            .font(.footnote)
+                            .foregroundStyle(AppColor.fgMuted)
+                    }
+                    Button("Fai il test adesso") { router.openAssessment() }
+                        .buttonStyle(.bordered)
+                        .tint(AppColor.accent)
                 } else {
                     Label("È ora di rifare il test", systemImage: "bell.badge.fill")
                         .font(.headline)

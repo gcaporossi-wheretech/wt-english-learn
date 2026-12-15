@@ -222,11 +222,23 @@ final class DataStore {
 
     private init() {
         do {
-            container = try ModelContainer(
-                for: TutorSession.self, Turn.self, AssessmentResult.self,
-                WeakPoint.self, ErrorOccurrence.self, PointCheck.self,
-                ExerciseAttempt.self, NoiseCalibration.self
-            )
+            if UITestOptions.sampleData {
+                // Solo prove automatiche (`-uiTestSampleData`): archivio in memoria con dati d'esempio.
+                let memory = try ModelContainer(
+                    for: TutorSession.self, Turn.self, AssessmentResult.self,
+                    WeakPoint.self, ErrorOccurrence.self, PointCheck.self,
+                    ExerciseAttempt.self, NoiseCalibration.self,
+                    configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+                )
+                UITestSupport.seed(into: memory.mainContext)
+                container = memory
+            } else {
+                container = try ModelContainer(
+                    for: TutorSession.self, Turn.self, AssessmentResult.self,
+                    WeakPoint.self, ErrorOccurrence.self, PointCheck.self,
+                    ExerciseAttempt.self, NoiseCalibration.self
+                )
+            }
         } catch {
             fatalError("SwiftData non inizializzato: \(error)")
         }

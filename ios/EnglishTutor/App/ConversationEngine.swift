@@ -135,7 +135,12 @@ final class ConversationEngine {
             // Contesto fissato a inizio sessione e mandato identico a ogni turno (prompt caching).
             weakPointStrings = mode == "exercise" ? [] : WeakPointRegistry.shared.weakPointStrings()
             levelProfile = TutorContext.levelProfile()
-            if let lp = levelProfile, let speed = SpeechSpeed(rawValue: lp.startSpeed) { player.speed = speed }
+            // Velocità del primo turno: dal profilo del test, oppure quella scelta in Impostazioni.
+            // Dal secondo turno decide il tutor con il tag <speed>.
+            var firstSpeed: SpeechSpeed? = nil
+            if let lp = levelProfile { firstSpeed = SpeechSpeed(rawValue: lp.startSpeed) }
+            if let chosen = AppSettings.initialVoiceSpeed { firstSpeed = chosen }
+            if let firstSpeed { player.speed = firstSpeed }
 
             let newSession = TutorSession(mode: mode, topicTitle: topic?.title ?? exercise?.0.categoryTitleIt)
             if let record = exercise?.1 { newSession.exerciseJSON = try? JSONEncoder().encode(record) }
@@ -213,6 +218,24 @@ final class ConversationEngine {
         guard isActive, state != .paused else { return }
         wrapUpState = .speaking
         send(text: "Let's wrap up for today.", pronunciation: nil)
+    }
+
+    /// Invia un turno dell'utente scritto, senza microfono (es. "Salta" nell'esercizio). Valido solo in ascolto
+    /// o mentre parla il tutor: in quel caso la voce si ferma, la risposta in corso viene chiusa (la parte già
+    /// detta resta nel trascritto) e l'ascolto in corso viene scartato. Negli altri stati non fa nulla.
+    func sendUserText(_ text: String) async {
+        let clean: String = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty, session != nil else { return }
+        guard state == .listening || state == .speaking else { return }
+        if state == .speaking {
+            player.stop()
+            replyTask?.cancel()
+            state = .listening
+            // Aspetta che la risposta interrotta abbia salvato la parte detta, così l'ordine dei turni resta giusto.
+            await replyTask?.value
+        }
+        guard state == .listening, session != nil else { return }
+        send(text: clean, pronunciation: nil)
     }
 
     /// Pausa: ferma voce e riconoscimento, la sessione resta aperta.

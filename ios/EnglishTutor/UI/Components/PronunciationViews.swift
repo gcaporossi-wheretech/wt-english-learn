@@ -107,9 +107,15 @@ struct TurnBubble: View {
     let turn: Turn
     var showPronunciation: Bool = false
 
+    @State private var showWords = false
+
     var body: some View {
         let isUser: Bool = turn.role == "user"
         let summary: PronunciationSummary? = isUser ? turn.pronunciation : nil
+        // Nel trascritto, toccando il fumetto di un turno con parole deboli si apre il dettaglio.
+        let opensWords: Bool = showPronunciation && !(summary?.words.isEmpty ?? true)
+        let traits: AccessibilityTraits = opensWords ? AccessibilityTraits.isButton : AccessibilityTraits()
+        let hint: String = opensWords ? "Mostra le parole da curare" : ""
         VStack(alignment: isUser ? .trailing : .leading, spacing: 6) {
             Text(attributedContent(summary))
                 .font(.body)
@@ -118,12 +124,23 @@ struct TurnBubble: View {
                 .padding(12)
                 .background(isUser ? AppColor.surface : AppColor.tutorBubble, in: RoundedRectangle(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.primary.opacity(isUser ? 0.08 : 0), lineWidth: 1))
+                .contentShape(RoundedRectangle(cornerRadius: 12))
+                .onTapGesture {
+                    if opensWords { showWords = true }
+                }
                 .accessibilityLabel(spokenLabel(isUser: isUser, summary: summary))
+                .accessibilityHint(hint)
+                .accessibilityAddTraits(traits)
             if showPronunciation, let summary {
                 PronunciationStrip(summary: summary, compact: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: isUser ? .trailing : .leading)
+        .sheet(isPresented: $showWords) {
+            if let summary {
+                WeakWordsSheet(summary: summary)
+            }
+        }
     }
 
     private func weakSet(_ summary: PronunciationSummary?) -> Set<String> {
@@ -160,5 +177,62 @@ struct TurnBubble: View {
             text += ". Parole da curare: " + summary.words.map { $0.word }.joined(separator: ", ")
         }
         return text
+    }
+}
+
+/// Elenco delle parole da curare di un turno: punteggio e suoni deboli in IPA.
+struct WeakWordsSheet: View {
+    let summary: PronunciationSummary
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(summary.words, id: \.word) { (w: PronunciationSummary.Word) in
+                        wordRow(w)
+                    }
+                } footer: {
+                    Text("Il punteggio va da 0 a 100: sotto 80 la parola va rivista.")
+                }
+            }
+            .navigationTitle("Parole da curare")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Chiudi") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func wordRow(_ w: PronunciationSummary.Word) -> some View {
+        let phonemesText: String = w.phonemes.map { (ph: PronunciationSummary.Phoneme) -> String in
+            "suono \(ph.p), \(ph.score)"
+        }.joined(separator: ". ")
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(w.word)
+                    .font(.headline)
+                    .foregroundStyle(AppColor.fg)
+                    .englishText()
+                Spacer()
+                Text("\(w.accuracy)")
+                    .font(.headline.monospacedDigit())
+                    .foregroundStyle(Score.color(w.accuracy))
+            }
+            if !w.phonemes.isEmpty {
+                HStack(spacing: 6) {
+                    ForEach(w.phonemes, id: \.p) { (ph: PronunciationSummary.Phoneme) in
+                        PhonemeChip(ipa: ph.p, score: ph.score)
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(w.word), punteggio \(w.accuracy). \(phonemesText)")
     }
 }

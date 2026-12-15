@@ -21,7 +21,10 @@ struct AssessmentFlowView: View {
             started = engine.phase != .idle
         }
         .onChange(of: engine.phase) { _, new in
-            if new == .completed { maybeAskReminder() }
+            if new == .completed {
+                AppSettings.onboardingDone = true
+                maybeAskReminder()
+            }
         }
         .sensoryFeedback(trigger: engine.activity) { (_: AssessmentEngine.Activity, new: AssessmentEngine.Activity) -> SensoryFeedback? in
             (new == .listening && haptics) ? SensoryFeedback.impact(flexibility: .soft) : nil

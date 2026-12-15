@@ -5,6 +5,8 @@ import SwiftUI
 struct RootTabView: View {
     @State private var router = AppRouter()
     @State private var notifications = NotificationRouter.shared
+    /// Solo con l'argomento di lancio `-uiTestSettings`.
+    @State private var showUITestSettings = UITestOptions.openSettings
 
     var body: some View {
         TabView(selection: $router.selectedTab) {
@@ -27,6 +29,7 @@ struct RootTabView: View {
             CoverHost()
                 .environment(router)
         }
+        .sheet(isPresented: $showUITestSettings) { SettingsView() }
         .onChange(of: notifications.openAssessmentRequested) { _, requested in
             if requested { handleNotificationTap() }
         }

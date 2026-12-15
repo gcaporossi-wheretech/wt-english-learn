@@ -25,7 +25,7 @@ Tipi `Codable` del filo (`Data/WireTypes.swift`): `SessionReview` (`corrections:
 
 ## Impostazioni
 
-`SettingsKey` (chiavi) e `AppSettings` (accesso): `onboardingDone`, `defaultTopicMode` (`"voice"`/`"news"`), `reminderEnabled`, `reminderWeeks` (2-8), `hapticsEnabled`, `proxyBaseURLOverride: String?`, `reminderSnoozedUntil`. Per `@AppStorage` usare le stesse chiavi; i predefiniti sono registrati all'avvio (onboarding false, voice, promemoria off, 4 settimane, aptico on). `AppConfig.proxyBaseURL` applica l'override se è `https://...` o `http://localhost...` (`AppConfig.validatedProxyURL(_:)` per validare il campo). Dopo aver cambiato promemoria: `await ReminderService.shared.refresh()`. Token: `Keychain.get/set("appToken")`.
+`SettingsKey` (chiavi) e `AppSettings` (accesso): `onboardingDone`, `defaultTopicMode` (`"voice"`/`"news"`), `reminderEnabled`, `reminderWeeks` (2-8), `hapticsEnabled`, `proxyBaseURLOverride: String?`, `reminderSnoozedUntil`, `initialVoiceSpeed` (`"auto"`/`"normal"`/`"slow"`; `AppSettings.initialVoiceSpeed: SpeechSpeed?`, nil = automatica). Per `@AppStorage` usare le stesse chiavi; i predefiniti sono registrati all'avvio (onboarding false, voice, promemoria off, 4 settimane, aptico on). `AppConfig.proxyBaseURL` applica l'override se è `https://...` o `http://localhost...` (`AppConfig.validatedProxyURL(_:)` per validare il campo). Dopo aver cambiato promemoria: `await ReminderService.shared.refresh()`. Token: `Keychain.get/set("appToken")`.
 
 ## ProxyClient e errori
 
@@ -50,13 +50,14 @@ Osservabili (sola lettura): `state: State` (`idle, starting, listening, thinking
 Metodi:
 
 - `start(topic: ProxyClient.Topic? = nil) async`, `startOwnTopic(_ title:) async`, `startDefault() async` (segue `defaultTopicMode`), `fetchTopics() async throws`.
+- `sendUserText(_ text:) async`: turno dell'utente scritto, senza microfono (usato da "Salta" nell'esercizio con `Skip this one, please.`). Vale solo in `listening` o `speaking`: ferma la voce, chiude la risposta in corso (la parte già detta resta nel trascritto), scarta l'ascolto e manda il turno; negli altri stati non fa nulla.
 - `pause()`, `resume() async`, `retry()` (dopo un errore di rete con l'ultimo turno dell'utente senza risposta).
 - `wrapUp()`: il tutor fa il riepilogo parlato; quando finisce il motore chiude da solo la sessione (`stop()`) e `wrapUpState` diventa `.finished`: a quel punto aprire `SessionSummaryView` con `lastEndedSession`.
 - `stop()`: chiude e salva la sessione (`endedAt`), lancia l'analisi in background. "Termina e vai al riepilogo" = `stop()` poi `lastEndedSession`.
 - `discardAndStop()`: "Esci senza salvare".
 - Esercizio: `startExercise(_ proposal: ExerciseProposal) async`, `startRecommendedExercise(carPlay:) async`. Il tutor chiude con `<end>`: finita la riproduzione il motore chiude la sessione, `exerciseFinished = true`. Il risultato ("n su N") arriva con l'analisi: vedi sotto.
 
-Microfono negato: `state == .error(...)` con `errorKind == .microphoneDenied`. Il permesso si chiede in `start`. Contesto (punti deboli, tema, `levelProfile`) fissato a inizio sessione e mandato identico a ogni turno; la velocità iniziale della voce viene dal profilo del test.
+Microfono negato: `state == .error(...)` con `errorKind == .microphoneDenied`. Il permesso si chiede in `start`. Contesto (punti deboli, tema, `levelProfile`) fissato a inizio sessione e mandato identico a ogni turno; la velocità iniziale della voce viene dal profilo del test, oppure dalla scelta in Impostazioni (`initialVoiceSpeed`); vale solo per il primo turno, poi decide il tutor con `<speed>`.
 
 `SpeechPlayer.speakOnce(_:client:voice:speed:allowSystemVoice:) async -> Bool` (per "Ascolta" delle correzioni: usare un `SpeechPlayer()` proprio).
 
@@ -93,3 +94,20 @@ Azioni: `reread()` (una volta per frase), `finishSpeaking()` ("Ho finito"), `ski
 ## CarPlay
 
 `CarPlaySceneDelegate`: lista radice con chiacchierata libera, attualità e (se c'è un punto debole attivo) esercizio a voce; stati del `CPVoiceControlTemplate` compreso "In pausa"; avvisi `CPAlertTemplate` per gli errori; a fine sessione ritorno alla radice. Nessuna schermata da scrivere.
+
+## Argomenti di lancio per le prove automatiche
+
+Letti da `UITestOptions` (`App/UITestSupport.swift`) da `ProcessInfo.processInfo.arguments`; senza di essi l'app non cambia.
+
+| Argomento | Effetto |
+|---|---|
+| `-uiTestSkipOnboarding` | `AppRouter` non presenta l'onboarding |
+| `-uiTestTab parla\|esercizi\|sessioni\|progressi` | scheda iniziale |
+| `-uiTestSettings` | apre subito `SettingsView` come sheet da `RootTabView` (con `-uiTestSkipOnboarding`, perché onboarding e sheet non si presentano insieme) |
+| `-uiTestSampleData` | `DataStore` crea un `ModelContainer` in memoria e lo riempie con `UITestSupport.seed(into:)`; `AppLaunch.run` salta migrazione e `recompute()` del registro, così i punti deboli restano com'è stato scritto |
+
+Dati d'esempio: 2 sessioni concluse (una libera, una esercizio sul th) con turni, misure di pronuncia e analisi `SessionReview` codificata; 3 punti deboli attivi con occorrenze (alcune collegate alle sessioni); 1 `ExerciseAttempt`; 2 `AssessmentResult` completati a 4 settimane (baseline e periodico) con profilo e grezzi. Costruiti con i tipi reali, senza rete. Esempio: `xcrun simctl launch booted it.wheretech.englishlearn -uiTestSkipOnboarding -uiTestSampleData -uiTestTab progressi`.
+
+## Onboarding
+
+`onboardingDone` diventa vero solo a test completato (`AssessmentFlowView`, fase `.completed`) o con "Più tardi", come in `docs/ux-ui.md` §4.1. "Inizia il test" non lo imposta più: se l'utente esce dal test a metà, l'onboarding ricompare al prossimo avvio.

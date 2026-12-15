@@ -18,7 +18,7 @@ final class AppRouter {
         case assessment
     }
 
-    var selectedTab: AppTab = .talk
+    var selectedTab: AppTab = UITestOptions.initialTab ?? AppTab.talk
     var cover: Cover?
     /// Cambia a ogni presentazione, per ricreare lo stato delle viste a schermo intero.
     private(set) var coverGeneration = 0
@@ -26,7 +26,7 @@ final class AppRouter {
     private(set) var assessmentRestart = false
 
     init() {
-        if !AppSettings.onboardingDone { cover = .onboarding }
+        if !AppSettings.onboardingDone && !UITestOptions.skipOnboarding { cover = .onboarding }
     }
 
     private func present(_ newCover: Cover) {

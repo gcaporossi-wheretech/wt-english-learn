@@ -25,6 +25,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.reminderEnabled) private var reminderEnabled = false
     @AppStorage(SettingsKey.reminderWeeks) private var reminderWeeks = 4
     @AppStorage(SettingsKey.hapticsEnabled) private var haptics = true
+    @AppStorage(SettingsKey.initialVoiceSpeed) private var initialSpeed = "auto"
 
     @State private var token = Keychain.get("appToken") ?? ""
     @State private var proxyURL = AppSettings.proxyBaseURLOverride ?? ""
@@ -135,6 +136,11 @@ struct SettingsView: View {
             }
             ForEach(active, id: \.key) { (p: WeakPoint) in
                 Text(p.label).font(.callout).englishText()
+            }
+            Picker("Velocità iniziale della voce", selection: $initialSpeed) {
+                Text("Automatica (dal test)").tag("auto")
+                Text("Normale").tag("normal")
+                Text("Lenta").tag("slow")
             }
             NavigationLink("Gestisci") {
                 WeakPointsView(allowsPractice: false)

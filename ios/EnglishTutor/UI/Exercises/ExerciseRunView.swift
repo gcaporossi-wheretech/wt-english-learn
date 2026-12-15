@@ -19,7 +19,8 @@ struct ExerciseRunView: View {
                     session: finished,
                     proposal: proposal,
                     onRepeat: { router.startExercise(proposal) },
-                    onDone: { router.closeCover() }
+                    onDone: { router.closeCover() },
+                    onRepeatErrors: { (errorsProposal: ExerciseProposal) in router.startExercise(errorsProposal) }
                 )
             } else {
                 runningContent
@@ -109,7 +110,22 @@ struct ExerciseRunView: View {
         }
     }
 
+    private var canSkip: Bool {
+        engine.state == .listening || engine.state == .speaking
+    }
+
     private var controls: some View {
+        VStack(spacing: 12) {
+            BigActionButton(title: "Salta", systemImage: "forward.fill", kind: .secondary) {
+                Task { await engine.sendUserText("Skip this one, please.") }
+            }
+            .disabled(!canSkip)
+            .accessibilityHint("Passa al prossimo esercizio")
+            controlsRow
+        }
+    }
+
+    private var controlsRow: some View {
         AdaptiveStack(spacing: 16) {
             if engine.state == .paused {
                 BigActionButton(title: "Riprendi", systemImage: "play.fill") {

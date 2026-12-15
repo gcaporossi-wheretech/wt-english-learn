@@ -117,6 +117,7 @@ struct WeakPointDetailView: View {
     var allowsPractice: Bool = true
 
     @Environment(AppRouter.self) private var router
+    @Query private var sessions: [TutorSession]
 
     var body: some View {
         ScrollView {
@@ -186,13 +187,30 @@ struct WeakPointDetailView: View {
         return Array(sorted.prefix(5))
     }
 
+    /// Sessione da cui viene l'esempio; nil per i test o se la sessione non esiste più.
+    private func sessionFor(_ o: ErrorOccurrence) -> TutorSession? {
+        if o.source == "assessment" { return nil }
+        return sessions.first(where: { (s: TutorSession) -> Bool in s.id == o.sessionId })
+    }
+
     @ViewBuilder
     private var examples: some View {
         let list: [ErrorOccurrence] = exampleList
         if !list.isEmpty {
             SectionHeader(title: "Ultimi esempi")
             ForEach(list, id: \.id) { (o: ErrorOccurrence) in
-                CorrectionCard(occurrence: o, categoryId: point.category)
+                VStack(alignment: .leading, spacing: 4) {
+                    CorrectionCard(occurrence: o, categoryId: point.category)
+                    if let linked = sessionFor(o) {
+                        NavigationLink {
+                            SessionDetailView(session: linked)
+                        } label: {
+                            Label("Vai alla sessione del \(Fmt.day(linked.startedAt))", systemImage: "clock.arrow.circlepath")
+                                .font(.footnote)
+                                .frame(minHeight: 44, alignment: .leading)
+                        }
+                    }
+                }
             }
         }
     }

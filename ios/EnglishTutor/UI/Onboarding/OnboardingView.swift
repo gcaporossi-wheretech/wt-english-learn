@@ -135,7 +135,7 @@ struct OnboardingView: View {
         default:
             VStack(spacing: 12) {
                 BigActionButton(title: "Inizia il test", systemImage: "play.fill") {
-                    AppSettings.onboardingDone = true
+                    // L'onboarding si chiude a test completato (lo segna AssessmentFlowView) o con "Più tardi".
                     router.openAssessment()
                 }
                 Button("Più tardi") {

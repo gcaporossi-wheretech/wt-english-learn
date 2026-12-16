@@ -26,6 +26,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.reminderWeeks) private var reminderWeeks = 4
     @AppStorage(SettingsKey.hapticsEnabled) private var haptics = true
     @AppStorage(SettingsKey.initialVoiceSpeed) private var initialSpeed = "auto"
+    @AppStorage(SettingsKey.turnPauseMs) private var turnPauseMs = 2500
 
     @State private var token = Keychain.get("appToken") ?? ""
     @State private var proxyURL = AppSettings.proxyBaseURLOverride ?? ""
@@ -141,6 +142,11 @@ struct SettingsView: View {
                 Text("Automatica (dal test)").tag("auto")
                 Text("Normale").tag("normal")
                 Text("Lenta").tag("slow")
+            }
+            Picker("Pausa prima che il tutor risponda", selection: $turnPauseMs) {
+                Text("Breve (1,5 s)").tag(1500)
+                Text("Normale (2,5 s)").tag(2500)
+                Text("Lunga (4 s): ho tempo per pensare").tag(4000)
             }
             NavigationLink("Gestisci") {
                 WeakPointsView(allowsPractice: false)

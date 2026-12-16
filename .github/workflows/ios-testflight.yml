@@ -58,11 +58,15 @@ jobs:
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
 
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+          key: pods-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ios/Podfile') }}
+
       - name: Genera il progetto
-        run: |
-          brew install xcodegen
-          xcodegen generate
-          pod install
+        run: bash ci/genera.sh
 
       # Finché Apple non assegna "CarPlay Voice Based Conversation" al bundle id, il profilo di
       # distribuzione non può contenere l'entitlement e l'esportazione fallisce: la build esce senza

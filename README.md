@@ -2,7 +2,7 @@
 
 Tutor vocale personale di inglese: un'app iOS (anche in auto con CarPlay) per conversare liberamente a voce con Claude, su un argomento proprio o di attualità. Il tutor corregge al volo, segnala le parole pronunciate male, lavora su intonazione e ritmo, rallenta e spiega le parole su richiesta. Un test di livello iniziale e test periodici misurano i progressi.
 
-Progetto personale e riservato, usato anche come caso pilota interno per i pattern AI (streaming, structured outputs, prompt caching, eval).
+Progetto personale (repository pubblico dal 16/12/2026 per usare i runner macOS di GitHub Actions; nessuna chiave nel codice), usato anche come caso pilota interno per i pattern AI (streaming, structured outputs, prompt caching, eval).
 
 ## Struttura
 

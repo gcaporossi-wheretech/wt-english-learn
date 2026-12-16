@@ -106,7 +106,7 @@ struct OnboardingView: View {
                 .font(.largeTitle.bold())
                 .foregroundStyle(AppColor.fg)
                 .accessibilityAddTraits(.isHeader)
-            Text("Dura circa 20 minuti e puoi interromperlo e riprenderlo per sezione. Serve a tarare il tutor sul tuo livello.")
+            Text("Dura circa 25 minuti e puoi interromperlo e riprenderlo per sezione. Serve a tarare il tutor sul tuo livello.")
                 .font(.body)
                 .foregroundStyle(AppColor.fg)
         }

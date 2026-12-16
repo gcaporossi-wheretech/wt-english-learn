@@ -342,7 +342,8 @@ Valutazione di un test completo. System: `prompts/assessment-rubric.md` (cache_c
     "passages": [
       { "id": "form-00-l1",
         "closed": [ { "id": "form-00-l1q1", "chosen": "B", "correct": true } ],
-        "openTranscript": "They moved the training because the room is needed for an audit." }
+        "openTranscript": "They moved the training because the room is needed for an audit.",
+        "replayed": false }
     ]
   },
   "grammar": {
@@ -362,7 +363,7 @@ Valutazione di un test completo. System: `prompts/assessment-rubric.md` (cache_c
 | `kind` | `baseline` \| `periodic` |
 | `reading.items` | `id` della forma (`r1`..`r6`, `rp`); `pronunciation` = misura scripted per frase (§2.1, con `completeness`) |
 | `speaking.tasks` | `id` `s1`..`s4`; `transcript` ≤ 4000 caratteri (può essere `""`); `durationSeconds` numero; `pronunciation` Azure senza testo di riferimento o `null` |
-| `listening.passages` | `id` `l1`..`l5`; `closed[]`: `id` della domanda, `chosen` `A\|B\|C\|null`, `correct` (la corregge l'app con `answer` della forma); `openTranscript` ≤ 2000 |
+| `listening.passages` | `id` `l1`..`l5`; `closed[]`: `id` della domanda, `chosen` `A\|B\|C\|null`, `correct` (la corregge l'app con `answer` della forma; `chosen: null` = "Non so" o risposta a voce non chiara); `openTranscript` ≤ 2000 (`""` se "Non so"); `replayed` **facoltativo** (booleano, ENGL-22 / rubrica v2): `true` se ha riascoltato il brano (una volta, a pulsante), `false` se l'ha sentito una volta sola; assente nei client precedenti, e il proxy lo accetta lo stesso. Non cambia `correct` né `computed`: arriva a Opus come informazione, mai come penalità automatica (§7.2) |
 | `grammar.items` | `id` `g01`..`g12`; `transcript` ≤ 1000 (`""` se "Non so") |
 | `computed` | **solo ciò che l'app può calcolare con le misure Azure e le risposte chiuse** (§7.3). Ogni sotto-oggetto può mancare |
 
@@ -370,13 +371,13 @@ Tutti gli `id` devono appartenere alla forma (400 altrimenti). Una sezione inter
 
 ### 7.2 Messaggio mandato a Opus
 
-Il proxy lo compone (formato non cache-critico, una chiamata per test) con queste sezioni, nell'ordine: `Test info` (formId, versione, `kind`); `Section 1, reading aloud` (per frase: testo di riferimento, `targets`, misure); `Section 2, spontaneous speaking` (per compito: `type`, `prompt`, `criteria`, durata, conteggio parole, trascrizione, misure); `Section 3, listening` (per brano: `kind`, `targetLevel`, `accent`, `speed`; per domanda chiusa: scelta e esito; domanda aperta con testo, `criteria` e trascrizione); `Section 4, grammar and vocabulary` (per item: `type`, `category`, `prompt`, `expected`, `accept`, `typicalError`, trascrizione); `Computed by the app` (il blocco `computed`). Le misure si scrivono come nella nota di `formatPronunciationNote`, ma senza parentesi quadre e con `completeness`. Conteggio parole del compito calcolato dal proxy (`< 25` = `insufficient` secondo la rubrica, ma la decisione resta a Opus).
+Il proxy lo compone (formato non cache-critico, una chiamata per test) con queste sezioni, nell'ordine: `Test info` (formId, versione, `kind`); `Section 1, reading aloud` (per frase: testo di riferimento, `targets`, misure); `Section 2, spontaneous speaking` (per compito: `type`, `prompt`, `criteria`, durata, conteggio parole, trascrizione, misure); `Section 3, listening` (per brano: `kind`, `targetLevel`, `accent`, `speed`, e se c'è `replayed` la dicitura `replayed once before answering` o `heard once`; per domanda chiusa: scelta e esito, con `no answer (don't know, or unclear)` quando `chosen` è `null`; domanda aperta con testo, `criteria` e trascrizione); `Section 4, grammar and vocabulary` (per item: `type`, `category`, `prompt`, `expected`, `accept`, `typicalError`, trascrizione); `Computed by the app` (il blocco `computed`). Le misure si scrivono come nella nota di `formatPronunciationNote`, ma senza parentesi quadre e con `completeness`. Conteggio parole del compito calcolato dal proxy (`< 25` = `insufficient` secondo la rubrica, ma la decisione resta a Opus).
 
 ### 7.3 Chi calcola cosa (corregge un'incoerenza di didattica §5.3 e della rubrica)
 
 La rubrica dice che "l'app dà le percentuali e i livelli" degli item e delle domande aperte, ma il punteggio degli item (1/0,5/0) e delle aperte (0-2) lo dà Opus: l'app non può calcolarli prima. Ripartizione definitiva:
 
-- **App (`computed`)**: indice di pronuncia `P` e livello (lettura 50% + parlato 50%, didattica §5.3), livello della fluenza Azure (media sezioni 1 e 2), `W` ponderato dell'ascolto chiuso (pesi 1, 1, 1,25, 1,5, 1,75) e relativo livello, risposte chiuse corrette per brano. Tabelle di conversione: didattica §5.3, in `AssessmentScoring` (iOS), con costante `AssessmentScoring.version`.
+- **App (`computed`)**: indice di pronuncia `P` e livello (lettura 50% + parlato 50%, didattica §5.3), livello della fluenza Azure (media sezioni 1 e 2), `W` ponderato dell'ascolto chiuso (pesi 1, 1, 1,25, 1,5, 1,75 per i brani A2, B1, B1+, B2, B2+) e relativo livello, risposte chiuse corrette per brano. Tabelle di conversione: didattica §5.3, in `AssessmentScoring` (iOS), con costante `AssessmentScoring.version` (dalla v2 la tabella di W e O parte da 0,43 e si ferma a C1: i brani arrivano a B2+). Il riascolto non entra in W: lo giudica Opus leggendo `replayed` (rubrica, Task 3).
 - **Opus**: punteggi item, punteggi aperte, criteri del parlato, livello degli item e di `O`, aree e complessivo. Per farlo gli servono le tabelle "percentuale item -> valore" e "O/W -> valore": le mette **il proxy** nel secondo blocco di system `prompts/assessment-tables.md` (testo statico ricavato da didattica §5.3; backend lo scrive). La regola `overall <= min(aree) + 1,0` resta in rubrica.
 - **App, dopo la risposta**: baseline, delta, soglie di rumore, grafici (didattica §5.4-5.5). Non ricalcola aree né complessivo: si fida di Opus. `raw_metrics` NON è chiesto a Opus (non serve ripetere numeri che l'app ha già): l'app salva i suoi grezzi in `rawMetricsJSON`.
 
@@ -434,7 +435,7 @@ La rubrica dice che "l'app dà le percentuali e i livelli" degli item e delle do
 
 ```json
 {
-  "forms": [ { "formId": "form-00", "version": 1, "purpose": "baseline" }, { "formId": "form-01", "version": 1, "purpose": "periodic" } ],
+  "forms": [ { "formId": "form-00", "version": 2, "purpose": "baseline" }, { "formId": "form-01", "version": 2, "purpose": "periodic" } ],
   "voices": ["en-AU-NatashaNeural", "en-AU-WilliamNeural", "en-CA-ClaraNeural", "en-GB-LibbyNeural", "en-GB-RyanNeural", "en-GB-SoniaNeural", "en-IE-ConnorNeural", "en-IE-EmilyNeural", "en-IN-NeerjaNeural", "en-IN-PrabhatNeural", "en-US-AriaNeural", "en-US-DavisNeural", "en-US-GuyNeural", "en-US-JennyNeural"]
 }
 ```
@@ -447,7 +448,7 @@ Risponde con il file `assessment/forms/<formId>.json` **tal quale** (camelCase g
 
 ### 8.3 `POST /api/tts` (modificato)
 
-Corpo: `{ "text": "...", "speed": "slow|normal|fast", "voice": "en-GB-RyanNeural" }`. `voice` facoltativo; se presente deve essere in `voices` (§8.1) **o** uguale a `AZURE_TTS_VOICE`, altrimenti 400 `invalid_voice`; con `TTS_PROVIDER` ≠ `azure` -> 501 `voice_not_supported`. Senza `voice`: voce di `AZURE_TTS_VOICE` come oggi. Limite `text` invariato (1000 caratteri: i testi più lunghi delle forme sono 801). `speed: "fast"` resta `+10%`: i brani `fast` del test usano proprio quel valore (la nota "1,15" del README delle forme è indicativa e non vale), così il test è confrontabile.
+Corpo: `{ "text": "...", "speed": "slow|normal|fast", "voice": "en-GB-RyanNeural" }`. `voice` facoltativo; se presente deve essere in `voices` (§8.1) **o** uguale a `AZURE_TTS_VOICE`, altrimenti 400 `invalid_voice`; con `TTS_PROVIDER` ≠ `azure` -> 501 `voice_not_supported`. Senza `voice`: voce di `AZURE_TTS_VOICE` come oggi. Limite `text` invariato (1000 caratteri: i testi più lunghi delle forme sono ora circa 720). Dalla v2 dei brani il test usa solo `slow` (`-20%`, brani A2, B1, B1+) e `normal` (`+0%`, brani B2 e B2+): `fast` non compare mai nel test iniziale né nei periodici, così il test è confrontabile e accessibile. `fast` resta `+10%` per la conversazione.
 
 ## 9. Tassonomia: `GET /api/taxonomy` e `schema/taxonomy.json`
 
@@ -589,8 +590,8 @@ Il punto attivo con `score` più alto e `lastExerciseAt` più vecchio di 24 ore 
 7. **Schemi di output e camelCase**: `schema/*.json` (snake_case) <-> `normalizeModelOutput` (backend) <-> `Codable` iOS e codice PWA (camelCase). I tipi Swift `SessionReview`, `AssessmentProfile` e le viste della PWA seguono §6.3 e §7.4 alla lettera.
 8. **Soglie 60/70/80 della pronuncia**: `PronunciationSummary`, `speech.js`, prompt del tutor, `session-review.md`, `ScoreRing` (ux-ui §3): non si cambia una senza le altre.
 9. **Scala dei livelli**: A2=1,0 ... C2=5,0 (didattica §5.1) in `assessment-rubric.md`, schema del profilo, `AssessmentScoring` iOS e grafici.
-10. **Versioni**: `RUBRIC_VERSION` e `PROMPT_VERSION` (backend) <-> `AssessmentScoring.version` (iOS): un cambio di soglie/tabelle di §5.3 richiede di incrementare quella di entrambi i lati; i grafici segnano il cambio di `rubricVersion`, `scoringVersion` o `model`.
-11. **Forme del test**: `assessment/forms/*.json` serve a proxy (lo legge) e app (via `/api/assessment/forms/:id`); i campi usati dall'app (`reading`, `speaking`, `listening`, `grammar`, `answer`, `voice`, `speed`, `maxSeconds`, `prepSeconds`) non si rinominano senza avvisare. `voices` di `/api/assessment/forms` == voci ammesse da `/api/tts`.
+10. **Versioni**: `RUBRIC_VERSION` e `PROMPT_VERSION` (backend) <-> `AssessmentScoring.version` (iOS): un cambio di soglie/tabelle di §5.3 richiede di incrementare quella di entrambi i lati (dalla rubrica 2 di ENGL-22, entrambe a "2"); i grafici segnano il cambio di `rubricVersion`, `scoringVersion` o `model`. Un test con `scoringVersion` diversa da quella attuale resta salvato e visibile nei grafici, ma `AssessmentAnalytics.isCurrent` lo esclude da baseline, taratura del rumore, promemoria e scelta della forma (si riparte da `form-00`).
+11. **Forme del test**: `assessment/forms/*.json` serve a proxy (lo legge) e app (via `/api/assessment/forms/:id`); i campi usati dall'app (`reading`, `speaking`, `listening`, `grammar`, `answer`, `voice`, `speed`, `maxSeconds`, `prepSeconds`, `outline`) non si rinominano senza avvisare. `outline` (2-3 punti, traccia del parlato) è facoltativo per l'app: le forme v1 non lo hanno. `voices` di `/api/assessment/forms` == voci ammesse da `/api/tts`.
 12. **Divisione in frasi**: `makeSentenceSplitter` (`web/app.js`) e `SentenceSplitter.swift` (invariato).
 13. **Service worker**: ogni file nuovo in `web/` va in `SHELL` di `sw.js`, con `CACHE` incrementato (invariato).
 14. **URL del proxy**: `ProxyBaseURL` (Info.plist, da `PROXY_BASE_URL`) è il default; `proxyBaseURLOverride` (UserDefaults) lo sostituisce.

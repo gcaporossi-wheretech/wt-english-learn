@@ -7,8 +7,8 @@ import { runStructured } from "./opus.js";
 import { describeMeasures, parsePronunciation, type Pronunciation } from "./tutor.js";
 
 /** Da incrementare a ogni modifica di assessment-rubric.md, assessment-tables.md o dello schema del profilo. */
-export const RUBRIC_VERSION = "1";
-export const PROMPT_VERSION = { assessment: "assessment@1" };
+export const RUBRIC_VERSION = "2";
+export const PROMPT_VERSION = { assessment: "assessment@2" };
 
 const MAX_SPEAKING_CHARS = 4000;
 const MAX_LISTENING_OPEN_CHARS = 2000;
@@ -20,7 +20,7 @@ export interface AssessRequest {
   kind: "baseline" | "periodic";
   reading?: Map<string, Pronunciation | undefined>;
   speaking?: Map<string, { durationSeconds: number; transcript: string; pronunciation?: Pronunciation }>;
-  listening?: Map<string, { closed: ClosedAnswer[]; openTranscript: string }>;
+  listening?: Map<string, { closed: ClosedAnswer[]; openTranscript: string; replayed: boolean | undefined }>;
   grammar?: Map<string, string>;
   computed?: Record<string, unknown>;
 }
@@ -90,7 +90,13 @@ export function validateAssessRequest(body: unknown): AssessRequest {
         if (typeof q.correct !== "boolean") throw badRequest(`${ql}.correct deve essere booleano`);
         return { id: q.id as string, chosen: q.chosen as ClosedAnswer["chosen"], correct: q.correct };
       }).values()];
-      return { closed, openTranscript: text(o.openTranscript ?? "", `${l}.openTranscript`, MAX_LISTENING_OPEN_CHARS) };
+      // `replayed` è facoltativo (client precedenti alla v2 non lo mandano): true = ha riascoltato il brano una volta.
+      if (o.replayed != null && typeof o.replayed !== "boolean") throw badRequest(`${l}.replayed deve essere booleano`);
+      return {
+        closed,
+        openTranscript: text(o.openTranscript ?? "", `${l}.openTranscript`, MAX_LISTENING_OPEN_CHARS),
+        replayed: typeof o.replayed === "boolean" ? o.replayed : undefined,
+      };
     });
   }
   if (b.grammar != null) {
@@ -170,10 +176,10 @@ export function buildAssessMessage(req: AssessRequest): string {
     for (const p of form.listening.passages) {
       const a = req.listening.get(p.id);
       if (!a) continue;
-      lines.push(`- ${p.id} (${p.kind}, target ${p.targetLevel}, accent ${p.accent}, speed ${p.speed})`);
+      lines.push(`- ${p.id} (${p.kind}, target ${p.targetLevel}, accent ${p.accent}, speed ${p.speed}${a.replayed === undefined ? "" : a.replayed ? ", replayed once before answering" : ", heard once"})`);
       for (const q of p.questions) {
         const c = a.closed.find((x) => x.id === q.id);
-        lines.push(`  Closed ${q.id}: ${c ? `chose ${c.chosen ?? "no answer"}, ${c.correct ? "correct" : "wrong"}` : "not answered"}`);
+        lines.push(`  Closed ${q.id}: ${c ? `chose ${c.chosen ?? "no answer (don't know, or unclear)"}, ${c.correct ? "correct" : "wrong"}` : "not answered"}`);
       }
       lines.push(`  Open question ${p.open.id}: ${p.open.text}\n  Criteria: ${p.open.criteria.join(" | ")}\n  Answer transcript: ${a.openTranscript || "(empty)"}`);
     }

@@ -132,7 +132,7 @@ Scopo: arrivare al test iniziale. Pagina singola a passi (`TabView` con `.page` 
 1. **Benvenuto**: titolo "Il tuo tutor di inglese", testo "Parli, il tutor ti risponde e ti corregge. Alla fine di ogni sessione vedi cosa migliorare.", pulsante "Inizia".
 2. **Accesso**: campo sicuro "Token di accesso" (stesso `Keychain` di Impostazioni), riga sola lettura "Server: <host di `AppConfig.proxyBaseURL`>". Pulsante "Verifica e continua": chiama un endpoint leggero (es. `speechToken`) **[NUOVO: `ProxyClient.verify()`]**; errore: "Token non valido o server non raggiungibile.".
 3. **Microfono**: "Per conversare serve il microfono. L'audio viene riconosciuto da Azure Speech e non viene conservato dal server.", pulsante "Consenti il microfono" (richiesta di sistema). Negato: testo del microfono negato con "Apri Impostazioni di iOS"; "Continua" resta attivo (il microfono serve solo dopo).
-4. **Test iniziale**: "Facciamo il test di livello" , "Dura circa 20 minuti e puoi interromperlo e riprenderlo per sezione. Serve a tarare il tutor sul tuo livello.", pulsanti "Inizia il test" (primario, apre `AssessmentIntroView`) e "Più tardi" (testuale; porta a `ParlaView` con il promemoria 4.2 attivo).
+4. **Test iniziale**: "Facciamo il test di livello" , "Dura circa 25 minuti e puoi interromperlo e riprenderlo per sezione. Serve a tarare il tutor sul tuo livello.", pulsanti "Inizia il test" (primario, apre `AssessmentIntroView`) e "Più tardi" (testuale; porta a `ParlaView` con il promemoria 4.2 attivo).
 
 Fine: `onboardingDone = true`. Dopo il test, `AssessmentProfileView` ha il pulsante "Prima conversazione" che chiude e va a Parla con l'argomento libero già avviato.
 
@@ -249,7 +249,7 @@ Regole di aggiornamento **[NUOVO: `WeakPoint` e `ErrorOccurrence` in SwiftData, 
 ### 7.1 `ProgressTabView`
 
 Contenuti in ordine:
-1. **Livello attuale**: `CEFRBadge` grande (livello complessivo dell'ultimo test) e sotto "Test del <data>" e delta rispetto alla baseline ("Partenza: B1+"). Tocco = `AssessmentProfileView`. Senza test: card "Non hai ancora un livello misurato" / "Fai il test di livello (20 minuti)" con "Inizia".
+1. **Livello attuale**: `CEFRBadge` grande (livello complessivo dell'ultimo test) e sotto "Test del <data>" e delta rispetto alla baseline ("Partenza: B1+"). Tocco = `AssessmentProfileView`. Senza test: card "Non hai ancora un livello misurato" / "Fai il test di livello (25 minuti)" con "Inizia".
 2. **Prossimo test**: "Prossimo test consigliato tra 12 giorni" (`bell.badge.fill`); se scaduto "È ora di rifare il test" con pulsante "Inizia". Un test interrotto: "Test in corso: sezione 3 di 4" con "Riprendi" (7.4).
 3. **Grafico dei progressi** (`ProgressChartView`, vedi 7.5).
 4. **Punti deboli attivi**: massimo 3 `WeakPointRow` e "Vedi il registro" (push `WeakPointsView`).
@@ -259,7 +259,7 @@ Stati: vuoto (nessun test) mostra solo la card 1 e i punti 4 se esistono; con un
 
 ### 7.2 `AssessmentIntroView`
 
-Titolo "Test di livello". Testo: "Quattro sezioni, circa 20 minuti in tutto. Puoi fermarti e riprendere da dove sei rimasto. Durante il test il tutor non corregge: il feedback arriva alla fine.". Elenco delle sezioni con durata e simbolo: "1 Lettura ad alta voce, 4 min", "2 Parlato spontaneo, 7 min", "3 Ascolto, 6 min", "4 Grammatica e lessico, 3 min". Avviso "Cerca un posto silenzioso e usa le cuffie se puoi." Pulsante "Inizia" (o "Riprendi dalla sezione N"); per il primo test, nota "Il test iniziale va fatto due volte a pochi giorni di distanza per tarare la misura." sotto, `footnote`. Il test non si avvia in auto: `AssessmentIntroView` non è raggiungibile da CarPlay.
+Titolo "Test di livello". Testo: "Quattro sezioni, circa 25 minuti in tutto. Puoi fermarti e riprendere da dove sei rimasto. Durante il test il tutor non corregge: il feedback arriva alla fine.". Elenco delle sezioni con durata e simbolo: "1 Lettura ad alta voce, 4 min", "2 Parlato spontaneo, 8 min", "3 Ascolto, 7 min", "4 Grammatica e lessico, 4 min". Sotto il testo, un secondo paragrafo (ENGL-22): "Non è un esame: parti dalle cose facili e il test sale piano piano. Se una domanda è troppo difficile tocca «Non so» e vai avanti. Nell'ascolto puoi riascoltare ogni brano una volta." Nel parlato la traccia "You can talk about:" (2-3 punti) resta a schermo; nell'ascolto, dopo il primo ascolto di un brano, i pulsanti "Vai alle domande" e "Riascolta (una volta)"; "Non so" è sempre visibile nelle domande chiuse, aperte e in grammatica. Se l'ultimo test completato è di una versione precedente, la card del promemoria dice "Rifai il test di livello". Avviso "Cerca un posto silenzioso e usa le cuffie se puoi." Pulsante "Inizia" (o "Riprendi dalla sezione N"); per il primo test, nota "Il test iniziale va fatto due volte a pochi giorni di distanza per tarare la misura." sotto, `footnote`. Il test non si avvia in auto: `AssessmentIntroView` non è raggiungibile da CarPlay.
 
 ### 7.3 `AssessmentRunnerView` e `AssessmentSectionView`
 
@@ -294,7 +294,7 @@ Contenuti in ordine: `CEFRBadge` grande con "Livello complessivo"; **Livelli per
 
 ### 7.6 Promemoria ogni 4 settimane
 
-Notifica locale (`UNUserNotificationCenter`), richiesta del permesso la prima volta che si apre il test iniziale concluso, con testo prima della richiesta: "Vuoi un promemoria ogni 4 settimane per rifare il test?" e pulsanti "Sì, ricordamelo" / "No, grazie". Notifica: titolo "Test di livello", testo "Sono passate 4 settimane: 20 minuti per vedere i tuoi progressi." Si ripianifica a ogni test completato. Tocco sulla notifica apre `AssessmentIntroView`. Intervallo e on/off in Impostazioni.
+Notifica locale (`UNUserNotificationCenter`), richiesta del permesso la prima volta che si apre il test iniziale concluso, con testo prima della richiesta: "Vuoi un promemoria ogni 4 settimane per rifare il test?" e pulsanti "Sì, ricordamelo" / "No, grazie". Notifica: titolo "Test di livello", testo "Sono passate 4 settimane: 25 minuti per vedere i tuoi progressi." Si ripianifica a ogni test completato. Tocco sulla notifica apre `AssessmentIntroView`. Intervallo e on/off in Impostazioni.
 
 ## 8. `SettingsView` (sheet, `Form`)
 
@@ -342,7 +342,7 @@ Categoria "voice based conversation": si resta sulla conversazione vocale. Apple
 
 ### Cosa non mostrare né fare in auto
 
-- Test di livello (richiede 20 minuti, silenzio e attenzione): non presente nella lista di CarPlay.
+- Test di livello (richiede 25 minuti, silenzio e attenzione): non presente nella lista di CarPlay.
 - Riepilogo, storico, registro errori, grafico, impostazioni: non presenti.
 - Testo scorrevole, immagini, trascritto in tempo reale, punteggi: nessuno.
 - Dopo la sessione: nessuna `CPInformationTemplate`. L'analisi parte comunque e il riepilogo è disponibile sull'iPhone; la sessione è salvata. Al ritorno su CarPlay: la lista radice.

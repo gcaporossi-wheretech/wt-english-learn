@@ -351,13 +351,15 @@ Massimo 4,5: gli item non discriminano il C2.
 
 **Lessico** (`lexis`): `0,35 * range + 0,35 * professional_lexis + 0,30 * livello(item lessicali)`. Gli item lessicali sono g04, g06, g08, g11 (4 item), stessa tabella degli item grammaticali.
 
-**Ascolto** (`listening`): sui 15 quesiti chiusi, percentuale pesata `W = somma(peso_i * corrette_i / 3) / somma(peso_i)` con pesi per brano 1, 1, 1,25, 1,5, 1,75 (brani dal più facile al più difficile). Mappa:
+**Ascolto** (`listening`): sui 15 quesiti chiusi, percentuale pesata `W = somma(peso_i * corrette_i / 3) / somma(peso_i)` con pesi per brano 1, 1, 1,25, 1,5, 1,75 (brani dal più facile al più difficile: A2, B1, B1+, B2, B2+, vedi §5.8). Mappa (rubrica 2, ENGL-22):
 
-| W | < 0,30 | 0,30-0,39 | 0,40-0,49 | 0,50-0,57 | 0,58-0,67 | 0,68-0,77 | 0,78-0,87 | 0,88-0,94 | >= 0,95 |
-|---|---|---|---|---|---|---|---|---|---|
-| Valore | 1,0 | 1,5 | 2,0 | 2,5 | 3,0 | 3,5 | 4,0 | 4,5 | 5,0 |
+| W | < 0,43 | 0,43-0,49 | 0,50-0,59 | 0,60-0,70 | 0,71-0,81 | 0,82-0,89 | >= 0,90 |
+|---|---|---|---|---|---|---|---|
+| Valore | 1,0 | 1,5 | 2,0 | 2,5 | 3,0 | 3,5 | 4,0 |
 
-Le 5 domande aperte danno un punteggio 0-2 ciascuna (rubrica in `assessment-rubric.md`), somma 0-10, `O = somma / 10`, convertita con la stessa tabella di W. Valore dell'area: `0,75 * livello(W) + 0,25 * livello(O)`.
+Le soglie vengono da un modello semplice: chi ha livello `v` risponde bene (70%) ai brani del suo livello, di più (fino al 95%) a quelli più facili e meno (fino al caso, 34%) a quelli più difficili; il valore della tabella è il `W` atteso per quel `v`, con le soglie a metà tra due valori successivi. L'ascolto non va oltre C1 (4,0): i brani si fermano a B2+, e il caso da solo dà circa 0,33, quindi A2 è sotto 0,43. Con la tabella della rubrica 1 (brani B1-C1) un B1+ risultava B2: per questo si è dovuta cambiare.
+
+Le 5 domande aperte danno un punteggio 0-2 ciascuna (rubrica in `assessment-rubric.md`), somma 0-10, `O = somma / 10`, convertita con la stessa tabella di W. Valore dell'area: `0,75 * livello(W) + 0,25 * livello(O)`. La stessa tabella vale per `O`; poiché `O` non ha il pavimento del caso tende a essere un po' più basso di `W` a parità di capacità, ed è solo il 25% dell'area. Il riascolto di un brano non cambia `W` né `O`: lo legge Opus come informazione (§5.8).
 
 ### 5.4 Livello complessivo
 
@@ -372,7 +374,7 @@ Il test iniziale si fa due volte, con `form-00` e una forma periodica (es. `form
 - Senza taratura (primo test): rumore provvisorio 0,5 per area, 0,25 per il complessivo, 3 punti sui grezzi.
 - Una variazione tra due test è un progresso (o un calo) solo se `|delta| > rumore`. Se `|delta| <= rumore` l'app scrive "stabile".
 - Un progresso entro 2 volte il rumore è "probabile" e diventa "confermato" quando il test successivo non lo annulla.
-- Il profilo di baseline è la media dei due test iniziali.
+- Il profilo di baseline è la media dei due test iniziali **fatti con la rubrica attuale**: un test con `rubricVersion` precedente (per esempio il primo test fatto con i brani B1-C1, prima di ENGL-22) resta salvato e compare nei grafici con il segno "Rubrica aggiornata", ma non conta come baseline né per la taratura, e l'app ripropone il test iniziale.
 - La taratura si può ripetere con una nuova coppia di test ravvicinati dopo un cambio di rubrica, di modello o di voce di sintesi: il grafico segna il cambio (`rubricVersion`, `model`).
 
 ### 5.6 Profilo restituito da Opus
@@ -392,6 +394,17 @@ Ricavato da `prompts/assessment-rubric.md`. Campi:
 ### 5.7 Forme del test
 
 7 forme (`form-00` iniziale, `form-01` ... `form-06` periodiche, ordine di uso 01, 02, ..., 06, poi ricomincia da `form-00` dopo 12 mesi con la regola che nessuna forma si usa due volte di seguito). Parallele per costruzione: stessa struttura, stessi slot di difficoltà (vedi `assessment/forms/README.md`).
+
+### 5.8 Accessibilità del test (rubrica 2)
+
+Un test iniziale troppo difficile scoraggia e non misura: chi non capisce i brani risponde a caso e il risultato dice solo "sotto il livello più basso". Dalla rubrica 2 le sette forme sono costruite per partire dal basso e salire.
+
+- **Brani d'ascolto**: livelli A2, B1, B1+, B2, B2+ (prima B1, B2, B2, B2+, C1). Velocità `slow` (-20%) per i primi tre, `normal` per gli ultimi due, mai `fast`. Chi è B1 capisce i primi tre e il test discrimina ancora verso l'alto fino a B2+. Frasi corte, lessico ad alta frequenza, 60-80 parole per l'A2 fino a 115-130 per il B2+.
+- **Riascolto**: una volta per brano, a pulsante, prima delle domande, con l'audio già scaricato. L'app registra `replayed` per brano e lo manda a Opus: non è una penalità. Riascoltare tutti i brani, o solo i più facili senza riuscire a rispondere, sposta la stima verso il basso quando il risultato è al limite; riascoltare solo i brani B2 e B2+ si legge come comportamento normale da test.
+- **Lessico e consegne**: nessuna parola rara non necessaria in lettura, parlato e grammatica. Il dominio resta quello professionale (GIS, software) ma con parole trasparenti per un italiano (map, data, server, project). Le consegne del parlato sono frasi corte e hanno una traccia di 2-3 punti ("You can talk about:") sempre visibile a schermo, così la fluenza misura l'inglese e non la fatica di trovare le idee.
+- **Via d'uscita**: "Non so" è sempre visibile in ogni item di grammatica, in ogni domanda chiusa e in ogni domanda aperta dell'ascolto. Una risposta "Non so" vale 0 per l'item e non è un segnale di test non valido.
+- **Tempi**: 20 s di preparazione e 90-120 s di risposta massima nel parlato (prima 10 s e 75-90 s), silenzio di fine risposta più lungo, 40 s per item di grammatica, 75 s per la domanda aperta. Il test dura circa 25 minuti, non più 20.
+- **Confrontabilità**: le modifiche valgono per tutte le sette forme, stessi slot e stessa scala di difficoltà (`check:data` lo controlla). I risultati con la rubrica 1 non sono confrontabili con i nuovi e non entrano nella baseline.
 
 ## 6. Proposta di modifica a `prompts/tutor-system.md` (non applicata)
 

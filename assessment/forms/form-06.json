@@ -1,6 +1,6 @@
 {
   "formId": "form-06",
-  "version": 1,
+  "version": 2,
   "purpose": "periodic",
   "reading": {
     "sentences": [
@@ -10,7 +10,7 @@
         "targets": [
           "pronunciation_th"
         ],
-        "text": "Those three themes appear in both the north and the south, though the weather data is thinner there."
+        "text": "Those three things are the same in both the north and the south, although the weather is different there."
       },
       {
         "id": "form-06-r2",
@@ -18,7 +18,7 @@
         "targets": [
           "pronunciation_vowel_length"
         ],
-        "text": "Please keep the feed lean, and fill in each field before you leave the building."
+        "text": "Please keep the list short, and fill in each field before you leave the building."
       },
       {
         "id": "form-06-r3",
@@ -27,7 +27,7 @@
           "pronunciation_word_stress",
           "pronunciation_schwa_reduction"
         ],
-        "text": "The visualisation of the infrastructure provides an opportunity for the municipality to evaluate its investments."
+        "text": "The information about the city is an opportunity for the government to improve its services."
       },
       {
         "id": "form-06-r4",
@@ -36,7 +36,7 @@
           "pronunciation_h_sound",
           "pronunciation_inflection_endings"
         ],
-        "text": "He had hoped that the helicopter data would help, but the hosted files were already outdated."
+        "text": "He had hoped that the new data would help, but the hosted files were already old."
       },
       {
         "id": "form-06-r5",
@@ -45,7 +45,7 @@
           "pronunciation_final_consonants",
           "pronunciation_consonant_clusters"
         ],
-        "text": "Our strategy supports the standard scripts, and the special steps are stored on the web server."
+        "text": "Our plan supports the standard scripts, and the special steps are stored on the web server."
       },
       {
         "id": "form-06-r6",
@@ -65,7 +65,7 @@
         "prosody_pausing_chunking",
         "pronunciation_schwa_reduction"
       ],
-      "text": "A digital twin of a city is a virtual model that is connected to real data. It combines buildings in three dimensions, the road network, utilities and live sensors, so that planners can see what is happening and test what could happen. For example, they can simulate a flood, check how many homes would be affected, and compare several protection plans before spending any money. The twin is only as useful as its data: if the sensors fail or the models are out of date, the conclusions will be wrong."
+      "text": "A digital twin of a city is a computer model that is connected to real data. It shows the buildings in three dimensions, the roads, the pipes and the sensors, so people can see what is happening and test what could happen. For example, they can simulate a flood, count how many homes would be affected, and compare different plans before they spend any money. The model is only as good as its data: if the sensors do not work or the data is old, the results will be wrong."
     }
   },
   "speaking": {
@@ -73,9 +73,14 @@
       {
         "id": "form-06-s1",
         "type": "self_introduction",
-        "prompt": "Introduce yourself at a kickoff meeting with a customer: your name, your role, and what your team will do for them.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "At a first meeting with a new customer, introduce yourself and say what your team will do for them.",
+        "outline": [
+          "your name and your job",
+          "what your team will do",
+          "how you will work together"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -86,9 +91,14 @@
       {
         "id": "form-06-s2",
         "type": "explain_to_non_technical",
-        "prompt": "Explain to a non-technical manager what a digital twin of a city is and what it can be used for.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Explain to a manager what a digital model of a city is, called a digital twin, and what people can do with it.",
+        "outline": [
+          "what a digital twin is",
+          "one example of how people use it",
+          "why the data must be good"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -99,9 +109,14 @@
       {
         "id": "form-06-s3",
         "type": "defend_opinion",
-        "prompt": "Is a four-day working week realistic for a software company? Give your opinion and defend it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Is a four-day working week possible in a software company? Give your opinion.",
+        "outline": [
+          "your opinion",
+          "one or two reasons",
+          "an example or a problem"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -113,9 +128,14 @@
       {
         "id": "form-06-s4",
         "type": "difficult_question_in_demo",
-        "prompt": "A potential partner asks you: \"If your platform vendor changes its strategy, what happens to your products?\" Answer as you would in the meeting.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "A possible partner asks you: \"If your technology supplier changes its plans, what happens to your products?\" Answer the question.",
+        "outline": [
+          "say that you understand the worry",
+          "explain how you protect your products",
+          "give an example or a next step"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -131,142 +151,142 @@
       {
         "id": "form-06-l1",
         "kind": "voicemail",
-        "targetLevel": "B1",
+        "targetLevel": "A2",
         "voice": "en-US-AriaNeural",
         "accent": "en-US",
-        "speed": "normal",
-        "text": "Hi, it's Sandra from the Harbour Authority. I'm calling about our meeting next Monday. Unfortunately, our director can't come, because she has to be in court that day, so I'd like to move the meeting to Wednesday, if that works for you. It would be at the same time, ten o'clock, and in the same room on the second floor. I'll send you the updated agenda this afternoon, and there's one new item: the budget for the second year. Could you please confirm by email? Thanks very much.",
+        "speed": "slow",
+        "text": "Hi, this is Emma from the gym. You asked about the yoga class. It is on Monday and Wednesday at six in the evening. It costs ten euros each time, or forty euros for five classes. The first class is free. You do not need to bring anything, but please bring a towel. If you want to come on Monday, please call me before Sunday. Thank you. Bye.",
         "questions": [
           {
             "id": "form-06-l1q1",
-            "text": "Why can't the director come on Monday?",
+            "text": "Which class costs nothing?",
             "options": [
               {
                 "key": "A",
-                "text": "She is ill."
+                "text": "The second class."
               },
               {
                 "key": "B",
-                "text": "She is on holiday."
+                "text": "The first class."
               },
               {
                 "key": "C",
-                "text": "She has to be in court."
-              }
-            ],
-            "answer": "C"
-          },
-          {
-            "id": "form-06-l1q2",
-            "text": "What is the new day for the meeting?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Tuesday."
-              },
-              {
-                "key": "B",
-                "text": "Wednesday."
-              },
-              {
-                "key": "C",
-                "text": "Thursday."
+                "text": "The fifth class."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-06-l1q3",
-            "text": "What is the new item on the agenda?",
+            "id": "form-06-l1q2",
+            "text": "On which days is the class?",
             "options": [
               {
                 "key": "A",
-                "text": "The budget for the second year."
+                "text": "Monday and Wednesday."
               },
               {
                 "key": "B",
-                "text": "A site visit."
+                "text": "Tuesday and Thursday."
               },
               {
                 "key": "C",
-                "text": "A training session."
+                "text": "Every day."
               }
             ],
             "answer": "A"
+          },
+          {
+            "id": "form-06-l1q3",
+            "text": "What should you do if you want to come on Monday?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Pay online."
+              },
+              {
+                "key": "B",
+                "text": "Bring a friend."
+              },
+              {
+                "key": "C",
+                "text": "Call before Sunday."
+              }
+            ],
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-06-l1o",
-          "text": "What does Sandra want to change, and what should you do?",
+          "text": "Say when the class is, how much it costs, and what Emma asks you to do.",
           "criteria": [
-            "Move the meeting from Monday to Wednesday, same time and same room",
-            "Confirm by email",
-            "She will send an updated agenda with a new item about the budget for the second year"
+            "Monday and Wednesday at six in the evening",
+            "Ten euros each time, or forty for five classes, the first is free",
+            "Call before Sunday if you want to come on Monday"
           ]
         }
       },
       {
         "id": "form-06-l2",
         "kind": "meeting_excerpt",
-        "targetLevel": "B2",
+        "targetLevel": "B1",
         "voice": "en-GB-SoniaNeural",
         "accent": "en-GB",
-        "speed": "normal",
-        "text": "Right, let's decide about the mobile app. We have two options. We can build one app for both phone systems, which is faster and cheaper, but the maps will feel slightly less smooth. Or we can build two native apps, which costs about forty percent more and takes an extra three months. Our customers are mostly field workers with older phones, so I'm not sure native performance would make a visible difference. My view is we should go with the single app, and then check after six months whether performance complaints justify going native for the busiest screens.",
+        "speed": "slow",
+        "text": "Let's talk about the new office. We have two choices. The first is in the centre of the city. It is nice, but it is expensive, and there is no parking. The second is outside the city, near the station. It is cheaper and bigger, and there is parking, but it is far from the restaurants and shops. Most people drive to work, so I think the second one is better. Anna is worried that new employees will not like the place. I think we can solve this with a good canteen and a bus from the station.",
         "questions": [
           {
             "id": "form-06-l2q1",
-            "text": "What is the advantage of one app for both systems?",
+            "text": "What is the problem with the first office?",
             "options": [
               {
                 "key": "A",
-                "text": "Better maps."
+                "text": "It is too small."
               },
               {
                 "key": "B",
-                "text": "More features."
+                "text": "It is far from the station."
               },
               {
                 "key": "C",
-                "text": "It is faster and cheaper to build."
+                "text": "It is expensive and has no parking."
               }
             ],
             "answer": "C"
           },
           {
             "id": "form-06-l2q2",
-            "text": "How much more would two native apps cost?",
+            "text": "Which office does the speaker prefer?",
             "options": [
               {
                 "key": "A",
-                "text": "About forty percent."
+                "text": "The one outside the city."
               },
               {
                 "key": "B",
-                "text": "About fourteen percent."
+                "text": "The one in the centre."
               },
               {
                 "key": "C",
-                "text": "About four times as much."
+                "text": "Neither of them."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-06-l2q3",
-            "text": "What does the speaker propose?",
+            "text": "What is Anna worried about?",
             "options": [
               {
                 "key": "A",
-                "text": "Two native apps."
+                "text": "The price."
               },
               {
                 "key": "B",
-                "text": "One app, and a review after six months."
+                "text": "New employees will not like the place."
               },
               {
                 "key": "C",
-                "text": "To stop the project."
+                "text": "The size."
               }
             ],
             "answer": "B"
@@ -274,75 +294,76 @@
         ],
         "open": {
           "id": "form-06-l2o",
-          "text": "What does the speaker say about the customers' phones, and why does it matter?",
+          "text": "What are the good and the bad points of the second office?",
           "criteria": [
-            "Customers are mostly field workers with older phones",
-            "So native performance may not make a visible difference"
+            "Good: cheaper, bigger, there is parking",
+            "Bad: far from the restaurants and shops",
+            "Idea: a good canteen and a bus from the station"
           ]
         }
       },
       {
         "id": "form-06-l3",
         "kind": "conference_question",
-        "targetLevel": "B2",
+        "targetLevel": "B1+",
         "voice": "en-IE-EmilyNeural",
         "accent": "en-IE",
-        "speed": "normal",
-        "text": "Hi there. I work for a university research group in Galway. We study coastal erosion, and we've got twenty years of satellite and survey data. We want to make it available to local councils, but they don't have GIS specialists. So I was wondering what's the simplest way to share it: a web app with a few ready-made views, or an open service that they can use with their own software? Also, how do you keep a dataset like this current when the funding for the project ends in two years?",
+        "speed": "slow",
+        "text": "Hello, I have a question about drones. Our company uses drones to take photos of roads, and then we make a map from the photos. The problem is that the map takes many hours to make. We have about two thousand photos every week. Can we make the maps faster with a bigger computer, or is it better to use the cloud? And how do we know that the maps are correct? Last month, one map showed a road in the wrong place.",
         "questions": [
           {
             "id": "form-06-l3q1",
-            "text": "What does the research group study?",
+            "text": "What does the company take photos of?",
             "options": [
               {
                 "key": "A",
-                "text": "Coastal erosion."
+                "text": "Roads."
               },
               {
                 "key": "B",
-                "text": "Flooding."
+                "text": "Buildings."
               },
               {
                 "key": "C",
-                "text": "Air quality."
+                "text": "Farms."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-06-l3q2",
-            "text": "Who do they want to share the data with?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "Farmers."
+                "text": "The drones are old."
               },
               {
                 "key": "B",
-                "text": "Local councils."
+                "text": "The map takes many hours to make."
               },
               {
                 "key": "C",
-                "text": "Schools."
+                "text": "The photos are not clear."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-06-l3q3",
-            "text": "What is the speaker's long-term concern?",
+            "text": "What happened last month?",
             "options": [
               {
                 "key": "A",
-                "text": "Privacy."
+                "text": "A drone fell."
               },
               {
                 "key": "B",
-                "text": "The cost of satellite images."
+                "text": "The cloud was down."
               },
               {
                 "key": "C",
-                "text": "Keeping the dataset current after the funding ends."
+                "text": "A map showed a road in the wrong place."
               }
             ],
             "answer": "C"
@@ -350,151 +371,153 @@
         ],
         "open": {
           "id": "form-06-l3o",
-          "text": "Which two ways of sharing the data does the speaker mention, and why is this difficult for the councils?",
+          "text": "What is the problem, and what two questions does the speaker ask?",
           "criteria": [
-            "A web app with ready-made views, or an open service used with the councils' own software",
-            "The councils have no GIS specialists"
+            "The map takes many hours to make, with about two thousand photos a week",
+            "A bigger computer, or the cloud?",
+            "How can they know that the maps are correct?"
           ]
         }
       },
       {
         "id": "form-06-l4",
         "kind": "partner_call",
-        "targetLevel": "B2+",
+        "targetLevel": "B2",
         "voice": "en-GB-RyanNeural",
         "accent": "en-GB",
-        "speed": "fast",
-        "text": "I'll be honest, I was surprised by yesterday's demo. The software is impressive, but several things you showed us weren't in the proposal, and a couple of the things that were in the proposal, like the audit trail, weren't shown at all. I don't think anyone is trying to mislead us, but from where I'm sitting, it's hard to know what we're actually buying. What would help is a one-page comparison: what's included in the standard licence, what's an extra module, and what's still on the roadmap. With that, I can take it to my board next week. Without it, I'd have to recommend we pause.",
+        "speed": "normal",
+        "text": "Thank you for calling me back. I want to talk about the contract. We like your product, and the price is fine. The thing we do not like is that the contract is for three years. For a new product, this is too long for us. We would prefer one year, with the option to renew. In return, we can say that we want to use your product for at least three more projects. I know this is different from your normal offer. If you can agree, I can sign this month. If not, I will need to speak to my boss, and we will probably wait until next year.",
         "questions": [
           {
             "id": "form-06-l4q1",
-            "text": "What surprised the caller?",
+            "text": "What does the caller like?",
             "options": [
               {
                 "key": "A",
-                "text": "The speed of the software."
+                "text": "The contract length."
               },
               {
                 "key": "B",
-                "text": "The price."
+                "text": "The product and the price."
               },
               {
                 "key": "C",
-                "text": "The demo differed from the proposal."
+                "text": "The delivery date."
               }
             ],
-            "answer": "C"
+            "answer": "B"
           },
           {
             "id": "form-06-l4q2",
-            "text": "Which feature was not shown at all?",
+            "text": "What does the caller prefer?",
             "options": [
               {
                 "key": "A",
-                "text": "The audit trail."
+                "text": "A one-year contract with an option to renew."
               },
               {
                 "key": "B",
-                "text": "Offline mode."
+                "text": "A three-year contract."
               },
               {
                 "key": "C",
-                "text": "The map editor."
+                "text": "No contract."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-06-l4q3",
-            "text": "What does the caller ask for?",
+            "text": "What will probably happen if the supplier does not agree?",
             "options": [
               {
                 "key": "A",
-                "text": "A discount."
+                "text": "They will sign anyway."
               },
               {
                 "key": "B",
-                "text": "A one-page comparison of what is included, what is extra and what is on the roadmap."
+                "text": "They will change supplier at once."
               },
               {
                 "key": "C",
-                "text": "A longer demo."
+                "text": "They will probably wait until next year."
               }
             ],
-            "answer": "B"
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-06-l4o",
-          "text": "What is the caller's main difficulty, and what happens if he does not get what he asks for?",
+          "text": "What does the caller offer in return, and what does she say about the timing?",
           "criteria": [
-            "It is hard to know what they are actually buying, because the demo and the proposal do not match",
-            "Without the comparison he would recommend pausing; the board meets next week"
+            "They want to use the product for at least three more projects",
+            "She can sign this month if the supplier agrees",
+            "Otherwise she speaks to her boss and they wait until next year"
           ]
         }
       },
       {
         "id": "form-06-l5",
         "kind": "briefing",
-        "targetLevel": "C1",
+        "targetLevel": "B2+",
         "voice": "en-US-GuyNeural",
         "accent": "en-US",
         "speed": "normal",
-        "text": "One thing that doesn't get said often enough: the biggest risk in an AI project isn't the model, it's the data and the expectations. We piloted an assistant that answers questions about customers' maps. In testing, it was right about eighty-five percent of the time, which sounds good, until you realise that in a utility, a wrong answer about where a gas pipe runs can be dangerous. So the interesting design question became not how to make it more accurate, which has limits, but how to make it say \"I don't know\" when it's unsure, and how to show its sources. We've now made that a requirement before anything goes to production, and I'd recommend the same to anyone building in this area.",
+        "text": "Here are the main points from the customer visit last week. First, the customer is happy with the new dashboard. They use it every day, and they asked for two small changes, which we can do quickly. Second, they are worried about data protection. Their lawyers want to know exactly where the data is stored and who can see it. I promised to send a document with this information by Friday. Third, they would like to add three more departments next year. This is good news, but it means we need to check if our system can handle more users. I will ask the technical team to look at it and give us an answer before the next meeting.",
         "questions": [
           {
             "id": "form-06-l5q1",
-            "text": "How accurate was the assistant in testing?",
+            "text": "What does the customer think about the dashboard?",
             "options": [
               {
                 "key": "A",
-                "text": "About ninety-five percent."
+                "text": "It is too slow."
               },
               {
                 "key": "B",
-                "text": "About fifty-eight percent."
+                "text": "It is too complicated."
               },
               {
                 "key": "C",
-                "text": "About eighty-five percent."
+                "text": "They are happy and use it every day."
               }
             ],
             "answer": "C"
           },
           {
             "id": "form-06-l5q2",
-            "text": "Why is that accuracy not good enough?",
+            "text": "What do the customer's lawyers want to know?",
             "options": [
               {
                 "key": "A",
-                "text": "A wrong answer about utilities can be dangerous."
+                "text": "Where the data is stored and who can see it."
               },
               {
                 "key": "B",
-                "text": "The customers refused it."
+                "text": "How much the dashboard costs."
               },
               {
                 "key": "C",
-                "text": "It was too slow."
+                "text": "Who built the dashboard."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-06-l5q3",
-            "text": "What did the team decide?",
+            "text": "Why does the technical team need to check something?",
             "options": [
               {
                 "key": "A",
-                "text": "To drop the project."
+                "text": "There is a security problem."
               },
               {
                 "key": "B",
-                "text": "To make the assistant say when it is unsure and show its sources."
+                "text": "The customer wants more departments, so there will be more users."
               },
               {
                 "key": "C",
-                "text": "To hide its errors."
+                "text": "The dashboard is too old."
               }
             ],
             "answer": "B"
@@ -502,10 +525,11 @@
         ],
         "open": {
           "id": "form-06-l5o",
-          "text": "According to the speaker, what is the biggest risk in an AI project, and what requirement did the team introduce?",
+          "text": "What did the speaker promise, and what will the technical team do?",
           "criteria": [
-            "The biggest risk is the data and the expectations, not the model",
-            "The assistant must say \"I don't know\" when unsure and show its sources before production"
+            "To send a document about where the data is stored and who can see it, by Friday",
+            "The technical team will check if the system can handle more users",
+            "They will give an answer before the next meeting"
           ]
         }
       }

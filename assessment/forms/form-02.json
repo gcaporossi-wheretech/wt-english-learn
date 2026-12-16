@@ -1,6 +1,6 @@
 {
   "formId": "form-02",
-  "version": 1,
+  "version": 2,
   "purpose": "periodic",
   "reading": {
     "sentences": [
@@ -10,7 +10,7 @@
         "targets": [
           "pronunciation_th"
         ],
-        "text": "Neither of the other methods was as thorough as the one that the author suggested."
+        "text": "Neither of the other methods was as good as the one that the author suggested."
       },
       {
         "id": "form-02-r2",
@@ -18,7 +18,7 @@
         "targets": [
           "pronunciation_vowel_length"
         ],
-        "text": "Please fill the cache before you leave, so each user will see the full map at once."
+        "text": "Please fill the list before you leave, so each user will see the full map at once."
       },
       {
         "id": "form-02-r3",
@@ -27,7 +27,7 @@
           "pronunciation_word_stress",
           "pronunciation_schwa_reduction"
         ],
-        "text": "The development of the interactive visualisation was a significant achievement for the technical department."
+        "text": "The development of the new information system was an important achievement for the company."
       },
       {
         "id": "form-02-r4",
@@ -36,7 +36,7 @@
           "pronunciation_h_sound",
           "pronunciation_inflection_endings"
         ],
-        "text": "Her whole team has helped us handle the heavy load that had hit the hosted service."
+        "text": "Her whole team helped us handle the heavy traffic on the web site."
       },
       {
         "id": "form-02-r5",
@@ -45,7 +45,7 @@
           "pronunciation_final_consonants",
           "pronunciation_consonant_clusters"
         ],
-        "text": "Special scripts rebuild the tile cache and send the status to the web server."
+        "text": "Some scripts test the list and send the results to the web server."
       },
       {
         "id": "form-02-r6",
@@ -54,7 +54,7 @@
           "prosody_intonation_contour",
           "prosody_sentence_stress"
         ],
-        "text": "Should we cache the tiles at night, or only when the traffic is low?"
+        "text": "Should we update the map at night, or only when the traffic is low?"
       }
     ],
     "paragraph": {
@@ -65,7 +65,7 @@
         "prosody_pausing_chunking",
         "pronunciation_schwa_reduction"
       ],
-      "text": "Map tiles are small images that the server prepares in advance for each zoom level. Without a cache, the server has to draw every map from scratch, which is slow when thousands of people open the application at the same time. With a cache, the browser simply downloads the tiles it needs. The disadvantage is that the tiles must be rebuilt when the data changes, so we update only the areas that have changed. For data that changes every minute, we use dynamic layers instead."
+      "text": "A map is made of small pictures called tiles. The server prepares them in advance for each zoom level. Without this, the server must draw every map from the start, and this is slow when thousands of people open the app at the same time. With the tiles ready, the browser only has to download them. The problem is that we must change the tiles when the data changes, so we update only the areas that are different. For data that changes every minute, we use a different method."
     }
   },
   "speaking": {
@@ -73,9 +73,14 @@
       {
         "id": "form-02-s1",
         "type": "self_introduction",
-        "prompt": "Introduce yourself at the start of a call with a vendor you have not met: your name, your company, your responsibilities and your experience.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "At the start of a call with a new supplier, introduce yourself.",
+        "outline": [
+          "your name and your company",
+          "your responsibilities",
+          "how long you work in this field"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -86,9 +91,14 @@
       {
         "id": "form-02-s2",
         "type": "explain_to_non_technical",
-        "prompt": "Explain to a non-technical director what caching map tiles means and why it makes the application faster.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Explain to a director who is not technical what a map cache is, and why it makes the application faster.",
+        "outline": [
+          "what a cache is, with a simple example",
+          "why the application is faster",
+          "one disadvantage"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -99,9 +109,14 @@
       {
         "id": "form-02-s3",
         "type": "defend_opinion",
-        "prompt": "Is it a good idea to let AI tools write code for a production system? Give your opinion and defend it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Is it a good idea to let AI tools write code for a real product? Give your opinion.",
+        "outline": [
+          "your opinion: yes, no, or it depends",
+          "one or two reasons",
+          "an example or a risk"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -113,9 +128,14 @@
       {
         "id": "form-02-s4",
         "type": "difficult_question_in_demo",
-        "prompt": "During a presentation, an attendee says: \"We tried something like this two years ago and it failed. What makes you think it will work now?\" Answer as you would on stage.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "During a presentation, someone says: \"We tried something like this two years ago and it failed. Why will it work now?\" Answer the question.",
+        "outline": [
+          "what was different before",
+          "what you do differently now",
+          "how you will check the results"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -131,293 +151,296 @@
       {
         "id": "form-02-l1",
         "kind": "voicemail",
-        "targetLevel": "B1",
+        "targetLevel": "A2",
         "voice": "en-US-AriaNeural",
         "accent": "en-US",
-        "speed": "normal",
-        "text": "Hi, it's Julia from the finance office at Northfield Water. I'm calling about the invoice for the licence renewal. We received it this morning, but the purchase order number is missing, and our system won't accept it without one. Could you send a corrected invoice by Friday? The correct number is forty-five, eleven ninety. Also, the amount is right, so nothing else needs to change. If you have questions, I'm in the office until five today. Thank you.",
+        "speed": "slow",
+        "text": "Hello, this is Julia from the Riverside Hotel. You asked for a room for two nights, the tenth and the eleventh of May. I'm sorry, but we do not have a room with one big bed on the tenth. We have a room with two small beds. It is the same price. Please call me today or send an email. If you want the room, I need your credit card number. My phone number is in your email. Thank you. Goodbye.",
         "questions": [
           {
             "id": "form-02-l1q1",
-            "text": "What is wrong with the invoice?",
+            "text": "Which nights did you ask for?",
             "options": [
               {
                 "key": "A",
-                "text": "The amount is wrong."
+                "text": "The tenth and the twelfth of May."
               },
               {
                 "key": "B",
-                "text": "The purchase order number is missing."
+                "text": "The ninth and the tenth of May."
               },
               {
                 "key": "C",
-                "text": "The company name is wrong."
+                "text": "The tenth and the eleventh of May."
               }
             ],
-            "answer": "B"
+            "answer": "C"
           },
           {
             "id": "form-02-l1q2",
-            "text": "When does Julia want the corrected invoice?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "By Friday."
+                "text": "On the tenth the room has two small beds."
               },
               {
                 "key": "B",
-                "text": "Today."
+                "text": "The hotel is full."
               },
               {
                 "key": "C",
-                "text": "Next month."
+                "text": "The price is higher."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-02-l1q3",
-            "text": "What does Julia say about the amount?",
+            "text": "What does Julia need to keep the room?",
             "options": [
               {
                 "key": "A",
-                "text": "It is too high."
+                "text": "A letter."
               },
               {
                 "key": "B",
-                "text": "It must be checked."
+                "text": "Your credit card number."
               },
               {
                 "key": "C",
-                "text": "It is correct."
+                "text": "Your passport."
               }
             ],
-            "answer": "C"
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-02-l1o",
-          "text": "What does Julia need, and what does she say does not need to change?",
+          "text": "Say what the problem is, and what Julia asks you to do.",
           "criteria": [
-            "A corrected invoice with the purchase order number, by Friday",
-            "The amount is right and nothing else needs to change"
+            "On the tenth there is only a room with two small beds, at the same price",
+            "Call or send an email today",
+            "Give her the credit card number to keep the room"
           ]
         }
       },
       {
         "id": "form-02-l2",
         "kind": "meeting_excerpt",
-        "targetLevel": "B2",
+        "targetLevel": "B1",
         "voice": "en-GB-RyanNeural",
         "accent": "en-GB",
-        "speed": "normal",
-        "text": "So the performance tests came back this morning, and the results are mixed. The good news is that with tile caching switched on, the map loads in under a second for most users. The bad news is that the cache doesn't help with the editing layers, because they change all the time, and there the response time is still around four seconds. Sam suggests we simply tell customers to expect it. I disagree. Four seconds feels very slow when you're drawing a polygon. I'd rather spend a week optimising the queries, and if that doesn't work, then we talk about the message to customers.",
+        "speed": "slow",
+        "text": "OK, let's talk about the login page. Two customers asked us to change it. The change is easy, but the testers need three days to check it. Sarah says we must do it now, because the customers are not happy. I think we should wait for the June release, because we have a lot to do before the demo on Friday. So this is my suggestion: we send the customers a short message today and say that the change is coming in June.",
         "questions": [
           {
             "id": "form-02-l2q1",
-            "text": "With caching, how fast does the map load for most users?",
+            "text": "What do the customers want?",
             "options": [
               {
                 "key": "A",
-                "text": "In under a second."
+                "text": "A new price."
               },
               {
                 "key": "B",
-                "text": "In about four seconds."
+                "text": "A change to the login page."
               },
               {
                 "key": "C",
-                "text": "In about ten seconds."
+                "text": "A demo on Friday."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-02-l2q2",
+            "text": "How long do the testers need?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Three days."
+              },
+              {
+                "key": "B",
+                "text": "One day."
+              },
+              {
+                "key": "C",
+                "text": "A week."
               }
             ],
             "answer": "A"
           },
           {
-            "id": "form-02-l2q2",
-            "text": "Why does the cache not help the editing layers?",
+            "id": "form-02-l2q3",
+            "text": "What does the speaker suggest?",
             "options": [
               {
                 "key": "A",
-                "text": "They are not published."
+                "text": "To do the change now."
               },
               {
                 "key": "B",
-                "text": "They are too large."
+                "text": "To cancel the demo."
               },
               {
                 "key": "C",
-                "text": "They change all the time."
+                "text": "To tell the customers the change will come in June."
               }
             ],
             "answer": "C"
-          },
-          {
-            "id": "form-02-l2q3",
-            "text": "What does the speaker want to do?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Tell customers to expect delays."
-              },
-              {
-                "key": "B",
-                "text": "Spend a week optimising the queries first."
-              },
-              {
-                "key": "C",
-                "text": "Switch off the cache."
-              }
-            ],
-            "answer": "B"
           }
         ],
         "open": {
           "id": "form-02-l2o",
-          "text": "What does Sam suggest, and why does the speaker disagree?",
+          "text": "What does Sarah want, and what does the speaker prefer?",
           "criteria": [
-            "Sam: tell customers to expect the delay",
-            "Speaker: four seconds feels too slow when drawing a polygon, so optimise the queries first"
+            "Sarah: do the change now because the customers are not happy",
+            "Speaker: wait for the June release because there is a lot to do before the demo",
+            "Send the customers a short message today"
           ]
         }
       },
       {
         "id": "form-02-l3",
         "kind": "conference_question",
-        "targetLevel": "B2",
+        "targetLevel": "B1+",
         "voice": "en-IE-ConnorNeural",
         "accent": "en-IE",
-        "speed": "normal",
-        "text": "Hello, I'm from a mapping company in Dublin. We've been using vector tiles for about a year and customers love how fast they are, but we have a problem with updates. When a road changes, it takes up to six hours for the new tiles to appear, because we rebuild the whole region every night. I wonder whether you'd recommend incremental updates, so only the changed area is rebuilt, or whether that's too complicated to maintain. And how do you deal with clients who've cached the old tiles in their browser?",
+        "speed": "slow",
+        "text": "Hello, I have a question about maps on phones. We make an app for people who work outside, and our maps are very slow on old phones. Is it better to make the maps smaller, with fewer details, or to keep the big maps and ask people to buy new phones? Of course, we can't ask workers to buy phones. Also, our users often have no signal, so the maps must work without internet. Do you have any advice?",
         "questions": [
           {
             "id": "form-02-l3q1",
-            "text": "Where is the speaker's company based?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "In Cork."
+                "text": "The maps are slow on old phones."
               },
               {
                 "key": "B",
-                "text": "In Dublin."
+                "text": "The app is too expensive."
               },
               {
                 "key": "C",
-                "text": "In Belfast."
-              }
-            ],
-            "answer": "B"
-          },
-          {
-            "id": "form-02-l3q2",
-            "text": "How long can an update take to appear?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Up to six hours."
-              },
-              {
-                "key": "B",
-                "text": "Up to a day."
-              },
-              {
-                "key": "C",
-                "text": "Up to an hour."
+                "text": "Workers do not like maps."
               }
             ],
             "answer": "A"
           },
           {
-            "id": "form-02-l3q3",
-            "text": "What is the speaker asking about?",
+            "id": "form-02-l3q2",
+            "text": "Who uses the app?",
             "options": [
               {
                 "key": "A",
-                "text": "The price of vector tiles."
+                "text": "Office staff."
               },
               {
                 "key": "B",
-                "text": "How to replace vector tiles with raster tiles."
+                "text": "Students."
               },
               {
                 "key": "C",
-                "text": "Incremental updates and how to handle tiles cached in browsers."
+                "text": "People who work outside."
               }
             ],
             "answer": "C"
+          },
+          {
+            "id": "form-02-l3q3",
+            "text": "What does the speaker ask for?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A new app."
+              },
+              {
+                "key": "B",
+                "text": "Advice about smaller maps and working without internet."
+              },
+              {
+                "key": "C",
+                "text": "A discount."
+              }
+            ],
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-02-l3o",
-          "text": "What problem does the speaker describe, and what does he ask about browsers?",
+          "text": "What is the problem, and which two options does the speaker mention?",
           "criteria": [
-            "New tiles take up to six hours because the whole region is rebuilt every night",
-            "How to deal with clients who have cached the old tiles in their browser"
+            "The maps are slow on old phones",
+            "Options: smaller maps with fewer details, or big maps and new phones",
+            "The maps must also work without internet"
           ]
         }
       },
       {
         "id": "form-02-l4",
         "kind": "partner_call",
-        "targetLevel": "B2+",
+        "targetLevel": "B2",
         "voice": "en-GB-SoniaNeural",
         "accent": "en-GB",
-        "speed": "fast",
-        "text": "I wanted to call before the contract goes to legal, because there's something I should be upfront about. Our team is happy with the platform, and technically we've got no complaints. What worries me is the exit. If we ever decide to leave, we want to be able to take our data out in an open format, with no extra fees, and ideally within thirty days of notice. At the moment the contract says ninety days and charges for the export. That's a deal-breaker for our legal department, even if it's unlikely we'd ever leave. If you could change that clause, we could sign within two weeks. If not, I'm afraid we'd have to renegotiate the entire thing, which would take until the autumn.",
+        "speed": "normal",
+        "text": "Thanks for taking my call. I want to be clear about our situation. We tried a similar project two years ago, and it failed, because the data was poor and nobody wanted to use the system. This time we want to start small. We would like a test with one team for three months, not a big project for the whole company. If the test goes well, we can talk about more teams. But we need a fixed price for the test, and your offer is too high. Could you do it for half? If you can answer by next Tuesday, I will show it to our director on Wednesday.",
         "questions": [
           {
             "id": "form-02-l4q1",
-            "text": "What is the caller's main concern?",
+            "text": "Why did the first project fail?",
             "options": [
               {
                 "key": "A",
-                "text": "Technical problems."
+                "text": "It was too expensive."
               },
               {
                 "key": "B",
-                "text": "Being able to leave and take the data out."
+                "text": "The data was poor and nobody used the system."
               },
               {
                 "key": "C",
-                "text": "The price of the platform."
+                "text": "The supplier left."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-02-l4q2",
-            "text": "What does the contract currently say about the export?",
+            "text": "What does the caller want now?",
             "options": [
               {
                 "key": "A",
-                "text": "Ninety days, with fees."
+                "text": "A test with one team for three months."
               },
               {
                 "key": "B",
-                "text": "Thirty days, free of charge."
+                "text": "A project for the whole company."
               },
               {
                 "key": "C",
-                "text": "Sixty days, with no export."
+                "text": "A new supplier."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-02-l4q3",
-            "text": "What will happen if the clause is changed?",
+            "text": "What does she ask the supplier to do by next Tuesday?",
             "options": [
               {
                 "key": "A",
-                "text": "Legal will cancel the contract."
+                "text": "Come to a meeting."
               },
               {
                 "key": "B",
-                "text": "They will renegotiate until the autumn."
+                "text": "Send the data."
               },
               {
                 "key": "C",
-                "text": "They can sign within two weeks."
+                "text": "Answer about a lower price."
               }
             ],
             "answer": "C"
@@ -425,86 +448,88 @@
         ],
         "open": {
           "id": "form-02-l4o",
-          "text": "What exactly does the caller want to change, and what happens if the supplier refuses?",
+          "text": "What kind of project does the caller want, and what is the timeline?",
           "criteria": [
-            "Exit clause: export in an open format, no fees, within thirty days (now ninety days plus fees)",
-            "If refused: renegotiate everything, until the autumn"
+            "A small test, one team, three months",
+            "A fixed price, about half of the offer",
+            "An answer by Tuesday, then the director on Wednesday"
           ]
         }
       },
       {
         "id": "form-02-l5",
         "kind": "briefing",
-        "targetLevel": "C1",
+        "targetLevel": "B2+",
         "voice": "en-US-JennyNeural",
         "accent": "en-US",
         "speed": "normal",
-        "text": "Let me give you the headline from the audit first: we found no critical vulnerabilities, but we did find eleven medium-severity issues, and most of them share a root cause, which is that older services still accept weak authentication tokens. The fix itself is straightforward. The difficulty is that three customers have integrations built against those old tokens, and if we switch them off without warning, those integrations will break. So our plan is to announce the change in the next release notes, give customers ninety days, and only then enforce it. I know some people would prefer a faster timeline, and I'd normally agree, but given the nature of those customers, I think the ninety-day notice is the responsible option.",
+        "text": "Let me give you three updates from the warehouse project. First, the new scanners are working well. The staff are faster, and mistakes in orders are down by about a third. Second, we have a problem with the training. Only half of the night staff have finished it, because the course is only offered during the day. I would like to move part of the course online, so people can do it at home, but this needs approval from the union. Third, the budget. We are slightly under budget, but that is because the second delivery of scanners is late, so I would not call it a saving. I will report again at the end of the month.",
         "questions": [
           {
             "id": "form-02-l5q1",
-            "text": "How many medium-severity issues did the audit find?",
+            "text": "What has changed with the scanners?",
             "options": [
               {
                 "key": "A",
-                "text": "Eleven."
+                "text": "They are late."
               },
               {
                 "key": "B",
-                "text": "Three."
+                "text": "Staff are faster and make fewer mistakes."
               },
               {
                 "key": "C",
-                "text": "Ninety."
-              }
-            ],
-            "answer": "A"
-          },
-          {
-            "id": "form-02-l5q2",
-            "text": "What is the common cause of most of them?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Missing encryption."
-              },
-              {
-                "key": "B",
-                "text": "Older services accept weak tokens."
-              },
-              {
-                "key": "C",
-                "text": "Unpatched servers."
+                "text": "They are too expensive."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-02-l5q3",
-            "text": "Why does the speaker want a ninety-day notice?",
+            "id": "form-02-l5q2",
+            "text": "Why have so few night staff finished the training?",
             "options": [
               {
                 "key": "A",
-                "text": "The audit requires it."
+                "text": "They do not want to."
               },
               {
                 "key": "B",
-                "text": "Legal has asked for it."
+                "text": "The course is too long."
               },
               {
                 "key": "C",
-                "text": "Customer integrations would break if the tokens were switched off at once."
+                "text": "The course is only offered during the day."
               }
             ],
             "answer": "C"
+          },
+          {
+            "id": "form-02-l5q3",
+            "text": "Why is the budget not a real saving?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The second delivery of scanners is late."
+              },
+              {
+                "key": "B",
+                "text": "The scanners cost more than planned."
+              },
+              {
+                "key": "C",
+                "text": "The staff work extra hours."
+              }
+            ],
+            "answer": "A"
           }
         ],
         "open": {
           "id": "form-02-l5o",
-          "text": "What is the plan, and what does the speaker say about people who want a faster timeline?",
+          "text": "What does the speaker want to change about the training, and what is needed?",
           "criteria": [
-            "Announce in the release notes, give ninety days, then enforce",
-            "She normally agrees with a faster timeline but thinks ninety days is responsible given those customers"
+            "Move part of the course online, so people can do it at home",
+            "This needs approval from the union",
+            "Only half of the night staff have finished the course"
           ]
         }
       }
@@ -541,7 +566,7 @@
         "type": "complete_the_sentence",
         "category": "grammar_articles",
         "instruction": "Say the whole sentence, filling the gap with the right word.",
-        "prompt": "She works as ___ project manager for a large utility.",
+        "prompt": "She works as ___ project manager for a large company.",
         "expected": "a",
         "accept": [],
         "typicalError": "article omitted"

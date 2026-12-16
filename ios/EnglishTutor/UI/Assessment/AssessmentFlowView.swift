@@ -212,9 +212,9 @@ struct AssessmentSectionIntroView: View {
     private var text: String {
         switch section {
         case 1: return "Leggerai ad alta voce alcune frasi e un breve brano, una frase alla volta. Puoi rileggere una frase una sola volta."
-        case 2: return "Il tutor ti dà alcune consegne da svolgere parlando. Hai qualche secondo per pensare, poi parli per circa un minuto."
-        case 3: return "Ascolterai alcuni brani una volta sola e risponderai a qualche domanda, toccando o a voce."
-        default: return "Completerai o correggerai alcune frasi a voce. Se non sai una risposta puoi passare."
+        case 2: return "Il tutor ti dà alcune consegne da svolgere parlando. Sullo schermo trovi una traccia con i punti di cui puoi parlare. Hai qualche secondo per pensare, poi parli per circa un minuto."
+        case 3: return "Ascolterai cinque brani, dal più facile al più difficile, e risponderai a qualche domanda, toccando o a voce. Puoi riascoltare ogni brano una volta. Se non sai una risposta tocca «Non so»."
+        default: return "Completerai o correggerai alcune frasi a voce. Se non sai una risposta tocca «Non so» e vai avanti."
         }
     }
 

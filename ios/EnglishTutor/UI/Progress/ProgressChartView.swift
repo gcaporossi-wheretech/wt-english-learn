@@ -32,6 +32,8 @@ private struct MetricPoint: Identifiable {
     let value: Double
     let rubric: String
     let model: String
+    /// false per i test fatti con una versione di rubrica precedente: non si confrontano con quelli attuali.
+    var current: Bool = true
 }
 
 /// Grafico di una metrica nel tempo (Swift Charts). `results` è in ordine cronologico.
@@ -47,7 +49,8 @@ struct ProgressChartView: View {
         for r in results {
             let values: [String: Double] = AssessmentAnalytics.metrics(of: r)
             if let v = values[metric.rawValue] {
-                out.append(MetricPoint(id: r.id, date: r.takenAt, value: v, rubric: r.rubricVersion, model: r.model))
+                out.append(MetricPoint(id: r.id, date: r.takenAt, value: v, rubric: r.rubricVersion, model: r.model,
+                                       current: AssessmentAnalytics.isCurrent(r)))
             }
         }
         return out
@@ -181,11 +184,17 @@ struct ProgressChartView: View {
                 Text("\(Fmt.day(p.date)): \(valueText(p.value))")
                     .font(.callout.bold())
                     .foregroundStyle(AppColor.fg)
-                if let baseline, index > 0 {
+                if let baseline, index > 0, p.current {
                     deltaRow(title: "Rispetto alla partenza:", from: baseline, to: p.value, calibration: calibration)
                 }
                 if index > 0 {
-                    deltaRow(title: "Rispetto al test precedente:", from: pts[index - 1].value, to: p.value, calibration: calibration)
+                    if pts[index - 1].current == p.current {
+                        deltaRow(title: "Rispetto al test precedente:", from: pts[index - 1].value, to: p.value, calibration: calibration)
+                    } else {
+                        Text("Il test precedente usava una versione diversa del test: nessun confronto.")
+                            .font(.footnote)
+                            .foregroundStyle(AppColor.fgMuted)
+                    }
                 }
                 if calibration == nil {
                     Text("La soglia di rumore è provvisoria finché non hai fatto due test iniziali: leggi le variazioni come indicative.")

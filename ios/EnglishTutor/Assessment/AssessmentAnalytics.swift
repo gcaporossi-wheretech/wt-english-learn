@@ -58,10 +58,23 @@ enum AssessmentAnalytics {
             .sorted { $0.takenAt < $1.takenAt }
     }
 
-    /// Baseline: media dei due test iniziali (o il solo primo, finché manca il secondo).
+    /// Un test è confrontabile con quelli di oggi solo se fatto con la stessa versione di rubrica e conversioni
+    /// (`AssessmentScoring.version`, incrementata insieme a `RUBRIC_VERSION` del backend). I risultati più vecchi
+    /// restano salvati e visibili nei grafici, ma non fanno da baseline né da taratura del rumore.
+    static func isCurrent(_ result: AssessmentResult) -> Bool {
+        result.scoringVersion == AssessmentScoring.version
+    }
+
+    /// Test completati con la versione attuale, dal più vecchio.
+    @MainActor
+    static func currentResults(in context: ModelContext) -> [AssessmentResult] {
+        completedResults(in: context).filter { isCurrent($0) }
+    }
+
+    /// Baseline: media dei due test iniziali validi (o il solo primo, finché manca il secondo).
     @MainActor
     static func baselineMetrics(in context: ModelContext) -> [String: Double] {
-        let baselines = completedResults(in: context).filter { $0.kind == "baseline" }.prefix(2).map { metrics(of: $0) }
+        let baselines = currentResults(in: context).filter { $0.kind == "baseline" }.prefix(2).map { metrics(of: $0) }
         var out: [String: Double] = [:]
         for key in metricKeys {
             let values = baselines.compactMap { $0[key] }
@@ -72,14 +85,16 @@ enum AssessmentAnalytics {
 
     @MainActor
     static func currentCalibration(in context: ModelContext) -> NoiseCalibration? {
-        ((try? context.fetch(FetchDescriptor<NoiseCalibration>())) ?? []).max { $0.computedAt < $1.computedAt }
+        ((try? context.fetch(FetchDescriptor<NoiseCalibration>())) ?? [])
+            .filter { $0.scoringVersion == AssessmentScoring.version }
+            .max { $0.computedAt < $1.computedAt }
     }
 
     /// Ricalcola il rumore dalla coppia di test iniziali: `max(0,25; |A-B|)` per aree e complessivo,
     /// `max(2; |A-B|)` per i grezzi. Una sola riga attiva.
     @MainActor
     static func recalibrate(in context: ModelContext) {
-        let baselines = completedResults(in: context).filter { $0.kind == "baseline" }
+        let baselines = currentResults(in: context).filter { $0.kind == "baseline" }
         guard baselines.count >= 2 else { return }
         let a = metrics(of: baselines[0]), b = metrics(of: baselines[1])
         var noise: [String: Double] = [:]
@@ -103,6 +118,8 @@ enum AssessmentAnalytics {
         let formId: String
         let takenAt: Date
         let isCompleted: Bool
+        /// false per i test fatti con una versione di rubrica precedente: non contano per la baseline.
+        var isCurrent: Bool = true
     }
 
     struct Plan: Sendable, Equatable {
@@ -114,11 +131,14 @@ enum AssessmentAnalytics {
     /// mai la stessa due volte di seguito, prima quelle mai usate, poi la meno recente; form-00 rientra dopo 12 mesi.
     static func nextPlan(history: [HistoryEntry], forms: [FormsListResponse.Info], now: Date = Date()) -> Plan? {
         let done = history.filter { $0.isCompleted }.sorted { $0.takenAt < $1.takenAt }
+        let validDone = done.filter { $0.isCurrent }
         let ids = forms.map(\.formId).sorted()
         guard !ids.isEmpty else { return nil }
 
-        if done.isEmpty { return Plan(formId: ids.contains("form-00") ? "form-00" : ids[0], kind: "baseline") }
-        if done.count == 1, ids.contains("form-01"), done[0].formId != "form-01" {
+        // Senza test validi con la rubrica attuale si riparte dal test iniziale (anche se un test di una versione
+        // precedente esiste: non è confrontabile, i dati restano ma non fanno da baseline).
+        if validDone.isEmpty { return Plan(formId: ids.contains("form-00") ? "form-00" : ids[0], kind: "baseline") }
+        if validDone.count == 1, ids.contains("form-01"), validDone[0].formId != "form-01" {
             return Plan(formId: "form-01", kind: "baseline")
         }
 

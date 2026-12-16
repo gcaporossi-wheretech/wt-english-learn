@@ -77,7 +77,7 @@ struct ProgressTabView: View {
         } else {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Non hai ancora un livello misurato").font(.headline).foregroundStyle(AppColor.fg)
-                Text("Fai il test di livello (20 minuti)").font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text("Fai il test di livello (25 minuti)").font(.callout).foregroundStyle(AppColor.fgMuted)
                 Button("Inizia") { router.openAssessment() }
                     .buttonStyle(.borderedProminent)
                     .tint(AppColor.accent)

@@ -3,12 +3,14 @@ import Foundation
 /// Conversioni del test (didattica §5.3): ciò che l'app può calcolare con le misure Azure e le risposte chiuse.
 /// Un cambio di soglie o tabelle richiede di incrementare `version` e `RUBRIC_VERSION` del backend (contratti §14.10).
 enum AssessmentScoring {
-    static let version = "1"
+    /// 2 (ENGL-22): brani d'ascolto A2-B2+ a velocità ridotta, nuova tabella W/O. I test con una versione diversa
+    /// non contano come baseline né per la taratura del rumore (`AssessmentAnalytics.isCurrent`).
+    static let version = "2"
 
     /// Scala didattica §5.1: A2 = 1,0 ... C2 = 5,0 (non quella di ux-ui §3).
     static let levels = ["A2", "A2+", "B1", "B1+", "B2", "B2+", "C1", "C1+", "C2"]
 
-    /// Pesi dei brani d'ascolto, dal più facile al più difficile.
+    /// Pesi dei brani d'ascolto, dal più facile al più difficile (A2, B1, B1+, B2, B2+).
     static let listeningWeights: [Double] = [1, 1, 1.25, 1.5, 1.75]
 
     // MARK: Livelli e valori
@@ -32,13 +34,16 @@ enum AssessmentScoring {
         levels[index(p, thresholds: [60, 65, 70, 75, 80, 85, 90, 94])]
     }
 
+    /// Soglie W/O (didattica §5.3): A2 sotto 0,43, poi 0,43, 0,50, 0,60, 0,71, 0,82, 0,90 (C1, il massimo: i brani arrivano a B2+).
+    private static let listeningThresholds: [Double] = [0.43, 0.50, 0.60, 0.71, 0.82, 0.90]
+
     /// W (ascolto chiuso) o O (ascolto aperto) -> livello.
     static func level(forListeningRatio w: Double) -> String {
-        levels[index(w, thresholds: [0.30, 0.40, 0.50, 0.58, 0.68, 0.78, 0.88, 0.95])]
+        levels[index(w, thresholds: listeningThresholds)]
     }
 
     static func value(forListeningRatio w: Double) -> Double {
-        1.0 + 0.5 * Double(index(w, thresholds: [0.30, 0.40, 0.50, 0.58, 0.68, 0.78, 0.88, 0.95]))
+        1.0 + 0.5 * Double(index(w, thresholds: listeningThresholds))
     }
 
     /// Percentuale di item (0-100) -> valore (massimo 4,5).

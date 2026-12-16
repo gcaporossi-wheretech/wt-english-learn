@@ -117,6 +117,22 @@ for (const f of forms) {
   for (const p of f.listening?.passages ?? []) {
     if (!/^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9]+Neural$/.test(p.voice ?? "")) fail(`${p.id}: voce non valida (${p.voice})`);
   }
+  // Accessibilità (ENGL-22): stessa scala di livelli e di velocità in ogni forma, mai "fast", tracce del parlato, opzioni A/B/C.
+  const LISTENING_LEVELS = ["A2", "B1", "B1+", "B2", "B2+"];
+  const LISTENING_SPEEDS = ["slow", "slow", "slow", "normal", "normal"];
+  (f.listening?.passages ?? []).forEach((p, i) => {
+    if (p.targetLevel !== LISTENING_LEVELS[i]) fail(`${p.id}: targetLevel ${p.targetLevel} invece di ${LISTENING_LEVELS[i]}`);
+    if (p.speed !== LISTENING_SPEEDS[i]) fail(`${p.id}: speed ${p.speed} invece di ${LISTENING_SPEEDS[i]}`);
+    for (const q of p.questions) {
+      if (q.options.map((o) => o.key).join("") !== "ABC") fail(`${q.id}: le opzioni devono essere A, B, C`);
+      if (!["A", "B", "C"].includes(q.answer)) fail(`${q.id}: answer non valida`);
+    }
+  });
+  for (const t of f.speaking?.tasks ?? []) {
+    if (!Array.isArray(t.outline) || t.outline.length < 2 || t.outline.length > 3 || t.outline.some((x) => typeof x !== "string" || !x)) {
+      fail(`${t.id}: outline deve avere 2-3 punti`);
+    }
+  }
 }
 
 if (errors.length > 0) {

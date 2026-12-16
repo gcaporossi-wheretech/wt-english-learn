@@ -1,6 +1,6 @@
 {
   "formId": "form-01",
-  "version": 1,
+  "version": 2,
   "purpose": "periodic",
   "reading": {
     "sentences": [
@@ -10,7 +10,7 @@
         "targets": [
           "pronunciation_th"
         ],
-        "text": "Thomas thought that the thirtieth tile would load, but neither the third nor the fourth did."
+        "text": "Thomas thought the thirtieth page would load, but neither the third nor the fourth did."
       },
       {
         "id": "form-01-r2",
@@ -18,7 +18,7 @@
         "targets": [
           "pronunciation_vowel_length"
         ],
-        "text": "Each green pin on the map is linked to a bridge, a ship or a building that the team will inspect."
+        "text": "Each green pin on the map shows a ship, a bridge or a building that the team will visit."
       },
       {
         "id": "form-01-r3",
@@ -27,7 +27,7 @@
           "pronunciation_word_stress",
           "pronunciation_schwa_reduction"
         ],
-        "text": "The application uses information from several organisations to evaluate the economic importance of each location."
+        "text": "The information about the economy is important for every city and every company."
       },
       {
         "id": "form-01-r4",
@@ -45,7 +45,7 @@
           "pronunciation_final_consonants",
           "pronunciation_consonant_clusters"
         ],
-        "text": "Strict standards require us to split large scripts and test each step on the web client."
+        "text": "Please test the script and post the last changes to the web server."
       },
       {
         "id": "form-01-r6",
@@ -65,7 +65,7 @@
         "prosody_pausing_chunking",
         "pronunciation_schwa_reduction"
       ],
-      "text": "Before a field team goes offline, we download the basemap and the layers they need to the device. Workers collect points, photos and notes, and the application stores everything locally until a connection is available. When they return to the office, the edits are synchronised with the server, and any conflicts are shown to the supervisor. If two people changed the same feature, the supervisor decides which version to keep. We recommend testing the full cycle on a small area before every project."
+      "text": "Before a field team goes offline, we download the map and the layers they need to the phone. The workers collect points, photos and notes, and the app saves everything on the phone until there is a connection. When they come back to the office, the changes go to the server. If two people changed the same item, the supervisor decides which one to keep. We recommend testing the whole process on a small area before every project."
     }
   },
   "speaking": {
@@ -73,9 +73,14 @@
       {
         "id": "form-01-s1",
         "type": "self_introduction",
-        "prompt": "You meet a journalist before a conference talk. Introduce yourself, your company, and what your team is working on this year.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "You meet a journalist before a conference talk. Introduce yourself and your company.",
+        "outline": [
+          "your name and your job",
+          "what your company does",
+          "what your team is doing this year"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -86,9 +91,14 @@
       {
         "id": "form-01-s2",
         "type": "explain_to_non_technical",
-        "prompt": "Explain to a municipal manager why field workers need to collect data offline, and what can go wrong.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Explain to a manager in a city office why field workers need to use the app without internet, and what can go wrong.",
+        "outline": [
+          "why field workers often have no signal",
+          "how the app saves the work",
+          "what problems can happen"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -99,9 +109,14 @@
       {
         "id": "form-01-s3",
         "type": "defend_opinion",
-        "prompt": "Do you think software engineers should work remotely most of the time? Give your opinion and defend it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Do you think software engineers should work from home most of the time? Give your opinion.",
+        "outline": [
+          "your opinion",
+          "one or two reasons",
+          "an example from your experience"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -113,9 +128,14 @@
       {
         "id": "form-01-s4",
         "type": "difficult_question_in_demo",
-        "prompt": "In a demo, a customer says: \"Your competitor is cheaper and their product does the same. Why should we pay more?\" Answer as you would in the demo.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "In a demo, a customer says: \"Your competitor is cheaper and does the same thing. Why should we pay more?\" Answer the customer.",
+        "outline": [
+          "thank the customer for the question",
+          "what is different in your product",
+          "offer a test or a call with their team"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -131,65 +151,65 @@
       {
         "id": "form-01-l1",
         "kind": "voicemail",
-        "targetLevel": "B1",
+        "targetLevel": "A2",
         "voice": "en-US-GuyNeural",
         "accent": "en-US",
-        "speed": "normal",
-        "text": "Hello, this is Tom from Riverside Engineering. I'm calling about the site visit next Tuesday. The client has asked us to start earlier, at eight thirty instead of nine, because the road will be closed from ten. Please meet us at the north gate, not the main entrance, and remember to bring your safety boots and helmet. I'll also send you the list of sensors we need to check tonight. If you can't make eight thirty, call me before Monday evening. Thanks, bye.",
+        "speed": "slow",
+        "text": "Hi, this is Tom Ward from Northfield City. I'm calling about the delivery of your new tablets. The delivery is not on Monday now. It is on Wednesday morning, between nine and twelve. Someone must be in the office to sign for the boxes. If nobody is there, the driver will take the boxes back. Please call me if Wednesday is a problem. My number is in my email. Thank you.",
         "questions": [
           {
             "id": "form-01-l1q1",
-            "text": "Why has the start time changed?",
+            "text": "When is the delivery now?",
             "options": [
               {
                 "key": "A",
-                "text": "The road will be closed from ten."
+                "text": "On Monday."
               },
               {
                 "key": "B",
-                "text": "The sensors are not ready."
+                "text": "On Wednesday morning."
               },
               {
                 "key": "C",
-                "text": "The weather forecast is bad."
-              }
-            ],
-            "answer": "A"
-          },
-          {
-            "id": "form-01-l1q2",
-            "text": "Where should the listener meet the team?",
-            "options": [
-              {
-                "key": "A",
-                "text": "At the main entrance."
-              },
-              {
-                "key": "B",
-                "text": "At the north gate."
-              },
-              {
-                "key": "C",
-                "text": "In the car park."
+                "text": "On Wednesday afternoon."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-01-l1q3",
-            "text": "What will Tom do tonight?",
+            "id": "form-01-l1q2",
+            "text": "What must someone do at the office?",
             "options": [
               {
                 "key": "A",
-                "text": "Close the road."
+                "text": "Sign for the boxes."
               },
               {
                 "key": "B",
-                "text": "Call the client."
+                "text": "Pay the driver."
               },
               {
                 "key": "C",
-                "text": "Send a list of sensors."
+                "text": "Call the driver."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-01-l1q3",
+            "text": "What happens if nobody is there?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The boxes go to a neighbour."
+              },
+              {
+                "key": "B",
+                "text": "The driver comes back on Thursday."
+              },
+              {
+                "key": "C",
+                "text": "The driver takes the boxes back."
               }
             ],
             "answer": "C"
@@ -197,316 +217,319 @@
         ],
         "open": {
           "id": "form-01-l1o",
-          "text": "Summarise what has changed about the visit and what you must bring.",
+          "text": "Say what has changed, and what the caller asks you to do.",
           "criteria": [
-            "Start at eight thirty instead of nine because the road closes at ten",
-            "Meet at the north gate",
-            "Bring safety boots and a helmet"
+            "Delivery moved from Monday to Wednesday morning, between nine and twelve",
+            "Someone must be in the office to sign",
+            "Call him if Wednesday is a problem"
           ]
         }
       },
       {
         "id": "form-01-l2",
         "kind": "meeting_excerpt",
-        "targetLevel": "B2",
+        "targetLevel": "B1",
         "voice": "en-GB-LibbyNeural",
         "accent": "en-GB",
-        "speed": "normal",
-        "text": "Okay, before we move on, I want to come back to the data migration. Last week we said we would move all four hundred layers in one go, but having looked at the logs, I think that's risky. About sixty of them are used by external customers, and if even one of those breaks, we'll be on the phone for a week. What I'd propose is to move the internal layers first, over this weekend, and keep the customer-facing ones until we've had two weeks of stable operation. Priya thinks this will delay the whole project, but I'd say the delay is small compared to the cost of a failed migration.",
+        "speed": "slow",
+        "text": "Let's decide about the training for the field teams. We have two options. Option one is a full day in a classroom for everyone. Option two is a short video and a one-page guide, and the teams learn the app by using it. Option one costs more, and the teams lose a day of work. But Anna says that some people never watch videos. My idea is to start with option two. Then, after one month, we organise a short class only for the people who still have problems.",
         "questions": [
           {
             "id": "form-01-l2q1",
-            "text": "How many layers are used by external customers?",
+            "text": "What is option two?",
             "options": [
               {
                 "key": "A",
-                "text": "About forty."
+                "text": "A day in a classroom."
               },
               {
                 "key": "B",
-                "text": "About sixty."
+                "text": "A short video and a guide."
               },
               {
                 "key": "C",
-                "text": "About four hundred."
+                "text": "A new app."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-01-l2q2",
-            "text": "What does the speaker propose?",
+            "text": "Why is option one a problem?",
             "options": [
               {
                 "key": "A",
-                "text": "To move the internal layers first and the customer-facing ones later."
+                "text": "The room is too small."
               },
               {
                 "key": "B",
-                "text": "To move everything this weekend."
+                "text": "It is too difficult."
               },
               {
                 "key": "C",
-                "text": "To cancel the migration."
-              }
-            ],
-            "answer": "A"
-          },
-          {
-            "id": "form-01-l2q3",
-            "text": "Why does the speaker prefer the slower approach?",
-            "options": [
-              {
-                "key": "A",
-                "text": "The migration tool is unreliable."
-              },
-              {
-                "key": "B",
-                "text": "Priya is on holiday."
-              },
-              {
-                "key": "C",
-                "text": "A failure on customer-facing layers would be costly."
+                "text": "It costs more and the teams lose a day."
               }
             ],
             "answer": "C"
+          },
+          {
+            "id": "form-01-l2q3",
+            "text": "What does the speaker suggest?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Option one for everyone."
+              },
+              {
+                "key": "B",
+                "text": "Option two first, then a class for people with problems."
+              },
+              {
+                "key": "C",
+                "text": "No training at all."
+              }
+            ],
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-01-l2o",
-          "text": "What is Priya's objection, and how does the speaker answer it?",
+          "text": "What is Anna's concern, and what does the speaker suggest?",
           "criteria": [
-            "Priya: it will delay the whole project",
-            "Speaker: the delay is small compared with the cost of a failed migration"
+            "Anna: some people never watch videos",
+            "Speaker: start with the video and the guide",
+            "After one month, a short class for people who still have problems"
           ]
         }
       },
       {
         "id": "form-01-l3",
         "kind": "conference_question",
-        "targetLevel": "B2",
+        "targetLevel": "B1+",
         "voice": "en-IN-NeerjaNeural",
         "accent": "en-IN",
-        "speed": "normal",
-        "text": "Thank you, that was very useful. I manage a small team at a city council in India, and we are starting to publish our open data. My question is about quality. We have around two thousand datasets, many with missing metadata, and we can't fix them all before the launch. Would you rather publish everything with a clear warning, or only a smaller set that is well documented? Our mayor wants a big number for the press, but my team is worried about the reputation of the portal.",
+        "speed": "slow",
+        "text": "Thanks for the presentation. I am from a small city council. We want to put our map data on a public website, but some of the data is private, for example the names of the owners. My question is about safety. Can we show only some fields to the public and keep the rest private? And do we need a different copy of the data for the public site, or can we use the same data? We have only two people in the IT team, so we want something simple.",
         "questions": [
           {
             "id": "form-01-l3q1",
-            "text": "Where does the speaker work?",
+            "text": "What does the council want to do?",
             "options": [
               {
                 "key": "A",
-                "text": "At a city council."
+                "text": "Sell its data."
               },
               {
                 "key": "B",
-                "text": "At a national agency."
+                "text": "Put map data on a public website."
               },
               {
                 "key": "C",
-                "text": "At a university."
+                "text": "Move to a new office."
+              }
+            ],
+            "answer": "B"
+          },
+          {
+            "id": "form-01-l3q2",
+            "text": "What data is private?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The names of the owners."
+              },
+              {
+                "key": "B",
+                "text": "The streets."
+              },
+              {
+                "key": "C",
+                "text": "The photos."
               }
             ],
             "answer": "A"
           },
           {
-            "id": "form-01-l3q2",
-            "text": "How many datasets do they have?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Twenty thousand."
-              },
-              {
-                "key": "B",
-                "text": "Two hundred."
-              },
-              {
-                "key": "C",
-                "text": "Two thousand."
-              }
-            ],
-            "answer": "C"
-          },
-          {
             "id": "form-01-l3q3",
-            "text": "What is the speaker's team worried about?",
+            "text": "Why does the speaker want something simple?",
             "options": [
               {
                 "key": "A",
-                "text": "The mayor will refuse to publish."
+                "text": "The IT team is very small."
               },
               {
                 "key": "B",
-                "text": "The budget is too small."
+                "text": "The data is not important."
               },
               {
                 "key": "C",
-                "text": "The reputation of the portal."
+                "text": "The council has no money."
               }
             ],
-            "answer": "C"
+            "answer": "A"
           }
         ],
         "open": {
           "id": "form-01-l3o",
-          "text": "Which two options is the speaker asking about, and what does the mayor want?",
+          "text": "What does the council want to do, and which two questions does the speaker ask?",
           "criteria": [
-            "Publish everything with a warning, or a smaller well-documented set",
-            "The mayor wants a big number for the press"
+            "They want to put map data on a public website, but some data is private",
+            "Can they show only some fields?",
+            "Do they need a different copy of the data, or can they use the same data?"
           ]
         }
       },
       {
         "id": "form-01-l4",
         "kind": "partner_call",
-        "targetLevel": "B2+",
+        "targetLevel": "B2",
         "voice": "en-GB-RyanNeural",
         "accent": "en-GB",
-        "speed": "fast",
-        "text": "Right, thanks for joining at short notice. I'll get straight to it. The pilot went better than anyone expected: the field teams like the app, and the error rate in the inspection reports has dropped by roughly a third. The problem is that the pilot ran on twenty tablets, and the board now wants to roll it out to two hundred and fifty before the winter. Frankly, that's not realistic with our current support set-up. We've got two people handling tickets, and they're already stretched. So what I need from you is a proposal for managed support, ideally with a response time of four hours, and I need it before the board meets on the ninth, because otherwise they'll simply say no.",
+        "speed": "normal",
+        "text": "Thanks for your time. I want to talk about the delivery date. Our customer expects the first version in March, and you told us April. That is a problem for us, because we have already promised March in the contract. I understand that your team is busy. But if you cannot do the whole project in March, can you give us a smaller first version, for example only the map and the search? Then the rest can come in April. Please tell me by Friday. If it is not possible, I must talk to my manager about other suppliers.",
         "questions": [
           {
             "id": "form-01-l4q1",
-            "text": "What happened in the pilot?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "The teams disliked the app."
+                "text": "The price is too high."
               },
               {
                 "key": "B",
-                "text": "The error rate fell by about a third."
+                "text": "The customer wants a different product."
               },
               {
                 "key": "C",
-                "text": "The tablets failed."
-              }
-            ],
-            "answer": "B"
-          },
-          {
-            "id": "form-01-l4q2",
-            "text": "What does the board want?",
-            "options": [
-              {
-                "key": "A",
-                "text": "To stop the project."
-              },
-              {
-                "key": "B",
-                "text": "To buy new tablets."
-              },
-              {
-                "key": "C",
-                "text": "To roll out to 250 devices before winter."
+                "text": "The supplier's date is later than the promised date."
               }
             ],
             "answer": "C"
           },
           {
-            "id": "form-01-l4q3",
-            "text": "Why does the caller say the rollout is unrealistic?",
+            "id": "form-01-l4q2",
+            "text": "What does the caller ask for?",
             "options": [
               {
                 "key": "A",
-                "text": "Only two people handle support and they are overloaded."
+                "text": "A smaller first version in March."
               },
               {
                 "key": "B",
-                "text": "The app is not stable."
+                "text": "A discount."
               },
               {
                 "key": "C",
-                "text": "The tablets are too expensive."
+                "text": "A new contract."
               }
             ],
             "answer": "A"
+          },
+          {
+            "id": "form-01-l4q3",
+            "text": "What will happen if it is not possible?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The customer will pay more."
+              },
+              {
+                "key": "B",
+                "text": "The caller will talk to her manager about other suppliers."
+              },
+              {
+                "key": "C",
+                "text": "The project will start in April."
+              }
+            ],
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-01-l4o",
-          "text": "What does the caller ask for, and by when?",
+          "text": "What does the caller ask for, by when, and what happens if the answer is no?",
           "criteria": [
-            "A proposal for managed support, ideally with a four-hour response time",
-            "Before the board meets on the ninth",
-            "Otherwise the board will say no"
+            "A smaller first version in March, for example the map and the search",
+            "An answer by Friday",
+            "Otherwise she will talk to her manager about other suppliers"
           ]
         }
       },
       {
         "id": "form-01-l5",
         "kind": "briefing",
-        "targetLevel": "C1",
+        "targetLevel": "B2+",
         "voice": "en-US-AriaNeural",
         "accent": "en-US",
         "speed": "normal",
-        "text": "Quick update before we go into the detail. The good news first: the new routing engine passed acceptance testing last Friday, and the average calculation time fell from eleven seconds to under three. The less good news is that the improvement only holds for networks below about fifty thousand edges; beyond that, memory use grows faster than we modelled, and we're still investigating why. That matters because two of our three biggest customers are above that threshold. We've therefore agreed with the customers to go live in two phases: the smaller networks in March, and the large ones only once we have a fix, which I'd estimate for June, but I wouldn't put that in writing yet.",
+        "text": "Here are three points for this month. First, the new mobile app is now in the app stores. Over two thousand people downloaded it in the first week, which is better than we thought. Second, we have a problem with the search function. It is slow when the data is very big, and customers have already complained. The team has a plan to fix it, but it will take until the end of the month, so we must tell the customers about it. Third, two new people join the support team next week. One of them speaks German and French, so we can help more customers in Europe. I will send the training plan on Monday.",
         "questions": [
           {
             "id": "form-01-l5q1",
-            "text": "What is the average calculation time after the change?",
+            "text": "How many people downloaded the app in the first week?",
             "options": [
               {
                 "key": "A",
-                "text": "Under three seconds."
+                "text": "Over two thousand."
               },
               {
                 "key": "B",
-                "text": "Eleven seconds."
+                "text": "About two hundred."
               },
               {
                 "key": "C",
-                "text": "Fifty seconds."
+                "text": "About twenty thousand."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-01-l5q2",
-            "text": "What is the problem with larger networks?",
+            "text": "What is the problem with the search function?",
             "options": [
               {
                 "key": "A",
-                "text": "Accuracy falls."
+                "text": "It crashes."
               },
               {
                 "key": "B",
-                "text": "The licences are insufficient."
+                "text": "It is slow when the data is very big."
               },
               {
                 "key": "C",
-                "text": "Memory use grows faster than expected."
-              }
-            ],
-            "answer": "C"
-          },
-          {
-            "id": "form-01-l5q3",
-            "text": "What can be inferred about the June date?",
-            "options": [
-              {
-                "key": "A",
-                "text": "It is a firm commitment."
-              },
-              {
-                "key": "B",
-                "text": "It is only an estimate that the speaker does not want to commit to."
-              },
-              {
-                "key": "C",
-                "text": "It is already in the contract."
+                "text": "It is too expensive."
               }
             ],
             "answer": "B"
+          },
+          {
+            "id": "form-01-l5q3",
+            "text": "Why are the new support people good news?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They already know the app."
+              },
+              {
+                "key": "B",
+                "text": "They work at night."
+              },
+              {
+                "key": "C",
+                "text": "One of them speaks German and French."
+              }
+            ],
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-01-l5o",
-          "text": "What was agreed about the go-live, and why?",
+          "text": "What is the problem with the search, and what will the company do?",
           "criteria": [
-            "Two phases: smaller networks in March, large networks once a fix exists",
-            "Because large networks have a memory problem and two of the three biggest customers are above the threshold"
+            "The search is slow with very big data and customers complained",
+            "The team will fix it by the end of the month",
+            "They must tell the customers about it"
           ]
         }
       }

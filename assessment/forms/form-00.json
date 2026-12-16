@@ -1,6 +1,6 @@
 {
   "formId": "form-00",
-  "version": 1,
+  "version": 2,
   "purpose": "baseline",
   "reading": {
     "sentences": [
@@ -27,7 +27,7 @@
           "pronunciation_word_stress",
           "pronunciation_schwa_reduction"
         ],
-        "text": "The analysis of the infrastructure data shows an important development in the geographic distribution."
+        "text": "The information about the new development is important for the whole company."
       },
       {
         "id": "form-00-r4",
@@ -45,7 +45,7 @@
           "pronunciation_final_consonants",
           "pronunciation_consonant_clusters"
         ],
-        "text": "The special script splits the large file and sends each chunk to a separate web server."
+        "text": "The first script tests the last step and sends the next list to the client."
       },
       {
         "id": "form-00-r6",
@@ -65,7 +65,7 @@
         "prosody_pausing_chunking",
         "pronunciation_schwa_reduction"
       ],
-      "text": "To publish a hosted feature layer, first project the data into Web Mercator, check that every geometry is valid, and remove duplicate records. Then upload the file geodatabase to the portal and choose how the layer should be shared. Users who edit data in the field need a different configuration from users who only view it, so we create separate views. Finally, we review the permissions, test the layer in a web map, and note any performance problems before the release."
+      "text": "To publish a map layer, first check the data. Remove any duplicate records and fix the errors. Then upload the file to the portal and choose who can see the layer. People who edit data in the field need a different setting from people who only view it, so we create two versions. Finally, we test the layer in a web map and write down any problems before the release."
     }
   },
   "speaking": {
@@ -73,9 +73,14 @@
       {
         "id": "form-00-s1",
         "type": "self_introduction",
-        "prompt": "Introduce yourself to a new international partner: say who you are, what your company does and what your role is.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "Introduce yourself to a new partner from another country.",
+        "outline": [
+          "who you are and where you work",
+          "what your company does",
+          "what your job is"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -86,9 +91,14 @@
       {
         "id": "form-00-s2",
         "type": "explain_to_non_technical",
-        "prompt": "Explain to a non-technical manager what a hosted feature layer is and why it matters for the business.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Explain to a manager who is not technical what a map layer is, and why it is useful for the business.",
+        "outline": [
+          "what a map layer is, with a simple example",
+          "how people in the company use it",
+          "why it helps the business"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -99,9 +109,14 @@
       {
         "id": "form-00-s3",
         "type": "defend_opinion",
-        "prompt": "Some people say that software companies should always build their own tools instead of buying them. What is your opinion? Defend it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Some people say that a software company should build its own tools, not buy them. What do you think?",
+        "outline": [
+          "your opinion: build or buy",
+          "one or two reasons",
+          "an example from your work"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -113,9 +128,14 @@
       {
         "id": "form-00-s4",
         "type": "difficult_question_in_demo",
-        "prompt": "You are giving a live demo. A customer says: \"This looks nice, but I'm worried the system won't scale when we have thousands of users.\" Answer as you would in the demo.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "You are giving a demo. A customer says: \"It looks good, but will it still work well with thousands of users?\" Answer the customer.",
+        "outline": [
+          "say that you understand the worry",
+          "explain what you do to keep it fast",
+          "offer a test or a next step"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -131,15 +151,15 @@
       {
         "id": "form-00-l1",
         "kind": "voicemail",
-        "targetLevel": "B1",
+        "targetLevel": "A2",
         "voice": "en-US-JennyNeural",
         "accent": "en-US",
-        "speed": "normal",
-        "text": "Hi, this is Karen Mills from Brightwater County. I'm calling about the training session on Thursday. Unfortunately, we've had to move it from ten o'clock to two in the afternoon, because the meeting room is being used for an audit. Could you let me know if two works for your team? Also, please bring the spreadsheet with the field names, since we want to check it together. My number is in the email I sent yesterday. Thanks a lot, bye.",
+        "speed": "slow",
+        "text": "Hello, this is Karen from the county office. The training on Thursday is at a new time. It is not at ten o'clock. It is at two o'clock in the afternoon. We need the room at ten for a meeting. Please call me or send an email to say if two o'clock is OK. And please bring the list of names. Thank you. Bye.",
         "questions": [
           {
             "id": "form-00-l1q1",
-            "text": "Why has the time been changed?",
+            "text": "Why is the time new?",
             "options": [
               {
                 "key": "A",
@@ -147,18 +167,18 @@
               },
               {
                 "key": "B",
-                "text": "The meeting room is needed for an audit."
+                "text": "The room is not free at ten."
               },
               {
                 "key": "C",
-                "text": "The county office is closed."
+                "text": "The office is closed."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-00-l1q2",
-            "text": "What is the new time of the session?",
+            "text": "What is the new time?",
             "options": [
               {
                 "key": "A",
@@ -177,19 +197,19 @@
           },
           {
             "id": "form-00-l1q3",
-            "text": "What does Karen want the listener to do?",
+            "text": "What does Karen ask you to do?",
             "options": [
               {
                 "key": "A",
-                "text": "Bring the field-name spreadsheet and confirm the new time."
+                "text": "Bring the list of names and say if the new time is OK."
               },
               {
                 "key": "B",
-                "text": "Cancel the training session."
+                "text": "Cancel the training."
               },
               {
                 "key": "C",
-                "text": "Call her at the office tomorrow."
+                "text": "Call her on Thursday."
               }
             ],
             "answer": "A"
@@ -197,34 +217,34 @@
         ],
         "open": {
           "id": "form-00-l1o",
-          "text": "Summarise the message: what has changed, and what does Karen ask you to do?",
+          "text": "Say what has changed, and what Karen asks you to do.",
           "criteria": [
-            "Training moved from 10:00 to 14:00 because of an audit",
-            "Asks whether the new time works for the team",
-            "Asks to bring the spreadsheet with the field names"
+            "Training moved from 10:00 to 14:00 because the room is needed",
+            "Asks if the new time is OK",
+            "Asks to bring the list of names"
           ]
         }
       },
       {
         "id": "form-00-l2",
         "kind": "meeting_excerpt",
-        "targetLevel": "B2",
+        "targetLevel": "B1",
         "voice": "en-GB-SoniaNeural",
         "accent": "en-GB",
-        "speed": "normal",
-        "text": "Right, so, on the release. We agreed last week to ship the new editing tool on the fifteenth, but QA found two blocking bugs in the offline sync, and honestly I don't think we can fix them and retest by then. My suggestion is to release the editing tool on the fifteenth without offline mode, and to deliver offline in a point release at the end of the month. Marcus is worried that customers will see that as a half-finished product, but our main customer, the water utility, doesn't need offline until the spring. So I'd rather protect the date than the feature set.",
+        "speed": "slow",
+        "text": "OK, let's talk about the release. We planned to release the new editing tool on the fifteenth. But the testers found two big problems with the offline mode, and I don't think we can fix them in time. So my idea is this: we release the tool on the fifteenth without offline mode, and we add offline at the end of the month. Marcus is worried that customers will think the product is not finished. But our main customer does not need offline until the spring. I prefer to keep the date.",
         "questions": [
           {
             "id": "form-00-l2q1",
-            "text": "What is the problem with the release?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "The editing tool is too slow."
+                "text": "The tool is too slow."
               },
               {
                 "key": "B",
-                "text": "QA found blocking bugs in the offline sync."
+                "text": "The testers found problems with offline mode."
               },
               {
                 "key": "C",
@@ -235,15 +255,15 @@
           },
           {
             "id": "form-00-l2q2",
-            "text": "What does the speaker propose?",
+            "text": "What does the speaker suggest?",
             "options": [
               {
                 "key": "A",
-                "text": "To delay the whole release to the end of the month."
+                "text": "To wait until the end of the month for everything."
               },
               {
                 "key": "B",
-                "text": "To remove the editing tool."
+                "text": "To stop the project."
               },
               {
                 "key": "C",
@@ -254,7 +274,7 @@
           },
           {
             "id": "form-00-l2q3",
-            "text": "Why does the speaker think the proposal is acceptable?",
+            "text": "Why is this OK for the speaker?",
             "options": [
               {
                 "key": "A",
@@ -262,11 +282,11 @@
               },
               {
                 "key": "B",
-                "text": "Marcus has already agreed to it."
+                "text": "Marcus agrees with it."
               },
               {
                 "key": "C",
-                "text": "The bugs are not serious."
+                "text": "The problems are small."
               }
             ],
             "answer": "A"
@@ -274,98 +294,98 @@
         ],
         "open": {
           "id": "form-00-l2o",
-          "text": "What is Marcus's concern, and how does the speaker respond to it?",
+          "text": "What is Marcus worried about, and what does the speaker say?",
           "criteria": [
-            "Marcus: customers will see a half-finished product",
-            "Speaker: the main customer does not need offline until spring, and she prefers to protect the date over the feature set"
+            "Marcus: customers will think the product is not finished",
+            "Speaker: the main customer does not need offline until the spring, and she prefers to keep the date"
           ]
         }
       },
       {
         "id": "form-00-l3",
         "kind": "conference_question",
-        "targetLevel": "B2",
+        "targetLevel": "B1+",
         "voice": "en-AU-NatashaNeural",
         "accent": "en-AU",
-        "speed": "normal",
-        "text": "Thanks for the talk. I work for a regional transport agency, and we've been trying to move our road asset data into a cloud geodatabase. My question is about editing. When several people edit the same features at the same time, we keep getting version conflicts, and we lose about a day a week resolving them. Do you recommend branch versioning, or is it better to split the editing areas so people don't overlap in the first place? And is there a size above which you'd say don't bother with versions at all?",
+        "speed": "slow",
+        "text": "Thank you for the talk. I work for a transport agency, and we are moving our road data to the cloud. I have a question about editing. When many people edit the same data at the same time, we get conflicts. We lose about one day every week to fix them. Do you suggest using versions, or is it better to give each person a different area, so nobody works in the same place? And is there a size of project where versions are not a good idea?",
         "questions": [
           {
             "id": "form-00-l3q1",
-            "text": "What kind of data is the speaker moving to the cloud?",
+            "text": "What data is the speaker moving to the cloud?",
             "options": [
               {
                 "key": "A",
-                "text": "Satellite imagery."
+                "text": "Road data."
               },
               {
                 "key": "B",
-                "text": "Parcel records."
+                "text": "Satellite images."
               },
               {
                 "key": "C",
-                "text": "Road asset data."
+                "text": "Customer lists."
               }
             ],
-            "answer": "C"
+            "answer": "A"
           },
           {
             "id": "form-00-l3q2",
-            "text": "How much time do they lose because of conflicts?",
+            "text": "How much time do they lose?",
             "options": [
               {
                 "key": "A",
-                "text": "About an hour a day."
+                "text": "About one hour a day."
               },
               {
                 "key": "B",
-                "text": "About a day a week."
+                "text": "About one day a week."
               },
               {
                 "key": "C",
-                "text": "About a week a month."
+                "text": "About one week a month."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-00-l3q3",
-            "text": "What is the speaker mainly asking?",
+            "text": "What is the speaker asking?",
             "options": [
               {
                 "key": "A",
-                "text": "Whether to use branch versioning or to split the editing areas."
+                "text": "How to buy more licences."
               },
               {
                 "key": "B",
-                "text": "Whether to buy more licences."
+                "text": "How to export the data."
               },
               {
                 "key": "C",
-                "text": "How to export the data to shapefiles."
+                "text": "Whether to use versions or separate areas."
               }
             ],
-            "answer": "A"
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-00-l3o",
-          "text": "What problem does the speaker describe, and which two options is she asking about?",
+          "text": "What is the problem, and which two options does the speaker ask about?",
           "criteria": [
-            "Version conflicts when several people edit at the same time, about a day a week lost",
-            "Options: branch versioning or splitting the editing areas",
-            "She also asks whether there is a size above which versions are not worth it"
+            "Conflicts when many people edit the same data, about a day a week lost",
+            "Options: versions, or a different area for each person",
+            "She also asks if there is a size where versions are not a good idea"
           ]
         }
       },
       {
         "id": "form-00-l4",
         "kind": "partner_call",
-        "targetLevel": "B2+",
+        "targetLevel": "B2",
         "voice": "en-GB-RyanNeural",
         "accent": "en-GB",
-        "speed": "fast",
-        "text": "Look, I'll be straight with you. We've looked at the proposal twice, and the product is exactly what we need, but the licence model is a problem. Per-user pricing works for our office staff, but we have around three hundred contractors who would only use the app a few days a year, and at your list price that would triple our cost. We'd need either a pooled licence for occasional users or a cap on the total. If you can come back with something like that by the end of next week, I think I can get it through our steering committee in June. Otherwise, we'll probably go with the cheaper competitor and live with fewer features.",
+        "speed": "normal",
+        "text": "I'll be honest with you. We have looked at your proposal twice, and the product is what we need. The problem is the price model. Paying per user is fine for our office staff. But we also have about three hundred contractors who use the app only a few days a year, and at your list price our costs would triple. We need either one shared licence for occasional users, or a maximum total price. If you can send us something like that by the end of next week, I can take it to our committee in June. If not, we will probably choose the cheaper competitor, with fewer features.",
         "questions": [
           {
             "id": "form-00-l4q1",
@@ -373,11 +393,11 @@
             "options": [
               {
                 "key": "A",
-                "text": "The product lacks features."
+                "text": "The product has too few features."
               },
               {
                 "key": "B",
-                "text": "The licence model does not suit occasional users."
+                "text": "The price model does not suit occasional users."
               },
               {
                 "key": "C",
@@ -400,7 +420,7 @@
               },
               {
                 "key": "C",
-                "text": "A pooled licence or a cap on the total cost."
+                "text": "A shared licence or a maximum total price."
               }
             ],
             "answer": "C"
@@ -411,18 +431,18 @@
             "options": [
               {
                 "key": "A",
-                "text": "The company will wait until June."
-              },
-              {
-                "key": "B",
                 "text": "The company will choose a cheaper competitor."
               },
               {
+                "key": "B",
+                "text": "The company will wait until June."
+              },
+              {
                 "key": "C",
-                "text": "The steering committee will cancel the project."
+                "text": "The committee will cancel the project."
               }
             ],
-            "answer": "B"
+            "answer": "A"
           }
         ],
         "open": {
@@ -430,7 +450,7 @@
           "text": "What timeline does the caller give, and what is it for?",
           "criteria": [
             "The supplier should reply by the end of next week",
-            "Then the caller can take it to the steering committee in June",
+            "Then the caller can take it to the committee in June",
             "Otherwise they will choose the competitor"
           ]
         }
@@ -438,30 +458,30 @@
       {
         "id": "form-00-l5",
         "kind": "briefing",
-        "targetLevel": "C1",
+        "targetLevel": "B2+",
         "voice": "en-US-DavisNeural",
         "accent": "en-US",
         "speed": "normal",
-        "text": "Before we open the floor, let me flag three things about the quarter. First, the migration of the legacy mapping portal is two weeks behind, not because of the engineering, which has been solid, but because the customer's security team asked for a penetration test we hadn't planned. Second, adoption of the mobile app is ahead of target: we hoped for four hundred active users by June and we're at six hundred, though I'd be cautious about reading too much into that, as a third of them come from a single pilot. And third, we've decided not to renew the contract with our geocoding provider; accuracy hasn't been the issue, it's the cost per request, which has more than doubled since last year. We're evaluating two alternatives, one of them open source, and I'll circulate a comparison next month.",
+        "text": "Before we take questions, here are three points about this quarter. First, the move of our old map portal is two weeks late. The engineers did a good job. The delay is because the customer's security team asked for an extra test that we had not planned. Second, more people use the mobile app than we expected. We wanted four hundred users by June and we already have six hundred. But be careful with that number, because a third of those users come from one pilot project. Third, we will not renew the contract with our geocoding supplier. The quality is fine, but the price per request has more than doubled. We are looking at two other options, and one of them is open source. I will send a comparison next month.",
         "questions": [
           {
             "id": "form-00-l5q1",
-            "text": "Why is the portal migration late?",
+            "text": "Why is the portal move late?",
             "options": [
               {
                 "key": "A",
-                "text": "The engineering was underestimated."
+                "text": "The engineers made mistakes."
               },
               {
                 "key": "B",
-                "text": "The team lost two developers."
+                "text": "The customer asked for an extra security test."
               },
               {
                 "key": "C",
-                "text": "The customer's security team asked for an unplanned test."
+                "text": "The team lost two developers."
               }
             ],
-            "answer": "C"
+            "answer": "B"
           },
           {
             "id": "form-00-l5q2",
@@ -469,46 +489,46 @@
             "options": [
               {
                 "key": "A",
-                "text": "Six hundred."
-              },
-              {
-                "key": "B",
                 "text": "Four hundred."
               },
               {
-                "key": "C",
+                "key": "B",
                 "text": "One thousand."
+              },
+              {
+                "key": "C",
+                "text": "Six hundred."
               }
             ],
-            "answer": "A"
+            "answer": "C"
           },
           {
             "id": "form-00-l5q3",
-            "text": "Why does the speaker urge caution about the adoption figure?",
+            "text": "Why is the speaker careful with the number of users?",
             "options": [
               {
                 "key": "A",
-                "text": "The target was set too low."
+                "text": "A large part comes from one pilot project."
               },
               {
                 "key": "B",
-                "text": "A large share of the users come from one pilot."
+                "text": "The target was too low."
               },
               {
                 "key": "C",
-                "text": "The app crashes often."
+                "text": "The app often crashes."
               }
             ],
-            "answer": "B"
+            "answer": "A"
           }
         ],
         "open": {
           "id": "form-00-l5o",
-          "text": "Why is the company not renewing the geocoding contract, and what happens next?",
+          "text": "Why will the company not renew the geocoding contract, and what happens next?",
           "criteria": [
-            "Not accuracy: the cost per request has more than doubled",
-            "Two alternatives are being evaluated, one of them open source",
-            "A comparison will be circulated next month"
+            "Not the quality: the price per request has more than doubled",
+            "They are looking at two other options, one is open source",
+            "A comparison will be sent next month"
           ]
         }
       }
@@ -521,7 +541,7 @@
         "type": "complete_the_sentence",
         "category": "grammar_present_perfect_vs_past",
         "instruction": "Complete the sentence with the correct form of the verb in brackets, and say the whole sentence.",
-        "prompt": "We ___ (work) on this migration since March.",
+        "prompt": "We ___ (work) on this project since March.",
         "expected": "have been working",
         "accept": [
           "have worked",

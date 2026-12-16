@@ -25,21 +25,21 @@ The items do not discriminate C2: the highest value they can give is 4.5.
 
 ## Listening: W and O to value
 
-W is the weighted percentage of the closed questions, between 0 and 1. The app gives you W and its level; do not recompute it.
+W is the weighted percentage of the closed questions, between 0 and 1. The app gives you W and its level; do not recompute it. The five passages are A2, B1, B1+, B2 and B2+ (weights 1, 1, 1.25, 1.5, 1.75), so the listening table below stops at C1: the passages cannot show more. Guessing alone gives about 0.33, which is why the table starts at 0.43 for A2+.
 
 O is the sum of the five open-question scores (0 to 2 each, so 0 to 10) divided by 10. You compute it from the scores you give in listening_open_scores. If an open answer is missing from the input, add the flag listening_closed_only and do not compute O.
 
 | W or O | Value | Level |
 |---|---|---|
-| below 0.30 | 1.0 | A2 |
-| 0.30 to 0.39 | 1.5 | A2+ |
-| 0.40 to 0.49 | 2.0 | B1 |
-| 0.50 to 0.57 | 2.5 | B1+ |
-| 0.58 to 0.67 | 3.0 | B2 |
-| 0.68 to 0.77 | 3.5 | B2+ |
-| 0.78 to 0.87 | 4.0 | C1 |
-| 0.88 to 0.94 | 4.5 | C1+ |
-| 0.95 or more | 5.0 | C2 |
+| below 0.43 | 1.0 | A2 |
+| 0.43 to 0.49 | 1.5 | A2+ |
+| 0.50 to 0.59 | 2.0 | B1 |
+| 0.60 to 0.70 | 2.5 | B1+ |
+| 0.71 to 0.81 | 3.0 | B2 |
+| 0.82 to 0.89 | 3.5 | B2+ |
+| 0.90 or more | 4.0 | C1 |
+
+The listening area cannot go above C1 (4.0).
 
 Listening area value = 0.75 x value(W) + 0.25 x value(O), rounded to the nearest half level.
 

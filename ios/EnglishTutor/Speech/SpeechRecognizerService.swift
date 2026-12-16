@@ -2,7 +2,7 @@ import Foundation
 import MicrosoftCognitiveServicesSpeech
 
 /// Riconoscimento continuo con Azure Speech e Pronunciation Assessment senza testo di riferimento.
-/// Il turno finisce dopo `AppConfig.endOfTurnSilence` di silenzio: niente pulsanti, adatto all'auto.
+/// Il turno finisce dopo `AppSettings.endOfTurnSilence` di silenzio: niente pulsanti, adatto all'auto.
 @MainActor
 final class SpeechRecognizerService {
     struct Turn { let text: String; let pronunciation: PronunciationSummary? }
@@ -89,7 +89,7 @@ final class SpeechRecognizerService {
         onPartial?(texts.joined(separator: " "))
         endOfTurnTask?.cancel()
         endOfTurnTask = Task { [weak self] in
-            try? await Task.sleep(for: AppConfig.endOfTurnSilence)
+            try? await Task.sleep(for: AppSettings.endOfTurnSilence)
             guard !Task.isCancelled else { return }
             self?.finishTurn()
         }

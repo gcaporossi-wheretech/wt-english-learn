@@ -10,6 +10,7 @@ enum SettingsKey {
     static let proxyBaseURLOverride = "proxyBaseURLOverride"
     static let reminderSnoozedUntil = "reminderSnoozedUntil"  // secondi dal 1970, "Più tardi" della card promemoria
     static let initialVoiceSpeed = "initialVoiceSpeed"        // "auto" | "normal" | "slow"
+    static let turnPauseMs = "turnPauseMs"                    // 1500 | 2500 | 4000
     static let legacyWeakPoints = "weakPoints"
 }
 
@@ -89,6 +90,14 @@ enum AppSettings {
         if raw == "slow" { return SpeechSpeed.slow }
         if raw == "normal" { return SpeechSpeed.normal }
         return nil
+    }
+
+    /// Silenzio dopo il quale il turno è considerato finito. 1,2 s (il valore iniziale) tagliava chi si
+    /// ferma a pensare: il default è 2,5 s e l'utente può scegliere tra tre durate.
+    static var endOfTurnSilence: Duration {
+        let stored: Int = defaults.integer(forKey: SettingsKey.turnPauseMs)
+        let ms: Int = stored == 1500 || stored == 4000 ? stored : 2500
+        return Duration.milliseconds(ms)
     }
 
     /// Vecchio campo libero dei punti deboli (prima del registro).

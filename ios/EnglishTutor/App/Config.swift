@@ -24,5 +24,5 @@ enum AppConfig {
     }
 
     /// Dopo quanto silenzio il turno è finito (modalità mani libere, in auto).
-    static let endOfTurnSilence: Duration = .milliseconds(1200)
+    static let endOfTurnSilence: Duration = .milliseconds(2500)  // default; il valore in uso è AppSettings.endOfTurnSilence
 }

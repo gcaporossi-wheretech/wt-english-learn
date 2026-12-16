@@ -16,8 +16,9 @@ concurrency:
 
 jobs:
   build:
-    # Intel: i runner macOS arm64 restano in coda per carenza di capacità (14/12/2026).
-    runs-on: macos-26-intel
+    # Apple Silicon: circa tre volte più veloce dell'Intel. Il 14/12/2026 questi runner restavano in
+    # coda; se succede di nuovo, tornare a macos-26-intel.
+    runs-on: macos-26
     timeout-minutes: 30
     defaults:
       run:
@@ -33,11 +34,15 @@ jobs:
           xcodebuild -version
           xcodebuild -showsdks
 
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+          key: pods-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ios/Podfile') }}
+
       - name: Genera il progetto
-        run: |
-          brew install xcodegen
-          xcodegen generate
-          pod install
+        run: bash ci/genera.sh
 
       - name: Compila per iPhone (senza firma)
         run: |

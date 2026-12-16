@@ -2,9 +2,8 @@ name: iOS simulator
 
 # Avvia l'app in un simulatore e cattura le schermate: è l'unica esecuzione possibile senza un Mac.
 # Usa gli argomenti di lancio -uiTest* (ios/ARCHITETTURA.md): dati d'esempio in memoria, nessuna rete.
+# Solo a mano: dura 25 minuti, non serve a ogni modifica.
 on:
-  pull_request:
-    paths: ["ios/**", "schema/taxonomy.json", ".github/workflows/ios-simulator.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -29,11 +28,15 @@ jobs:
           xcrun simctl list runtimes
           xcrun simctl list devices available | grep -i iphone | head -20
 
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+          key: pods-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ios/Podfile') }}
+
       - name: Genera il progetto
-        run: |
-          brew install xcodegen
-          xcodegen generate
-          pod install
+        run: bash ci/genera.sh
 
       - name: Compila per il simulatore
         run: |

@@ -29,7 +29,9 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/wt-english-learn-github-deploy
+          # L'ID dell'account è un secret (non una variabile) così GitHub lo oscura nei log, che sono pubblici.
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/wt-english-learn-github-deploy
+          mask-aws-account-id: true
           # STS regionale non è attivo su eu-west-1 in questo account: il ruolo si assume da us-east-1.
           aws-region: us-east-1
 

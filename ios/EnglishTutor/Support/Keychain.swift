@@ -6,6 +6,15 @@ enum Keychain {
     private static let service = "it.wheretech.englishlearn"
 
     static func get(_ key: String) -> String? {
+        // Prove automatiche nel simulatore: l'app non è firmata e il Keychain rifiuta la scrittura,
+        // quindi il token passato con -uiTestToken si legge direttamente dagli argomenti di lancio.
+        if key == "appToken" {
+            let arguments: [String] = ProcessInfo.processInfo.arguments
+            if let index = arguments.firstIndex(of: "-uiTestToken"), index + 1 < arguments.count,
+               !arguments[index + 1].isEmpty {
+                return arguments[index + 1]
+            }
+        }
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,

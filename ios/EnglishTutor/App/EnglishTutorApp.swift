@@ -7,6 +7,7 @@ struct EnglishTutorApp: App {
 
     init() {
         AppSettings.registerDefaults()
+        UITestOptions.applyToken()
         NotificationRouter.shared.install()
     }
 

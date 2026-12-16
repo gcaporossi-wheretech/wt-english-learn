@@ -36,6 +36,7 @@ struct RootTabView: View {
         .onAppear {
             if notifications.openAssessmentRequested { handleNotificationTap() }
         }
+        .task { await UITestDriver.run(router: router) }
     }
 
     private var coverBinding: Binding<Bool> {

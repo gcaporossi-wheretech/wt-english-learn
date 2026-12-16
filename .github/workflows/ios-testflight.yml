@@ -111,6 +111,15 @@ jobs:
           grep -E "error|\*\* EXPORT|Upload" export.log | sort -u | head -100 || true
           exit ${FAILED:-0}
 
+      # Il repository è pubblico: dai log che finiscono negli artifact si tolgono gli identificativi
+      # della chiave API (non sono segreti, ma non serve pubblicarli).
+      - name: Pulizia dei log
+        if: always()
+        run: |
+          for f in archive.log export.log; do
+            [ -f "$f" ] && sed -i '' -e "s/$ASC_KEY_ID/KEY-ID/g" -e "s/$ASC_ISSUER_ID/ISSUER-ID/g" "$f" || true
+          done
+
       - name: Log completi
         if: always()
         uses: actions/upload-artifact@v4

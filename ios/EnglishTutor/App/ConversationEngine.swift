@@ -122,12 +122,17 @@ final class ConversationEngine {
         state = .starting
         do {
             guard let client = ProxyClient.current else { throw ProxyError.tokenMissing }
-            guard await AudioSessionManager.requestMicrophone() else { throw ProxyError.microphoneDenied }
-            try AudioSessionManager.activate()
-            let token = try await client.speechToken()
-            try recognizer.start(token: token.token, region: token.region)
-            scheduleTokenRefresh(client)
-            startLevelDecay()
+            if UITestOptions.diagnostics {
+                // Solo prove in CI: senza microfono o con l'SDK Azure in errore si prosegue lo stesso.
+                await prepareInputTolerant(client: client)
+            } else {
+                guard await AudioSessionManager.requestMicrophone() else { throw ProxyError.microphoneDenied }
+                try AudioSessionManager.activate()
+                let token = try await client.speechToken()
+                try recognizer.start(token: token.token, region: token.region)
+                scheduleTokenRefresh(client)
+                startLevelDecay()
+            }
 
             self.topic = topic
             exerciseSpec = exercise?.0.spec
@@ -158,7 +163,31 @@ final class ConversationEngine {
         }
     }
 
+    /// Solo con gli argomenti `-uiTestAuto...`: come l'avvio normale, ma ogni passo che fallisce viene
+    /// registrato (`UITEST ...`) e saltato, così la sessione parte e il turno testuale può essere inviato.
+    private func prepareInputTolerant(client: ProxyClient) async {
+        let granted: Bool = await AudioSessionManager.requestMicrophone()
+        UITestOptions.log("microfono permesso=" + (granted ? "si" : "no"))
+        do {
+            try AudioSessionManager.activate()
+            UITestOptions.log("sessione audio attivata")
+        } catch {
+            UITestOptions.log("sessione audio ERRORE: " + String(describing: error))
+        }
+        do {
+            let token: ProxyClient.SpeechToken = try await client.speechToken()
+            UITestOptions.log("token Azure ricevuto, regione=" + token.region)
+            try recognizer.start(token: token.token, region: token.region)
+            UITestOptions.log("riconoscimento Azure avviato")
+        } catch {
+            UITestOptions.log("riconoscimento ERRORE: " + String(describing: error))
+        }
+        scheduleTokenRefresh(client)
+        startLevelDecay()
+    }
+
     private func setError(_ error: ProxyError) {
+        UITestOptions.log("errore mostrato: " + error.localizedDescription)
         errorKind = error.kind
         state = .error(error.localizedDescription)
     }
@@ -315,6 +344,7 @@ final class ConversationEngine {
             guard let self else { return }
             let ms = (ContinuousClock.now - started).components
             latenciesMs.append(Int(ms.seconds * 1000 + ms.attoseconds / 1_000_000_000_000_000))
+            UITestOptions.log("voce partita, latenza=" + String(latenciesMs.last ?? 0) + " ms")
             state = .speaking
         }
         player.onFinished = { [weak self] in

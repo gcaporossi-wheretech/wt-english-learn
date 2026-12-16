@@ -1,6 +1,6 @@
 {
   "formId": "form-03",
-  "version": 1,
+  "version": 2,
   "purpose": "periodic",
   "reading": {
     "sentences": [
@@ -10,7 +10,7 @@
         "targets": [
           "pronunciation_th"
         ],
-        "text": "Neither this method nor that one protects the data throughout the third stage."
+        "text": "Neither this method nor that one protects the data in the third step."
       },
       {
         "id": "form-03-r2",
@@ -18,7 +18,7 @@
         "targets": [
           "pronunciation_vowel_length"
         ],
-        "text": "Each new user will sit in the queue until the team reviews the request and fills in the field."
+        "text": "Each new user will sit in the list until the team reviews the request and fills in the field."
       },
       {
         "id": "form-03-r3",
@@ -27,7 +27,7 @@
           "pronunciation_word_stress",
           "pronunciation_schwa_reduction"
         ],
-        "text": "The authentication of every administrator is an important requirement for the government organisation."
+        "text": "The information about every user is important for the government and for the company."
       },
       {
         "id": "form-03-r4",
@@ -36,7 +36,7 @@
           "pronunciation_h_sound",
           "pronunciation_inflection_endings"
         ],
-        "text": "He helped us check whether the tokens that were issued had expired."
+        "text": "He helped us check whether the old passwords had been removed."
       },
       {
         "id": "form-03-r5",
@@ -45,7 +45,7 @@
           "pronunciation_final_consonants",
           "pronunciation_consonant_clusters"
         ],
-        "text": "Strong passwords and strict scopes stop most attacks on the web portal and its servers."
+        "text": "Strong passwords stop most attacks on the web site and its servers."
       },
       {
         "id": "form-03-r6",
@@ -54,7 +54,7 @@
           "prosody_intonation_contour",
           "prosody_sentence_stress"
         ],
-        "text": "Do you want single sign-on for the staff, the partners, or both?"
+        "text": "Do you want one login for the staff, the partners, or both?"
       }
     ],
     "paragraph": {
@@ -65,7 +65,7 @@
         "prosody_pausing_chunking",
         "pronunciation_schwa_reduction"
       ],
-      "text": "Single sign-on lets people use one identity to access many applications. Instead of creating a separate password for each system, users authenticate once with the company directory, and the applications trust that identity. For an organisation, this means fewer forgotten passwords, faster onboarding and a single place to remove access when someone leaves. The main risk is that the identity provider becomes a critical dependency, so it must be highly available and well monitored. We also recommend enabling multi-factor authentication for all administrators."
+      "text": "With single sign-on, people use one login to open many applications. Instead of a different password for each system, users sign in once, and all the applications trust that login. For a company, this means fewer lost passwords, a faster start for new people, and one place to remove access when someone leaves. The main risk is that everything depends on the login system, so it must always work and be checked every day. We also recommend a second step, like a code on the phone, for all administrators."
     }
   },
   "speaking": {
@@ -73,9 +73,14 @@
       {
         "id": "form-03-s1",
         "type": "self_introduction",
-        "prompt": "You are the first speaker on a panel. Introduce yourself and your company in about a minute, as the moderator asked.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "You are the first speaker in a panel. Introduce yourself and your company in about one minute.",
+        "outline": [
+          "your name and your job",
+          "what your company does",
+          "what you will talk about today"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -86,9 +91,14 @@
       {
         "id": "form-03-s2",
         "type": "explain_to_non_technical",
-        "prompt": "Explain to a chief financial officer what single sign-on is and why a company should care about it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Explain to a finance manager what single sign-on is, and why it is useful for a company.",
+        "outline": [
+          "what it is: one login for many applications",
+          "why it is good for the users",
+          "why it is good for the company"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -99,9 +109,14 @@
       {
         "id": "form-03-s3",
         "type": "defend_opinion",
-        "prompt": "Should a company standardise on a single cloud provider? Give your opinion and defend it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Should a company use only one cloud provider? Give your opinion.",
+        "outline": [
+          "your opinion",
+          "one or two reasons",
+          "an example from your work"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -113,9 +128,14 @@
       {
         "id": "form-03-s4",
         "type": "difficult_question_in_demo",
-        "prompt": "In a demo, a client says: \"Our data is very sensitive. How can I be sure it will be safe with you?\" Answer as you would in the demo.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "In a demo, a client says: \"Our data is very private. How can I be sure it is safe with you?\" Answer the client.",
+        "outline": [
+          "say that you understand the worry",
+          "explain how you protect the data",
+          "offer a document or a meeting with your security team"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -131,218 +151,219 @@
       {
         "id": "form-03-l1",
         "kind": "voicemail",
-        "targetLevel": "B1",
+        "targetLevel": "A2",
         "voice": "en-US-DavisNeural",
         "accent": "en-US",
-        "speed": "normal",
-        "text": "Hi, this is Lisa from the city's planning department. I'm calling about the web map you built for us. We've had a look at it this morning and we really like it. There are just two small changes. First, can you make the title bigger? People using the tablets in the field can't read it easily. And second, we'd like the parks to be green instead of blue, because blue looks like water. If you could do it by next Wednesday, that would be great. We have a presentation on Thursday. Thanks, bye.",
+        "speed": "slow",
+        "text": "Hi, this is Mark from Green Valley School. You called about the meeting for parents. The meeting is on Tuesday the third, at seven in the evening. It is in the big hall, not in the classroom. There is a map on our web site. You do not need to book. But if you want to speak to the teacher, please send an email before Monday. Thank you. Bye.",
         "questions": [
           {
             "id": "form-03-l1q1",
-            "text": "What do they think of the web map?",
+            "text": "Where is the meeting?",
             "options": [
               {
                 "key": "A",
-                "text": "They like it."
+                "text": "In the classroom."
               },
               {
                 "key": "B",
-                "text": "It is too slow."
+                "text": "In the big hall."
               },
               {
                 "key": "C",
-                "text": "It has many errors."
-              }
-            ],
-            "answer": "A"
-          },
-          {
-            "id": "form-03-l1q2",
-            "text": "Why do they want a bigger title?",
-            "options": [
-              {
-                "key": "A",
-                "text": "The title is wrong."
-              },
-              {
-                "key": "B",
-                "text": "People cannot read it easily on tablets."
-              },
-              {
-                "key": "C",
-                "text": "The printer cuts it off."
+                "text": "In the library."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-03-l1q3",
-            "text": "Why do they want the parks to be green?",
+            "id": "form-03-l1q2",
+            "text": "What time is the meeting?",
             "options": [
               {
                 "key": "A",
-                "text": "It is the city's colour."
+                "text": "Six in the evening."
               },
               {
                 "key": "B",
-                "text": "Green is cheaper to print."
+                "text": "Seven in the morning."
               },
               {
                 "key": "C",
-                "text": "Blue looks like water."
+                "text": "Seven in the evening."
               }
             ],
             "answer": "C"
+          },
+          {
+            "id": "form-03-l1q3",
+            "text": "What must you do to speak to the teacher?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Send an email before Monday."
+              },
+              {
+                "key": "B",
+                "text": "Book on the web site."
+              },
+              {
+                "key": "C",
+                "text": "Come early."
+              }
+            ],
+            "answer": "A"
           }
         ],
         "open": {
           "id": "form-03-l1o",
-          "text": "What two changes does Lisa want, and by when?",
+          "text": "Say where and when the meeting is, and what you must do to speak to the teacher.",
           "criteria": [
-            "A bigger title, because it is hard to read on tablets",
-            "Parks in green instead of blue, because blue looks like water",
-            "By next Wednesday, before the Thursday presentation"
+            "Tuesday the third, at seven in the evening, in the big hall",
+            "No need to book",
+            "To speak to the teacher, send an email before Monday"
           ]
         }
       },
       {
         "id": "form-03-l2",
         "kind": "meeting_excerpt",
-        "targetLevel": "B2",
+        "targetLevel": "B1",
         "voice": "en-GB-SoniaNeural",
         "accent": "en-GB",
-        "speed": "normal",
-        "text": "Let's talk about the hiring plan. We've got budget for three developers this year, and I think we should hire two experienced people rather than three juniors. I know that's more expensive per head, but our bottleneck right now is code review, not typing speed. If we add three juniors, the seniors will spend all their time reviewing and nothing will move faster. Jo's point is that we'd get more capacity and could train people in our way of working. That's true, but it only pays off after about a year, and we don't have a year before the product launch.",
+        "speed": "slow",
+        "text": "Let's talk about passwords. At the moment, everyone has a different password for each system, and people forget them every week. The support team gets about twenty calls a week about this. We have two options. We can buy a tool that gives one login for all systems. That costs money, but it saves time. Or we can ask people to use a password manager. This is cheaper, but some people will not use it. I prefer the first option. Before we decide, I would like to talk to the finance team about the cost.",
         "questions": [
           {
             "id": "form-03-l2q1",
-            "text": "How many developers can they hire this year?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "Five."
+                "text": "People forget their passwords."
               },
               {
                 "key": "B",
-                "text": "Three."
+                "text": "The passwords are too simple."
               },
               {
                 "key": "C",
-                "text": "Two."
+                "text": "The systems are slow."
               }
             ],
-            "answer": "B"
+            "answer": "A"
           },
           {
             "id": "form-03-l2q2",
-            "text": "What is the real bottleneck?",
+            "text": "How many calls does the support team get a week?",
             "options": [
               {
                 "key": "A",
-                "text": "Typing speed."
+                "text": "About two."
               },
               {
                 "key": "B",
-                "text": "Testing."
+                "text": "About ten."
               },
               {
                 "key": "C",
-                "text": "Code review."
+                "text": "About twenty."
               }
             ],
             "answer": "C"
           },
           {
             "id": "form-03-l2q3",
-            "text": "Why does the speaker reject Jo's suggestion?",
+            "text": "What does the speaker prefer?",
             "options": [
               {
                 "key": "A",
-                "text": "It would pay off only after about a year, which is too late for the launch."
+                "text": "A password manager."
               },
               {
                 "key": "B",
-                "text": "It is too expensive."
+                "text": "A tool with one login for all systems."
               },
               {
                 "key": "C",
-                "text": "Junior developers are not available."
+                "text": "To do nothing."
               }
             ],
-            "answer": "A"
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-03-l2o",
-          "text": "What does the speaker propose, and what is Jo's argument?",
+          "text": "What are the two options, and what will the speaker do before deciding?",
           "criteria": [
-            "Hire two experienced developers instead of three juniors",
-            "Jo: more capacity, and juniors can be trained in the company's way of working"
+            "Option one: a tool with one login for all systems, costs money but saves time",
+            "Option two: a password manager, cheaper but some will not use it",
+            "Talk to the finance team about the cost"
           ]
         }
       },
       {
         "id": "form-03-l3",
         "kind": "conference_question",
-        "targetLevel": "B2",
+        "targetLevel": "B1+",
         "voice": "en-CA-ClaraNeural",
         "accent": "en-CA",
-        "speed": "normal",
-        "text": "Hi, thanks for the talk. I work for a provincial park service in Canada, and we're using drones to map forest areas. We collect about two hundred gigabytes per flight, and then we spend days processing the images on a single workstation. I was wondering whether you would process in the cloud instead, even though our connection in the field is quite poor, or whether it's better to upgrade the local hardware. Also, are there any privacy issues we should worry about with drones, even in remote areas?",
+        "speed": "slow",
+        "text": "Thanks for the talk. I work for a company that makes software for farms. Our customers want to see their fields on a map, and also the weather for each field. We have a lot of data, and every day it grows. My question is about the cost. Is it cheaper to keep all the data in the cloud, or to keep only the last year there and the old data somewhere else? And how fast can we get the old data if a customer asks for it?",
         "questions": [
           {
             "id": "form-03-l3q1",
-            "text": "What does the park service use drones for?",
+            "text": "What does the speaker's company make?",
             "options": [
               {
                 "key": "A",
-                "text": "Counting animals."
+                "text": "Software for banks."
               },
               {
                 "key": "B",
-                "text": "Fighting fires."
+                "text": "Software for farms."
               },
               {
                 "key": "C",
-                "text": "Mapping forest areas."
-              }
-            ],
-            "answer": "C"
-          },
-          {
-            "id": "form-03-l3q2",
-            "text": "How much data do they collect per flight?",
-            "options": [
-              {
-                "key": "A",
-                "text": "About twenty gigabytes."
-              },
-              {
-                "key": "B",
-                "text": "About two hundred gigabytes."
-              },
-              {
-                "key": "C",
-                "text": "About two terabytes."
+                "text": "Maps for tourists."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-03-l3q3",
-            "text": "What is the main problem the speaker describes?",
+            "id": "form-03-l3q2",
+            "text": "What do the customers want to see?",
             "options": [
               {
                 "key": "A",
-                "text": "Processing takes days on one workstation and the field connection is poor."
+                "text": "Prices."
               },
               {
                 "key": "B",
-                "text": "The drones crash often."
+                "text": "Photos of animals."
               },
               {
                 "key": "C",
-                "text": "The park service has no budget."
+                "text": "Their fields and the weather."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-03-l3q3",
+            "text": "What is the speaker asking about?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The cost of keeping all the data in the cloud."
+              },
+              {
+                "key": "B",
+                "text": "How to find new customers."
+              },
+              {
+                "key": "C",
+                "text": "How to draw a map."
               }
             ],
             "answer": "A"
@@ -350,162 +371,165 @@
         ],
         "open": {
           "id": "form-03-l3o",
-          "text": "What two questions does the speaker ask?",
+          "text": "What does the speaker's company do, and what are her two questions?",
           "criteria": [
-            "Cloud processing or upgrading local hardware, given the poor connection",
-            "Whether there are privacy issues with drones in remote areas"
+            "The company makes software for farms; the data grows every day",
+            "Is it cheaper to keep all the data in the cloud, or only the last year?",
+            "How fast can they get the old data?"
           ]
         }
       },
       {
         "id": "form-03-l4",
         "kind": "partner_call",
-        "targetLevel": "B2+",
+        "targetLevel": "B2",
         "voice": "en-GB-LibbyNeural",
         "accent": "en-GB",
-        "speed": "fast",
-        "text": "Hi, thanks for taking my call. I'll be quick. We've been thinking about how to handle the Italian market, and honestly we'd like to work with you rather than set up our own office. The idea is simple: you'd resell our analytics module to your customers, handle first-line support, and we'd provide second-line support and training. We would give you thirty percent margin on every licence. What worries me is whether your sales team is ready to sell something new, because we've seen distributors take on too many products and sell none of them well. So before we draft an agreement, I'd like to run a workshop with your sales people, maybe in the second week of October, to see if there's real appetite.",
+        "speed": "normal",
+        "text": "Thank you for the offer. I will explain what worries us. Your support is available from nine to five, but our field teams start at six in the morning, and they are the people who have problems with the app. If something goes wrong at seven, they wait two hours. That is a real cost for us. We would like support from six to six, at least by email, with an answer within one hour. I know that this costs more, so I am ready to pay something extra. But it must be a fixed amount. If you can send a new offer by Friday, we can sign next month. If not, we will have to look at a company that offers early support.",
         "questions": [
           {
             "id": "form-03-l4q1",
-            "text": "What does the caller propose?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "To open an office in Italy."
+                "text": "The support hours start too late for the field teams."
               },
               {
                 "key": "B",
-                "text": "To buy the listener's company."
+                "text": "The app is too slow."
               },
               {
                 "key": "C",
-                "text": "That the listener resells their module and handles first-line support."
-              }
-            ],
-            "answer": "C"
-          },
-          {
-            "id": "form-03-l4q2",
-            "text": "What margin does she offer?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Thirty percent."
-              },
-              {
-                "key": "B",
-                "text": "Thirteen percent."
-              },
-              {
-                "key": "C",
-                "text": "Forty percent."
+                "text": "The price is too high."
               }
             ],
             "answer": "A"
           },
           {
-            "id": "form-03-l4q3",
-            "text": "Why does she want a workshop?",
+            "id": "form-03-l4q2",
+            "text": "What does the caller want?",
             "options": [
               {
                 "key": "A",
-                "text": "To sign the agreement."
+                "text": "Support only by phone."
               },
               {
                 "key": "B",
-                "text": "To check whether the sales team has real appetite for the product."
+                "text": "Support from six to six with an answer within an hour."
               },
               {
                 "key": "C",
-                "text": "To train the support team."
+                "text": "A cheaper offer."
               }
             ],
             "answer": "B"
+          },
+          {
+            "id": "form-03-l4q3",
+            "text": "What will happen if there is no new offer by Friday?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They will sign anyway."
+              },
+              {
+                "key": "B",
+                "text": "They will wait one more month."
+              },
+              {
+                "key": "C",
+                "text": "They will look at another company."
+              }
+            ],
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-03-l4o",
-          "text": "What is the caller's concern about distributors, and what does she propose to do about it?",
+          "text": "What does the caller offer to do, and what condition does she give?",
           "criteria": [
-            "Distributors take on too many products and sell none of them well",
-            "A workshop with the sales people, around the second week of October, before drafting an agreement"
+            "She is ready to pay something extra",
+            "But it must be a fixed amount",
+            "If the supplier sends a new offer by Friday, they can sign next month"
           ]
         }
       },
       {
         "id": "form-03-l5",
         "kind": "briefing",
-        "targetLevel": "C1",
+        "targetLevel": "B2+",
         "voice": "en-US-GuyNeural",
         "accent": "en-US",
         "speed": "normal",
-        "text": "A quick word on what the numbers actually say. Revenue is up eight percent year on year, which looks healthy until you notice that almost all of it comes from renewals; new customer acquisition is flat for the third quarter in a row. That's a problem because renewals will eventually plateau. When we dig into why, it's not the product, as customers who see a demo convert at nearly forty percent. The issue is that we simply don't get enough demos: our pipeline has dried up since we reduced conference attendance. So my recommendation is to reverse that decision, even though it costs money, and measure the result over two quarters before drawing conclusions.",
+        "text": "I want to share three things about the pilot in the city of Linden. First, the results are good. Inspectors now finish a visit in forty minutes, not an hour, because they do not need to write reports at the office. Second, there are some complaints. The app is slow in the basement of big buildings, where there is little signal, and three inspectors went back to paper there. We are working on a version that saves the data first and sends it later. Third, the city wants to start with all sixty inspectors in September, but I think this is too early. I suggest starting with twenty and adding the others after the new version is ready.",
         "questions": [
           {
             "id": "form-03-l5q1",
-            "text": "By how much is revenue up?",
+            "text": "How long does a visit take now?",
             "options": [
               {
                 "key": "A",
-                "text": "Forty percent."
+                "text": "Forty minutes."
               },
               {
                 "key": "B",
-                "text": "Eighteen percent."
+                "text": "One hour."
               },
               {
                 "key": "C",
-                "text": "Eight percent."
+                "text": "Twenty minutes."
               }
             ],
-            "answer": "C"
+            "answer": "A"
           },
           {
             "id": "form-03-l5q2",
-            "text": "What has been flat for three quarters?",
+            "text": "Why are there complaints?",
             "options": [
               {
                 "key": "A",
-                "text": "Renewals."
+                "text": "The app is too expensive."
               },
               {
                 "key": "B",
-                "text": "New customer acquisition."
+                "text": "The app is slow where there is little signal."
               },
               {
                 "key": "C",
-                "text": "Prices."
+                "text": "The inspectors do not like reports."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-03-l5q3",
-            "text": "What does the speaker identify as the cause?",
+            "text": "What does the speaker suggest?",
             "options": [
               {
                 "key": "A",
-                "text": "Too few demos since the company attended fewer conferences."
+                "text": "Start with all sixty inspectors."
               },
               {
                 "key": "B",
-                "text": "A weak product."
+                "text": "Go back to paper."
               },
               {
                 "key": "C",
-                "text": "High prices."
+                "text": "Start with twenty inspectors."
               }
             ],
-            "answer": "A"
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-03-l5o",
-          "text": "What does the speaker recommend, and how will the result be judged?",
+          "text": "Why does the speaker think that September is too early for all inspectors?",
           "criteria": [
-            "Reverse the decision and attend conferences again, despite the cost",
-            "Measure the result over two quarters before drawing conclusions"
+            "The app is slow in basements, and three inspectors went back to paper",
+            "A new version that saves the data first is not ready yet",
+            "Better to start with twenty and add the others later"
           ]
         }
       }

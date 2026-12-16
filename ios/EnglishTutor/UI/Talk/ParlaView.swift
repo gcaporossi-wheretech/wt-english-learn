@@ -83,12 +83,18 @@ struct ParlaView: View {
         }
     }
 
+    /// C'è almeno un test completato con una versione di rubrica precedente.
+    private var hasOutdatedTest: Bool {
+        results.contains(where: { $0.isCompleted && !AssessmentAnalytics.isCurrent($0) })
+    }
+
     private func reminderState() -> ReminderState {
         _ = snoozeTick
         if let running = results.first(where: { $0.status == "inProgress" }) {
             return .resume(section: min(max(running.nextSection, 1), 4), stale: running.isStale())
         }
-        let completed: [AssessmentResult] = results.filter { $0.isCompleted }
+        // I test fatti con una versione di rubrica precedente non valgono come baseline: si ripropone il test iniziale.
+        let completed: [AssessmentResult] = results.filter { $0.isCompleted && AssessmentAnalytics.isCurrent($0) }
         if completed.isEmpty { return .neverTaken }
         if let snooze = AppSettings.reminderSnoozedUntil, snooze > Date() { return .none }
         if let days = ReminderService.shared.daysUntilNextTest(), days <= 0 {
@@ -111,8 +117,10 @@ struct ParlaView: View {
             ) { router.openAssessment(restart: stale) }
         case .neverTaken:
             reminderBox(
-                title: "Non hai ancora fatto il test di livello",
-                text: "Serve a tarare il tutor sul tuo livello.",
+                title: hasOutdatedTest ? "Rifai il test di livello" : "Non hai ancora fatto il test di livello",
+                text: hasOutdatedTest
+                    ? "Il test è stato reso più facile da seguire: il risultato precedente non è confrontabile, ma resta salvato."
+                    : "Serve a tarare il tutor sul tuo livello.",
                 primary: "Inizia il test",
                 showLater: false
             ) { router.openAssessment() }

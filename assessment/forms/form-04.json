@@ -1,6 +1,6 @@
 {
   "formId": "form-04",
-  "version": 1,
+  "version": 2,
   "purpose": "periodic",
   "reading": {
     "sentences": [
@@ -10,7 +10,7 @@
         "targets": [
           "pronunciation_th"
         ],
-        "text": "The thirty-three tests showed that the other thresholds were neither too high nor too low."
+        "text": "The thirty-three tests showed that the other limits were neither too high nor too low."
       },
       {
         "id": "form-04-r2",
@@ -27,7 +27,7 @@
           "pronunciation_word_stress",
           "pronunciation_schwa_reduction"
         ],
-        "text": "The geographic coordinates and the administrative boundaries are essential for any reliable analysis."
+        "text": "The address information and the city names are important for every customer."
       },
       {
         "id": "form-04-r4",
@@ -36,7 +36,7 @@
           "pronunciation_h_sound",
           "pronunciation_inflection_endings"
         ],
-        "text": "Hundreds of homes had been geocoded wrongly, but he helped fix them, and the whole file was reloaded."
+        "text": "Hundreds of homes had been placed wrongly, but he helped fix them, and the whole file was loaded again."
       },
       {
         "id": "form-04-r5",
@@ -45,7 +45,7 @@
           "pronunciation_final_consonants",
           "pronunciation_consonant_clusters"
         ],
-        "text": "The script checks each street name against the official list and flags the specific errors."
+        "text": "The script checks each street name and lists the first six mistakes."
       },
       {
         "id": "form-04-r6",
@@ -65,7 +65,7 @@
         "prosody_pausing_chunking",
         "pronunciation_schwa_reduction"
       ],
-      "text": "Geocoding converts a postal address into coordinates on the map. The quality of the result depends on the reference data, on how the address is written, and on the matching rules. A match score tells us how confident the geocoder is: we accept results above ninety, we review those between seventy and ninety, and we reject the rest. Common problems are abbreviations, missing house numbers and new streets that are not yet in the reference data. We track the match rate every month and report it to the customer."
+      "text": "Geocoding changes an address into a point on the map. The result depends on the reference data, on how the address is written, and on the rules. A match score tells us how sure the system is: we accept results above ninety, we check those between seventy and ninety, and we reject the others. Common problems are short names, missing house numbers, and new streets that are not in the data yet. We check the match rate every month and send it to the customer."
     }
   },
   "speaking": {
@@ -73,9 +73,14 @@
       {
         "id": "form-04-s1",
         "type": "self_introduction",
-        "prompt": "Introduce yourself to a new colleague from another country who joins a project: your role, your background, and what you are working on.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "A new colleague from another country joins your project. Introduce yourself.",
+        "outline": [
+          "your job",
+          "your experience",
+          "what you are working on now"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -86,9 +91,14 @@
       {
         "id": "form-04-s2",
         "type": "explain_to_non_technical",
-        "prompt": "Explain to a non-technical manager why the quality of address data matters for a service that sends technicians to customers.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Explain to a manager why good address data is important for a service that sends technicians to customers.",
+        "outline": [
+          "what happens when an address is wrong",
+          "what it costs the company",
+          "what you do to keep the data good"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -99,9 +109,14 @@
       {
         "id": "form-04-s3",
         "type": "defend_opinion",
-        "prompt": "Should public geographic data be free for everyone? Give your opinion and defend it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Should public map data be free for everyone? Give your opinion.",
+        "outline": [
+          "your opinion",
+          "one or two reasons",
+          "an example"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -113,9 +128,14 @@
       {
         "id": "form-04-s4",
         "type": "difficult_question_in_demo",
-        "prompt": "A customer says during a demo: \"The result on the map is wrong for my address. Is this a bug?\" Answer as you would in the demo.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "A customer says in a demo: \"The map shows the wrong place for my address. Is this a bug?\" Answer the customer.",
+        "outline": [
+          "thank the customer and say you will check",
+          "explain why this can happen",
+          "say what you do to fix it"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -131,371 +151,373 @@
       {
         "id": "form-04-l1",
         "kind": "voicemail",
-        "targetLevel": "B1",
+        "targetLevel": "A2",
         "voice": "en-US-JennyNeural",
         "accent": "en-US",
-        "speed": "normal",
-        "text": "Hello, it's Marta from the warehouse team. I'm calling about the delivery app you installed last week. Drivers say that the map doesn't show the new industrial area, so they can't find the customers there. Could you check if the data is up to date? Also, one of the drivers lost his tablet, so we need a new one and a new login. It's a bit urgent because we have forty deliveries in that area tomorrow morning. You can call me on my mobile any time before six. Thanks a lot.",
+        "speed": "slow",
+        "text": "Hello, this is Paula from Blue Sky Travel. I am calling about your trip to Berlin. The plane leaves at eight in the morning, not at ten. Please be at the airport at six. Your hotel is near the station. It is called Hotel Central. The taxi from the airport costs about thirty euros. I am sending the new tickets by email today. Please check them, and call me if there is a problem. Thank you.",
         "questions": [
           {
             "id": "form-04-l1q1",
-            "text": "What problem do the drivers have?",
+            "text": "What time does the plane leave?",
             "options": [
               {
                 "key": "A",
-                "text": "The map does not show the new industrial area."
+                "text": "At ten in the morning."
               },
               {
                 "key": "B",
-                "text": "The app keeps crashing."
+                "text": "At six in the morning."
               },
               {
                 "key": "C",
-                "text": "The login does not work."
+                "text": "At eight in the morning."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-04-l1q2",
+            "text": "Where is the hotel?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Near the station."
+              },
+              {
+                "key": "B",
+                "text": "Near the airport."
+              },
+              {
+                "key": "C",
+                "text": "In the city centre."
               }
             ],
             "answer": "A"
           },
           {
-            "id": "form-04-l1q2",
-            "text": "How many deliveries are planned for tomorrow morning in that area?",
+            "id": "form-04-l1q3",
+            "text": "What should you do with the new tickets?",
             "options": [
               {
                 "key": "A",
-                "text": "Fourteen."
+                "text": "Print them at once."
               },
               {
                 "key": "B",
-                "text": "Forty."
+                "text": "Check them, and call if there is a problem."
               },
               {
                 "key": "C",
-                "text": "Four hundred."
+                "text": "Send them back."
               }
             ],
             "answer": "B"
-          },
-          {
-            "id": "form-04-l1q3",
-            "text": "What else does Marta need?",
-            "options": [
-              {
-                "key": "A",
-                "text": "A bigger map."
-              },
-              {
-                "key": "B",
-                "text": "A training session."
-              },
-              {
-                "key": "C",
-                "text": "A replacement tablet and a new login."
-              }
-            ],
-            "answer": "C"
           }
         ],
         "open": {
           "id": "form-04-l1o",
-          "text": "Summarise the two problems and explain why it is urgent.",
+          "text": "Say what has changed, and what Paula asks you to do.",
           "criteria": [
-            "The map misses the new industrial area",
-            "A driver lost a tablet, so a new device and login are needed",
-            "Forty deliveries in that area tomorrow morning"
+            "The plane leaves at eight, not at ten",
+            "Be at the airport at six",
+            "Check the new tickets and call if there is a problem"
           ]
         }
       },
       {
         "id": "form-04-l2",
         "kind": "meeting_excerpt",
-        "targetLevel": "B2",
+        "targetLevel": "B1",
         "voice": "en-GB-LibbyNeural",
         "accent": "en-GB",
-        "speed": "normal",
-        "text": "Okay, on the data quality issue: we found that about twelve percent of the addresses in the customer file don't geocode properly. Most of them are in small villages where the street names are in the local dialect or spelled differently. We could buy a better reference dataset, but that costs around fifteen thousand a year, and I'm not convinced it would solve the problem. A cheaper approach is to ask the customer to correct the worst addresses by hand, using a simple web form that we provide. The risk is that they'll say it's our job. So I'd start by showing them the list and the cost of the alternative, then let them decide.",
+        "speed": "slow",
+        "text": "Let's look at the customer survey. We asked two hundred customers, and about half answered. The good news is that most people like the new map. They say it is easy to use. The bad news is that many people say the search is not good. They cannot find small streets. Tom thinks we should fix the search first. I agree, but I also think we should tell the customers that we know about the problem. So my suggestion is this: we write a short message this week, and we put the search fix in the next release.",
         "questions": [
           {
             "id": "form-04-l2q1",
-            "text": "What percentage of the addresses fail to geocode?",
+            "text": "How many customers answered?",
             "options": [
               {
                 "key": "A",
-                "text": "About two percent."
+                "text": "About half."
               },
               {
                 "key": "B",
-                "text": "About twelve percent."
+                "text": "All of them."
               },
               {
                 "key": "C",
-                "text": "About fifty percent."
-              }
-            ],
-            "answer": "B"
-          },
-          {
-            "id": "form-04-l2q2",
-            "text": "Why do so many fail?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Many are in small villages with local spellings."
-              },
-              {
-                "key": "B",
-                "text": "The file is corrupt."
-              },
-              {
-                "key": "C",
-                "text": "The software is out of date."
+                "text": "Only ten."
               }
             ],
             "answer": "A"
           },
           {
-            "id": "form-04-l2q3",
-            "text": "What does the speaker plan to do first?",
+            "id": "form-04-l2q2",
+            "text": "What do most people like?",
             "options": [
               {
                 "key": "A",
-                "text": "Correct the addresses themselves."
+                "text": "The price."
               },
               {
                 "key": "B",
-                "text": "Buy the dataset."
+                "text": "The search."
               },
               {
                 "key": "C",
-                "text": "Show the customer the list and the cost of the alternative."
+                "text": "The new map."
               }
             ],
             "answer": "C"
+          },
+          {
+            "id": "form-04-l2q3",
+            "text": "What does the speaker suggest?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To change the map."
+              },
+              {
+                "key": "B",
+                "text": "To write a message this week and fix the search in the next release."
+              },
+              {
+                "key": "C",
+                "text": "To ask the customers again."
+              }
+            ],
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-04-l2o",
-          "text": "What are the two ways of improving the data, and what is the risk of the cheaper one?",
+          "text": "What is the bad news, and what does the speaker want to do?",
           "criteria": [
-            "Buy a better reference dataset, about fifteen thousand a year, with doubtful results",
-            "Ask the customer to correct the worst addresses with a web form",
-            "Risk: the customer may say it is the supplier's job"
+            "Many people say the search is not good, they cannot find small streets",
+            "Write a short message to the customers this week",
+            "Put the search fix in the next release"
           ]
         }
       },
       {
         "id": "form-04-l3",
         "kind": "conference_question",
-        "targetLevel": "B2",
+        "targetLevel": "B1+",
         "voice": "en-AU-WilliamNeural",
         "accent": "en-AU",
-        "speed": "normal",
-        "text": "Good afternoon. I'm from a mining company in Western Australia. We use GIS to track equipment across several sites, and one of our problems is that the positions come from different systems, with different coordinate systems and different update rates. Some update every second, some every minute. It means that when we put everything on one map, vehicles seem to jump around. Is the best practice to standardise at the source, or to fix everything in the middle, at the integration layer? And how do you decide what update rate is good enough for a safety application?",
+        "speed": "slow",
+        "text": "Hi, thanks for the talk. I work for a company that sends technicians to people's homes. We have a problem with addresses. Some customers write the address in a different way, and the system cannot find it, so the technician goes to the wrong place. This happens in about one case out of twenty. Should we ask the customer to choose the address from a list when they book? Or is it better to check all the addresses ourselves every night? We do not have many people, so we need something simple.",
         "questions": [
           {
             "id": "form-04-l3q1",
-            "text": "What industry is the speaker in?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "Shipping."
+                "text": "Technicians are late."
               },
               {
                 "key": "B",
-                "text": "Mining."
+                "text": "Customers do not pay."
               },
               {
                 "key": "C",
-                "text": "Farming."
+                "text": "The system cannot find some addresses."
               }
             ],
-            "answer": "B"
+            "answer": "C"
           },
           {
             "id": "form-04-l3q2",
-            "text": "Why do the vehicles seem to jump around?",
+            "text": "How often does it happen?",
             "options": [
               {
                 "key": "A",
-                "text": "The positions have different coordinate systems and update rates."
+                "text": "About one case out of twenty."
               },
               {
                 "key": "B",
-                "text": "The GPS signal is poor."
+                "text": "About one case out of two."
               },
               {
                 "key": "C",
-                "text": "The software has bugs."
+                "text": "About one case out of two hundred."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-04-l3q3",
-            "text": "What does the speaker ask about safety applications?",
+            "text": "What does the speaker ask?",
             "options": [
               {
                 "key": "A",
-                "text": "How to train drivers."
+                "text": "Whether to hire more people."
               },
               {
                 "key": "B",
-                "text": "Which vendor is the safest."
+                "text": "Whether customers should choose the address from a list, or the company should check every night."
               },
               {
                 "key": "C",
-                "text": "What update rate is good enough."
+                "text": "Whether to buy a new system."
               }
             ],
-            "answer": "C"
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-04-l3o",
-          "text": "Why do vehicles seem to jump around on the map, and what choice is the speaker asking about?",
+          "text": "What is the problem, and which two solutions does the speaker ask about?",
           "criteria": [
-            "Positions come from different systems with different coordinate systems and update rates, from one second to one minute",
-            "Standardise at the source or fix it in the integration layer"
+            "The system cannot find some addresses, so the technician goes to the wrong place, about one in twenty",
+            "Customer chooses the address from a list when booking",
+            "Or the company checks all addresses every night"
           ]
         }
       },
       {
         "id": "form-04-l4",
         "kind": "partner_call",
-        "targetLevel": "B2+",
+        "targetLevel": "B2",
         "voice": "en-GB-RyanNeural",
         "accent": "en-GB",
-        "speed": "fast",
-        "text": "Listen, I'll level with you. When we signed with you last year, we were promised a response within four hours on critical issues. Over the last quarter, the average has been closer to eleven, and twice we waited more than a day. I understand your team has been under pressure, and I don't want to turn this into a fight. But my CEO is asking questions, and I need to give him something. What I'd like is a short written plan, by Friday, explaining how you'll bring the response time back to four hours, and a credit on the next invoice for the periods when you missed the target. If we have that, I'm happy to continue. If not, I'll have to look at the alternatives.",
+        "speed": "normal",
+        "text": "Thanks for meeting me. I would like to explain what we need. Our customers want to see their orders on a map, and we promised this to them for September. Your team said it would be ready in October. That is a problem, because if we are late, two big customers can cancel. I understand that October was your first plan. Is it possible to give us a first version in September, even if it is not perfect? We can accept some missing functions. If you can promise this by next Wednesday, we will keep the project with you. If not, we will ask another company to help us.",
         "questions": [
           {
             "id": "form-04-l4q1",
-            "text": "What was promised when they signed?",
+            "text": "Why is October a problem?",
             "options": [
               {
                 "key": "A",
-                "text": "Weekly reports."
+                "text": "The price is too high."
               },
               {
                 "key": "B",
-                "text": "A response within eleven hours."
+                "text": "The caller was ill."
               },
               {
                 "key": "C",
-                "text": "A response within four hours on critical issues."
+                "text": "Two big customers can cancel if they are late."
               }
             ],
             "answer": "C"
           },
           {
             "id": "form-04-l4q2",
-            "text": "What has the average response time been recently?",
+            "text": "What does the caller accept?",
             "options": [
               {
                 "key": "A",
-                "text": "About four hours."
+                "text": "A first version in September with some missing functions."
               },
               {
                 "key": "B",
-                "text": "About eleven hours."
+                "text": "A new price."
               },
               {
                 "key": "C",
-                "text": "About one day."
+                "text": "A second meeting."
               }
             ],
-            "answer": "B"
+            "answer": "A"
           },
           {
             "id": "form-04-l4q3",
-            "text": "What does the caller ask for?",
+            "text": "What happens if there is no promise by Wednesday?",
             "options": [
               {
                 "key": "A",
-                "text": "A meeting with his CEO."
+                "text": "The caller will wait."
               },
               {
                 "key": "B",
-                "text": "A refund of the whole contract."
+                "text": "The caller will ask another company to help."
               },
               {
                 "key": "C",
-                "text": "A written plan by Friday and a credit on the next invoice."
+                "text": "The project will start in October."
               }
             ],
-            "answer": "C"
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-04-l4o",
-          "text": "How does the caller describe his own attitude, and what will he do if he does not get what he asks for?",
+          "text": "What does the caller ask for, and what is the condition?",
           "criteria": [
-            "He understands the team is under pressure and does not want a fight",
-            "He will look at the alternatives"
+            "A first version in September, even if not perfect",
+            "A promise by next Wednesday",
+            "Otherwise they will ask another company"
           ]
         }
       },
       {
         "id": "form-04-l5",
         "kind": "briefing",
-        "targetLevel": "C1",
+        "targetLevel": "B2+",
         "voice": "en-US-AriaNeural",
         "accent": "en-US",
         "speed": "normal",
-        "text": "Let me explain why the migration is taking longer than we told you. In the beginning we assumed that the data was consistent, because the customer told us it was. When we started loading it, we found around thirty thousand duplicated parcels, and about a fifth of the records with no owner. We could have loaded the data anyway and cleaned it later, but that would have meant carrying the problems into the new system, which, in my experience, nobody ever really fixes afterwards. So we decided to stop and clean first. It's costing us three weeks, but the alternative would have cost us credibility, and I'd rather explain a delay now than defend bad data next year.",
+        "text": "I want to update you on three things. First, the new tool for checking addresses is working. It finds the right place for ninety-two percent of the addresses, and last year this number was eighty-five. Second, we have a problem with one of our suppliers. They changed their prices, and now it costs us twice as much to use their data. We are talking to them, and we also have a plan B with free data, but the quality is lower, so I do not want to use it for big customers. Third, I am looking for two people to join the team. One should know maps, and one should know how to work with data. Please tell me if you know good people.",
         "questions": [
           {
             "id": "form-04-l5q1",
-            "text": "What did the team find in the data?",
+            "text": "What percentage of addresses does the tool find now?",
             "options": [
               {
                 "key": "A",
-                "text": "Duplicated parcels and records with no owner."
+                "text": "Eighty-five."
               },
               {
                 "key": "B",
-                "text": "Missing servers."
+                "text": "Ninety-two."
               },
               {
                 "key": "C",
-                "text": "Corrupt backups."
-              }
-            ],
-            "answer": "A"
-          },
-          {
-            "id": "form-04-l5q2",
-            "text": "Why did they not load the data first and clean it later?",
-            "options": [
-              {
-                "key": "A",
-                "text": "The new system could not accept it."
-              },
-              {
-                "key": "B",
-                "text": "Problems usually stay once they are in the new system."
-              },
-              {
-                "key": "C",
-                "text": "The customer refused."
+                "text": "Ninety-five."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-04-l5q3",
-            "text": "How long is the delay?",
+            "id": "form-04-l5q2",
+            "text": "Why does the speaker not want to use plan B for big customers?",
             "options": [
               {
                 "key": "A",
-                "text": "Three days."
+                "text": "The quality is lower."
               },
               {
                 "key": "B",
-                "text": "A month."
+                "text": "It is too expensive."
               },
               {
                 "key": "C",
-                "text": "Three weeks."
+                "text": "It is too slow."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-04-l5q3",
+            "text": "What does the speaker ask the listeners?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To test the tool."
+              },
+              {
+                "key": "B",
+                "text": "To call the supplier."
+              },
+              {
+                "key": "C",
+                "text": "To suggest people for the team."
               }
             ],
             "answer": "C"
@@ -503,11 +525,11 @@
         ],
         "open": {
           "id": "form-04-l5o",
-          "text": "Why is the project late, and how does the speaker justify the decision?",
+          "text": "What is the problem with the supplier, and what is the speaker doing about it?",
           "criteria": [
-            "The data was not consistent: duplicated parcels and records with no owner",
-            "Cleaning first avoids carrying the problems into the new system",
-            "The speaker would rather explain a delay now than defend bad data later"
+            "The supplier changed its prices, now it costs twice as much",
+            "They are talking to the supplier",
+            "Plan B: free data, but the quality is lower, not for big customers"
           ]
         }
       }

@@ -7,7 +7,7 @@ Sette forme parallele del test descritto in `docs/test-di-livello.md`: `form-00.
 - **Stessa struttura, stessi campi, stessi slot.** Ogni forma ha gli stessi elementi nello stesso ordine; ogni slot ha lo stesso obiettivo e la stessa difficoltà in tutte le forme. Cambiano solo i contenuti.
 - **Id univoci.** Ogni elemento ha un `id` del tipo `form-03-l2q1`; sono unici su tutte le forme (336 id in totale), quindi si possono salvare nel record del test senza ambiguità.
 - **Categorie della tassonomia** (`docs/didattica.md` §1) negli item di grammatica e lessico e nei `targets` della lettura.
-- **Versione.** `version` è la versione del contenuto della forma: se si corregge una forma già usata, si incrementa e l'app registra `formId` + `version` nel risultato.
+- **Versione.** `version` è la versione del contenuto della forma: se si corregge una forma già usata, si incrementa e l'app registra `formId` + `version` nel risultato. Tutte le forme sono alla versione 2 (ENGL-22: scala dei brani A2-B2+, lessico semplificato, tracce del parlato): un cambio di struttura o di livello si applica sempre a tutte le sette forme insieme e incrementa `RUBRIC_VERSION` e `AssessmentScoring.version`.
 - **Uso.** Ordine 00 (baseline) e 01 (seconda misura di taratura), poi 02, 03, 04, 05, 06, una al mese. Dopo `form-06` si ricomincia da `form-00` solo dopo 12 mesi, e non si usa mai la stessa forma due volte di seguito.
 
 ## Formato
@@ -39,14 +39,14 @@ Lo slot r6 è una domanda con alternativa: serve per la curva intonativa (salita
 
 ### `speaking` (sezione 2)
 
-`tasks[]`: `id` (`form-NN-s1` ... `s4`), `type`, `prompt` (la consegna, letta dal tutor), `prepSeconds` (pausa prima della risposta), `maxSeconds` (tempo massimo di risposta), `criteria` (criteri valutati su quel compito).
+`tasks[]`: `id` (`form-NN-s1` ... `s4`), `type`, `prompt` (la consegna, letta dal tutor), `outline` (traccia di 2-3 punti in inglese: l'app li mostra sotto "You can talk about:" durante la preparazione e la risposta), `prepSeconds` (pausa prima della risposta, 20), `maxSeconds` (tempo massimo di risposta), `criteria` (criteri valutati su quel compito).
 
 | Slot | `type` | `maxSeconds` | Criteri |
 |---|---|---|---|
-| s1 | `self_introduction` | 75 | range, accuratezza, fluenza, lessico |
-| s2 | `explain_to_non_technical` | 90 | range, accuratezza, fluenza, lessico |
-| s3 | `defend_opinion` | 90 | tutti e 5, compresa `interaction` |
-| s4 | `difficult_question_in_demo` | 75 | tutti e 5, compresa `interaction` |
+| s1 | `self_introduction` | 90 | range, accuratezza, fluenza, lessico |
+| s2 | `explain_to_non_technical` | 120 | range, accuratezza, fluenza, lessico |
+| s3 | `defend_opinion` | 120 | tutti e 5, compresa `interaction` |
+| s4 | `difficult_question_in_demo` | 90 | tutti e 5, compresa `interaction` |
 
 ### `listening` (sezione 3)
 
@@ -54,11 +54,13 @@ Lo slot r6 è una domanda con alternativa: serve per la curva intonativa (salita
 
 | Slot | `kind` | `targetLevel` | `speed` | Voce |
 |---|---|---|---|---|
-| l1 | `voicemail` | B1 | normal | en-US |
-| l2 | `meeting_excerpt` | B2 | normal | en-GB |
-| l3 | `conference_question` | B2 | normal | accento non US/GB (AU, IN, IE, CA) |
-| l4 | `partner_call` | B2+ | fast | en-GB |
-| l5 | `briefing` | C1 | normal | en-US |
+| l1 | `voicemail` | A2 | slow | en-US |
+| l2 | `meeting_excerpt` | B1 | slow | en-GB |
+| l3 | `conference_question` | B1+ | slow | accento non US/GB (AU, IN, IE, CA) |
+| l4 | `partner_call` | B2 | normal | en-GB |
+| l5 | `briefing` | B2+ | normal | en-US |
+
+Scala introdotta dalla v2 delle forme (ENGL-22): il test iniziale deve poter essere seguito da chi è B1, quindi parte da A2 e arriva a B2+, e non usa mai `fast`. Lessico ad alta frequenza, frasi corte, termini tecnici solo se trasparenti per un italiano. `check:data` verifica livelli e velocità di ogni slot in tutte le forme.
 
 Campi di un brano:
 
@@ -67,12 +69,12 @@ Campi di un brano:
 | `id` | `form-NN-l1` ... `l5` |
 | `voice` | nome della voce neurale Azure (es. `en-GB-RyanNeural`). I nomi vanno verificati sulla risorsa Speech in uso prima del primo uso |
 | `accent` | prime cinque lettere della voce (`en-GB`), per i grafici per accento |
-| `speed` | `normal` o `fast`. La mappatura sul parametro `rate` dell'SSML spetta all'app (indicativo: normal 1,0, fast 1,15) |
-| `text` | testo da sintetizzare; 78-139 parole, più lungo con il livello |
+| `speed` | `slow` o `normal` (`fast` non si usa nel test). Il proxy la converte nel `rate` dell'SSML in `tts.ts` (slow -20%, normal +0%) |
+| `text` | testo da sintetizzare; 60-80 parole per l'A2, fino a 115-130 per il B2+, più lungo con il livello |
 | `questions[]` | 3 domande a risposta chiusa: `id` (`form-NN-l1q1`), `text`, `options[]` con `key` A/B/C e `text`, `answer` (`A`, `B` o `C`). Le prime due sono di dettaglio, la terza di scopo o inferenza |
 | `open` | `{id, text, criteria[]}`: la domanda aperta con i punti attesi nella risposta. Si valuta 0-2 con la rubrica |
 
-Le opzioni si leggono a voce dal tutor ("A, B or C?"); l'utente risponde con la lettera o ripetendo l'opzione. Il riconoscimento della risposta è compito dell'app (lettera, parole dell'opzione). La chiave corretta è distribuita in modo irregolare tra A, B, C.
+Le opzioni si leggono a voce dal tutor ("A, B or C?"); l'utente risponde con la lettera o ripetendo l'opzione, oppure tocca "Non so" (risposta `null`). L'utente può riascoltare ogni brano una volta prima delle domande: l'app riusa l'audio già scaricato e registra `replayed` nella richiesta a `/api/assess`. Il riconoscimento della risposta è compito dell'app (lettera, parole dell'opzione). La chiave corretta è distribuita in modo irregolare tra A, B, C.
 
 ### `grammar` (sezione 4)
 

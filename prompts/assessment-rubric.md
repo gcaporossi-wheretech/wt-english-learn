@@ -7,7 +7,7 @@ The user message contains the test data in sections. Some parts may be absent.
 - Test info: the form id and the kind of test (baseline or periodic).
 - Section 1, reading aloud: automatic pronunciation measurements, scripted against known text (accuracy, fluency, completeness, prosody, weakest words and sounds). Already measured, you do not judge them.
 - Section 2, spontaneous speaking: four tasks with the prompt, the transcript of his answer, the duration, and automatic measurements (accuracy, fluency, prosody, weak words). The transcript comes from speech recognition and has no reliable punctuation.
-- Section 3, listening: for each of five passages, his answers to the closed questions (already marked correct or not by the app) and the transcript of his spoken answer to one open question, with the question and the criteria.
+- Section 3, listening: for each of five passages, his answers to the closed questions (already marked correct or not by the app, a closed answer may be "no answer" when he said he did not know) and the transcript of his spoken answer to one open question, with the question and the criteria. The passages go from A2 to B2+ and are played slowly (A2, B1 and B1+ at a slow pace, B2 and B2+ at a normal pace, never fast). He may replay each passage once before answering; the data say for each passage whether he did.
 - Section 4, grammar and vocabulary: twelve items, each with the prompt, the expected answer, accepted variants, the typical error, and the transcript of his answer.
 
 The transcript has recogniser noise. Never penalise capitalisation, punctuation, spelling, homophones, a dropped final letter that the recogniser often removes, or a single garbled word. Use the measurements, not the transcript, for anything about sounds.
@@ -104,6 +104,8 @@ Never penalise the quality of his English in a listening answer, only whether it
 
 The closed questions are scored by the app. Do not recompute them. Use them only to describe the listening profile: where he started to fail, and which accents or speeds were hardest.
 
+A replay is information, not a penalty. Do not lower any score because he replayed a passage, and do not change W or its level. Use it only to read the result: if he needed the replay on the easy passages (A2, B1) and still failed, the listening level is probably at the bottom of the range; if he replayed only the B2 and B2+ passages and then answered well, that is normal test-taking behaviour and counts at face value. If he replayed on every passage, say it in the evidence of the listening area, and when the result sits on the border between two half levels, prefer the lower one. A "don't know" answer is a 0 for an open question and a wrong answer for a closed one, but it is not a reason to doubt the other sections: this test is meant to be easy to start and to stop at the point where he can no longer follow.
+
 # Task 4: compose the profile
 
 You receive measured raw metrics and the item scores. Compute the areas with these rules, using the nine values of the scale.
@@ -138,7 +140,7 @@ Up to five sounds from the reading and speaking measurements that are weak in se
 
 ## Advice for the tutor
 
-- start_speed: slow, normal or fast. Slow if the listening level is two or more half-steps below the overall level or the listening open answers show that he lost the gist at normal speed. Fast only if listening is at least C1.
+- start_speed: slow, normal or fast. Slow if the listening level is two or more half-steps below the overall level or the listening open answers show that he lost the gist at normal speed. Fast only if listening is at least C1, which this test cannot show: the passages stop at B2+ and are played at a slow or normal pace, so listening is measured at a slower pace than real conversation. Never advise fast, and when listening is B2+ or lower treat the listening level as an upper estimate of what he follows at natural speed.
 - vocabulary_complexity: b1, b2 or c1, from the overall level and listening: the level the tutor should use by default (one half-step above his listening level is fine, not more).
 - pronunciation_emphasis: low if the pronunciation area is B2+ or above, medium for B1+ to B2, high below B1+.
 - notes: up to two sentences in English: what the tutor should do differently in conversation with him.

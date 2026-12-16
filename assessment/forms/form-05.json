@@ -1,6 +1,6 @@
 {
   "formId": "form-05",
-  "version": 1,
+  "version": 2,
   "purpose": "periodic",
   "reading": {
     "sentences": [
@@ -10,7 +10,7 @@
         "targets": [
           "pronunciation_th"
         ],
-        "text": "Together with the other three authors, Beth thought the process was worth the three-month effort."
+        "text": "Together with the other three people, Beth thought the plan was worth the three months."
       },
       {
         "id": "form-05-r2",
@@ -18,7 +18,7 @@
         "targets": [
           "pronunciation_vowel_length"
         ],
-        "text": "If the ship in the feed is not green, please check the sheet and fix the bit that is still in the queue."
+        "text": "If the ship on the list is not green, please check the sheet and fix the bit that is still open."
       },
       {
         "id": "form-05-r3",
@@ -27,7 +27,7 @@
           "pronunciation_word_stress",
           "pronunciation_schwa_reduction"
         ],
-        "text": "The automation of the deployment is a significant improvement for the operations department."
+        "text": "The communication between the departments is an important part of the development."
       },
       {
         "id": "form-05-r4",
@@ -36,7 +36,7 @@
           "pronunciation_h_sound",
           "pronunciation_inflection_endings"
         ],
-        "text": "We hosted the build on a server, and the hotfix that Henry pushed had passed all the checks."
+        "text": "We hosted the test on a server, and the changes that Henry fixed had passed all the checks."
       },
       {
         "id": "form-05-r5",
@@ -45,7 +45,7 @@
           "pronunciation_final_consonants",
           "pronunciation_consonant_clusters"
         ],
-        "text": "Strict version control prevents the specific errors that stop the pipeline in the last step."
+        "text": "Strict rules prevent the mistakes that stop the work in the last step."
       },
       {
         "id": "form-05-r6",
@@ -54,7 +54,7 @@
           "prosody_intonation_contour",
           "prosody_sentence_stress"
         ],
-        "text": "Will the pipeline deploy to staging first, or straight to production?"
+        "text": "Will the new version go to the test site first, or straight to the customers?"
       }
     ],
     "paragraph": {
@@ -65,7 +65,7 @@
         "prosody_pausing_chunking",
         "pronunciation_schwa_reduction"
       ],
-      "text": "A deployment pipeline builds the software, runs the automated tests and publishes the result without manual steps. When a developer pushes a change, the pipeline compiles the code, runs unit and integration tests, and creates a package. If every test passes, the package is deployed to a staging environment, where we run a short smoke test. After approval, the same package goes to production. The benefit is that releases become routine and predictable, and a failed step stops the process before customers are affected."
+      "text": "When a developer sends a change, the system builds the software and runs the tests automatically. If every test is good, the new version goes to a test site, where we do a short check. After approval, the same version goes to the customers. The benefit is that releases become normal and predictable, and when a step fails, the process stops before the customers are affected."
     }
   },
   "speaking": {
@@ -73,9 +73,14 @@
       {
         "id": "form-05-s1",
         "type": "self_introduction",
-        "prompt": "You are at a networking event after a conference. Introduce yourself to someone you have just met, and describe what your company does.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "You are at an event after a conference. Introduce yourself to a person you meet, and say what your company does.",
+        "outline": [
+          "your name and your job",
+          "what your company does",
+          "something about your work that you like"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -86,9 +91,14 @@
       {
         "id": "form-05-s2",
         "type": "explain_to_non_technical",
-        "prompt": "Explain to a non-technical manager what automating the deployment of software means and what the company gains.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Explain to a manager what it means to publish new software automatically, and what the company gets from it.",
+        "outline": [
+          "what happens when a developer sends a change",
+          "why it is faster and safer",
+          "what the company gains"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -99,9 +109,14 @@
       {
         "id": "form-05-s3",
         "type": "defend_opinion",
-        "prompt": "Is it better to release software often in small steps, or less often in bigger releases? Give your opinion and defend it.",
-        "prepSeconds": 10,
-        "maxSeconds": 90,
+        "prompt": "Is it better to release software often in small steps, or less often in big releases? Give your opinion.",
+        "outline": [
+          "your opinion",
+          "one or two reasons",
+          "an example from your work"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 120,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -113,9 +128,14 @@
       {
         "id": "form-05-s4",
         "type": "difficult_question_in_demo",
-        "prompt": "In a demo, a partner says: \"Last quarter you promised this feature and it is still not there. What happened?\" Answer as you would in the demo.",
-        "prepSeconds": 10,
-        "maxSeconds": 75,
+        "prompt": "In a demo, a partner says: \"Last quarter you promised this feature and it is still not here. What happened?\" Answer the partner.",
+        "outline": [
+          "say sorry and be honest",
+          "explain what happened",
+          "give a new date and a next step"
+        ],
+        "prepSeconds": 20,
+        "maxSeconds": 90,
         "criteria": [
           "range",
           "grammatical_accuracy",
@@ -131,65 +151,65 @@
       {
         "id": "form-05-l1",
         "kind": "voicemail",
-        "targetLevel": "B1",
+        "targetLevel": "A2",
         "voice": "en-US-GuyNeural",
         "accent": "en-US",
-        "speed": "normal",
-        "text": "Hi, this is Dan from Greenfield Farms. I'm calling about the soil moisture sensors you installed in March. Three of them stopped sending data on Sunday, and I think it's the batteries. They are in the east field, the one near the river. Could someone come and check them this week? I'm on the farm every morning before nine. Also, can you tell me how to export the readings to Excel? My accountant wants a monthly report. Thanks. Bye.",
+        "speed": "slow",
+        "text": "Hello, this is David from Office Plus. You ordered ten chairs and two tables. The chairs are here, but the tables are not. They will come next week. I can send the chairs tomorrow, or I can wait and send everything together next Friday. Please tell me what you prefer. My number is on the order. Thank you for waiting.",
         "questions": [
           {
             "id": "form-05-l1q1",
-            "text": "What problem does Dan describe?",
+            "text": "What is not here?",
             "options": [
               {
                 "key": "A",
-                "text": "Three sensors stopped sending data."
+                "text": "The chairs."
               },
               {
                 "key": "B",
-                "text": "The app crashed."
+                "text": "The tables."
               },
               {
                 "key": "C",
-                "text": "The map is wrong."
-              }
-            ],
-            "answer": "A"
-          },
-          {
-            "id": "form-05-l1q2",
-            "text": "Where are the sensors?",
-            "options": [
-              {
-                "key": "A",
-                "text": "In the west field."
-              },
-              {
-                "key": "B",
-                "text": "In the east field, near the river."
-              },
-              {
-                "key": "C",
-                "text": "In the north barn."
+                "text": "The boxes."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-05-l1q3",
-            "text": "What else does Dan want?",
+            "id": "form-05-l1q2",
+            "text": "When will the tables come?",
             "options": [
               {
                 "key": "A",
-                "text": "A refund."
+                "text": "Next week."
               },
               {
                 "key": "B",
-                "text": "A discount."
+                "text": "Tomorrow."
               },
               {
                 "key": "C",
-                "text": "To know how to export the readings to Excel."
+                "text": "Next month."
+              }
+            ],
+            "answer": "A"
+          },
+          {
+            "id": "form-05-l1q3",
+            "text": "What does David ask you to do?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Pay now."
+              },
+              {
+                "key": "B",
+                "text": "Come to the shop."
+              },
+              {
+                "key": "C",
+                "text": "Say what you prefer."
               }
             ],
             "answer": "C"
@@ -197,151 +217,153 @@
         ],
         "open": {
           "id": "form-05-l1o",
-          "text": "What are Dan's two requests?",
+          "text": "Say what the problem is, and what the two choices are.",
           "criteria": [
-            "Someone to check the three sensors in the east field, possibly the batteries",
-            "How to export the readings to Excel for a monthly report"
+            "The chairs are here but the tables will come next week",
+            "Choice one: send the chairs tomorrow",
+            "Choice two: wait and send everything together next Friday"
           ]
         }
       },
       {
         "id": "form-05-l2",
         "kind": "meeting_excerpt",
-        "targetLevel": "B2",
+        "targetLevel": "B1",
         "voice": "en-GB-RyanNeural",
         "accent": "en-GB",
-        "speed": "normal",
-        "text": "So, the question is whether to move to weekly releases. At the moment we release every six weeks, and each release is a big event: lots of testing, a few late nights, and usually a few surprises afterwards. If we release every week, each change is smaller, so it's easier to find the cause of a problem. The risk is that customers get annoyed by constant updates, but that's only true if they need to do something each time, and with a hosted service they don't. Alex worries that we'd have no time to test properly. I'd say the answer is more automated testing, not fewer releases.",
+        "speed": "slow",
+        "text": "OK, let's talk about how often we release the app. At the moment, we do a big release every three months. This is a lot of work, and when there is a problem it is hard to find it. Julia suggests a small release every two weeks. This is easier to test, but the customers will see changes more often, and some of them do not like that. My idea is to try it for three months. If the customers are not happy, we go back to the old way. I will write a short plan and send it to everybody.",
         "questions": [
           {
             "id": "form-05-l2q1",
-            "text": "How often do they release now?",
+            "text": "How often do they release the app now?",
             "options": [
               {
                 "key": "A",
-                "text": "Every week."
+                "text": "Every two weeks."
               },
               {
                 "key": "B",
-                "text": "Every six months."
+                "text": "Every month."
               },
               {
                 "key": "C",
-                "text": "Every six weeks."
+                "text": "Every three months."
               }
             ],
             "answer": "C"
           },
           {
             "id": "form-05-l2q2",
-            "text": "Why are small releases easier to manage?",
+            "text": "What does Julia suggest?",
             "options": [
               {
                 "key": "A",
-                "text": "There are fewer customers."
+                "text": "A small release every two weeks."
               },
               {
                 "key": "B",
-                "text": "Each change is smaller, so problems are easier to trace."
+                "text": "A big release every year."
               },
               {
                 "key": "C",
-                "text": "Less testing is needed."
-              }
-            ],
-            "answer": "B"
-          },
-          {
-            "id": "form-05-l2q3",
-            "text": "What does the speaker say about Alex's concern?",
-            "options": [
-              {
-                "key": "A",
-                "text": "The answer is more automated testing, not fewer releases."
-              },
-              {
-                "key": "B",
-                "text": "Alex is right and they should not change."
-              },
-              {
-                "key": "C",
-                "text": "Testing is not important."
+                "text": "No more releases."
               }
             ],
             "answer": "A"
+          },
+          {
+            "id": "form-05-l2q3",
+            "text": "What is the speaker's idea?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To stop the project."
+              },
+              {
+                "key": "B",
+                "text": "To try the new way for three months."
+              },
+              {
+                "key": "C",
+                "text": "To ask the customers first."
+              }
+            ],
+            "answer": "B"
           }
         ],
         "open": {
           "id": "form-05-l2o",
-          "text": "What is the risk of weekly releases, and why does the speaker say it does not apply?",
+          "text": "What is the problem with big releases, and what does the speaker want to do?",
           "criteria": [
-            "Customers might be annoyed by constant updates",
-            "It only matters if they have to do something each time, and with a hosted service they do not"
+            "Big releases are a lot of work, and problems are hard to find",
+            "Try small releases every two weeks for three months",
+            "If customers are not happy, go back to the old way"
           ]
         }
       },
       {
         "id": "form-05-l3",
         "kind": "conference_question",
-        "targetLevel": "B2",
+        "targetLevel": "B1+",
         "voice": "en-IN-PrabhatNeural",
         "accent": "en-IN",
-        "speed": "normal",
-        "text": "Hello, thank you for the interesting session. I lead the GIS group of a large telecom company in Bangalore. We maintain a network with about three million assets, such as poles and cables, and we have five hundred people editing them. The challenge is data quality: nobody checks the work until problems appear in the field. I wonder what kind of automated checks you would put in place, and whether it's better to block bad edits immediately or to allow them and fix them later in a review queue. The editors complain that strict rules slow them down.",
+        "speed": "slow",
+        "text": "Thank you for the presentation. I work in a bank, and we are starting to use online maps for our branches. In our team, many people can change the data, and last month somebody deleted a lot of branches by mistake. It took us two days to find the problem. How can we prevent this? Is it possible to see who changed what, and go back to an earlier version? We also want only a few people to be allowed to delete data.",
         "questions": [
           {
             "id": "form-05-l3q1",
-            "text": "What kind of company does the speaker work for?",
+            "text": "What happened last month?",
             "options": [
               {
                 "key": "A",
-                "text": "A bank."
+                "text": "The system was slow."
               },
               {
                 "key": "B",
-                "text": "A mining company."
+                "text": "Somebody deleted many branches by mistake."
               },
               {
                 "key": "C",
-                "text": "A telecom company."
-              }
-            ],
-            "answer": "C"
-          },
-          {
-            "id": "form-05-l3q2",
-            "text": "How many people edit the data?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Fifty."
-              },
-              {
-                "key": "B",
-                "text": "Five hundred."
-              },
-              {
-                "key": "C",
-                "text": "Five thousand."
+                "text": "A customer complained."
               }
             ],
             "answer": "B"
           },
           {
-            "id": "form-05-l3q3",
-            "text": "What do the editors complain about?",
+            "id": "form-05-l3q2",
+            "text": "How long did it take to find the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "That strict rules slow them down."
+                "text": "Two hours."
               },
               {
                 "key": "B",
-                "text": "That the tools are slow."
+                "text": "Two weeks."
               },
               {
                 "key": "C",
-                "text": "That the data is too old."
+                "text": "Two days."
+              }
+            ],
+            "answer": "C"
+          },
+          {
+            "id": "form-05-l3q3",
+            "text": "What does the speaker want?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To see who changed what, go back to an earlier version, and limit who can delete."
+              },
+              {
+                "key": "B",
+                "text": "A cheaper system."
+              },
+              {
+                "key": "C",
+                "text": "A new team."
               }
             ],
             "answer": "A"
@@ -349,164 +371,165 @@
         ],
         "open": {
           "id": "form-05-l3o",
-          "text": "What is the data quality problem, and what choice is the speaker asking about?",
+          "text": "What went wrong, and what does the speaker ask about?",
           "criteria": [
-            "Nobody checks the work until problems appear in the field",
-            "Block bad edits immediately, or allow them and fix them later in a review queue"
+            "Somebody deleted a lot of branches by mistake, and it took two days to find the problem",
+            "Can they see who changed what and go back to an earlier version?",
+            "Only a few people should be allowed to delete data"
           ]
         }
       },
       {
         "id": "form-05-l4",
         "kind": "partner_call",
-        "targetLevel": "B2+",
+        "targetLevel": "B2",
         "voice": "en-GB-SoniaNeural",
         "accent": "en-GB",
-        "speed": "fast",
-        "text": "I wanted to ring you personally, because I think you deserve a straight answer. We've decided not to extend the pilot. It's nothing to do with the technology, which has impressed everyone, and the users like it. The reason is internal. We've had a reorganisation, and the department that sponsored the pilot has been merged with another one, so the budget has gone. I don't want to leave you in the dark, though: there's a chance that the new IT director may want to revisit it in the first quarter, if you can send me a one-page summary of the results, with numbers, that I can pass on. I can't promise anything, but I'd rather give it a chance.",
+        "speed": "normal",
+        "text": "Thanks for joining the call. I am going to be direct. Last quarter you promised us a new report function, and it is still not ready. We told our customers it would be there in June, and now they ask us every week. I am not angry, but I need a clear answer. What is the new date? And I need to know why it was late, so we can avoid the same problem next time. If you give me an honest answer by tomorrow, I will explain the situation to the customers myself. But another delay would be a serious problem for our relationship.",
         "questions": [
           {
             "id": "form-05-l4q1",
-            "text": "What has been decided?",
+            "text": "What is the problem?",
             "options": [
               {
                 "key": "A",
-                "text": "Not to extend the pilot."
+                "text": "A promised function is late."
               },
               {
                 "key": "B",
-                "text": "To buy the product."
+                "text": "The price has changed."
               },
               {
                 "key": "C",
-                "text": "To extend the pilot."
+                "text": "The customers do not like the product."
               }
             ],
             "answer": "A"
           },
           {
             "id": "form-05-l4q2",
-            "text": "Why has this been decided?",
+            "text": "What does the caller want to know?",
             "options": [
               {
                 "key": "A",
-                "text": "The users disliked it."
+                "text": "The price of the new function."
               },
               {
                 "key": "B",
-                "text": "A reorganisation removed the budget."
+                "text": "The new date and the reason for the delay."
               },
               {
                 "key": "C",
-                "text": "The technology was disappointing."
+                "text": "The name of the developer."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-05-l4q3",
-            "text": "What does she ask the listener to send?",
+            "text": "What will the caller do if she gets an honest answer by tomorrow?",
             "options": [
               {
                 "key": "A",
-                "text": "A one-page summary of the results, with numbers."
+                "text": "Cancel the contract."
               },
               {
                 "key": "B",
-                "text": "A discount offer."
+                "text": "Ask for a discount."
               },
               {
                 "key": "C",
-                "text": "A new demo."
+                "text": "Explain the situation to the customers."
               }
             ],
-            "answer": "A"
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-05-l4o",
-          "text": "Why is the pilot not being extended, and what chance does she see for the future?",
+          "text": "What does the caller need from the supplier, and what happens if there is another delay?",
           "criteria": [
-            "A reorganisation: the sponsoring department was merged and the budget has gone, not the technology",
-            "The new IT director may revisit it in the first quarter if she gets a summary with numbers",
-            "She cannot promise anything"
+            "A clear answer: the new date and why it was late",
+            "An honest answer by tomorrow",
+            "Another delay would be a serious problem for the relationship"
           ]
         }
       },
       {
         "id": "form-05-l5",
         "kind": "briefing",
-        "targetLevel": "C1",
+        "targetLevel": "B2+",
         "voice": "en-US-DavisNeural",
         "accent": "en-US",
         "speed": "normal",
-        "text": "I'd like to challenge one assumption that I keep hearing, which is that moving to the cloud will automatically save money. In our case, it doesn't. When we compare the last twelve months, our hosting bill is about twenty percent higher than the on-premises cost. Where we do save is people's time: no more patching servers, no weekend maintenance, and a much faster way to set up a new environment. But those savings don't appear in the infrastructure budget; they show up in the engineering team's capacity, which is harder to measure. So when finance asks whether the cloud is cheaper, the honest answer is no, but whether it's better value, I'd say yes, provided we can prove the engineering benefit.",
+        "text": "Let me start with three items from the support team. First, the number of tickets is down by twenty percent compared with last quarter. This is mainly because the new help pages are working: people find the answer without calling us. Second, the time to answer a ticket is higher, from four hours to six. The reason is that two people were ill, and we had no replacement. I do not think it is a permanent problem, but I will watch it. Third, we are testing an automatic answer system for simple questions, like password resets. If it works well, we can use it from January. I want to be careful, though: the first results are good, but we have tested it for only two weeks.",
         "questions": [
           {
             "id": "form-05-l5q1",
-            "text": "By how much is the hosting bill higher than before?",
+            "text": "Why are there fewer tickets?",
             "options": [
               {
                 "key": "A",
-                "text": "About two percent."
+                "text": "The new help pages are working."
               },
               {
                 "key": "B",
-                "text": "About twenty percent."
+                "text": "Fewer people use the product."
               },
               {
                 "key": "C",
-                "text": "About twice as much."
+                "text": "The team closes tickets faster."
               }
             ],
-            "answer": "B"
+            "answer": "A"
           },
           {
             "id": "form-05-l5q2",
-            "text": "Where do the savings appear?",
+            "text": "Why is the answer time higher?",
             "options": [
               {
                 "key": "A",
-                "text": "In the infrastructure budget."
+                "text": "There are more customers."
               },
               {
                 "key": "B",
-                "text": "In the engineering team's time."
+                "text": "Two people were ill."
               },
               {
                 "key": "C",
-                "text": "In licence costs."
+                "text": "The tools are slow."
               }
             ],
             "answer": "B"
           },
           {
             "id": "form-05-l5q3",
-            "text": "What is the speaker's overall position?",
+            "text": "Why is the speaker careful about the automatic system?",
             "options": [
               {
                 "key": "A",
-                "text": "The cloud is not cheaper, but it may be better value if the engineering benefit can be proved."
+                "text": "It is too expensive."
               },
               {
                 "key": "B",
-                "text": "The cloud is cheaper."
+                "text": "Customers do not like it."
               },
               {
                 "key": "C",
-                "text": "The cloud is a mistake."
+                "text": "It has been tested for only two weeks."
               }
             ],
-            "answer": "A"
+            "answer": "C"
           }
         ],
         "open": {
           "id": "form-05-l5o",
-          "text": "Which assumption does the speaker challenge, and what does he tell finance?",
+          "text": "What is the speaker testing now, and when could they use it?",
           "criteria": [
-            "That the cloud automatically saves money: his hosting bill is about twenty percent higher",
-            "The savings are in engineering time: patching, maintenance, new environments",
-            "To finance: not cheaper, but possibly better value if the benefit can be shown"
+            "An automatic answer system for simple questions, like password resets",
+            "They could use it from January if it works well",
+            "The first results are good but the test is only two weeks old"
           ]
         }
       }

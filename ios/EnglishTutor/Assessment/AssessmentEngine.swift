@@ -46,9 +46,9 @@ final class AssessmentEngine {
 
     static let sections: [SectionInfo] = [
         .init(number: 1, title: "Lettura ad alta voce", minutes: 4),
-        .init(number: 2, title: "Parlato spontaneo", minutes: 7),
-        .init(number: 3, title: "Ascolto", minutes: 6),
-        .init(number: 4, title: "Grammatica e lessico", minutes: 3),
+        .init(number: 2, title: "Parlato spontaneo", minutes: 8),
+        .init(number: 3, title: "Ascolto", minutes: 7),
+        .init(number: 4, title: "Grammatica e lessico", minutes: 4),
     ]
 
     private(set) var phase: Phase = .idle
@@ -60,11 +60,14 @@ final class AssessmentEngine {
     private(set) var stepTitle = ""             // es. "Frase 3 di 7"
     private(set) var promptText = ""            // testo da mostrare (frase, consegna, domanda)
     private(set) var instructionText = ""
+    private(set) var outline: [String] = []         // traccia del parlato ("You can talk about")
     private(set) var options: [AssessmentForm.Option] = []
     private(set) var activity: Activity = .idle
     private(set) var partialText = ""
     private(set) var secondsRemaining: Int?
     private(set) var canReread = false
+    private(set) var canReplay = false              // "Riascolta" il brano (una volta)
+    private(set) var canContinue = false            // "Vai alle domande" dopo il primo ascolto
     private(set) var canSkip = false
     private(set) var canFinish = false
     private(set) var notices: [String] = []
@@ -83,6 +86,7 @@ final class AssessmentEngine {
     @ObservationIgnored private var rereadUsed = false
     @ObservationIgnored private var skipRequested = false
     @ObservationIgnored private var choiceContinuation: CheckedContinuation<String?, Never>?
+    @ObservationIgnored private var decisionContinuation: CheckedContinuation<Bool, Never>?
     private var context: ModelContext { DataStore.shared.container.mainContext }
 
     private init() {
@@ -114,6 +118,14 @@ final class AssessmentEngine {
                 WeakPointRegistry.shared.deleteAssessment(e)
                 existing = nil
             }
+            // Se la forma è stata aggiornata sul server dopo l'inizio del test, le risposte salvate non corrispondono
+            // più ai contenuti: il test in corso si scarta (non era completato, nessun risultato va perso).
+            if let e = existing,
+               let serverVersion = (try? await client.assessmentForms())?.forms.first(where: { $0.formId == e.formId })?.version,
+               serverVersion != e.formVersion {
+                WeakPointRegistry.shared.deleteAssessment(e)
+                existing = nil
+            }
             let record: AssessmentResult
             if let e = existing {
                 record = e
@@ -125,7 +137,10 @@ final class AssessmentEngine {
             } else {
                 let list = try await client.assessmentForms()
                 let completed = AssessmentAnalytics.completedResults(in: context)
-                let history = completed.map { AssessmentAnalytics.HistoryEntry(formId: $0.formId, takenAt: $0.takenAt, isCompleted: true) }
+                let history = completed.map { (r: AssessmentResult) -> AssessmentAnalytics.HistoryEntry in
+                    AssessmentAnalytics.HistoryEntry(formId: r.formId, takenAt: r.takenAt, isCompleted: true,
+                                                     isCurrent: AssessmentAnalytics.isCurrent(r))
+                }
                 guard let plan = AssessmentAnalytics.nextPlan(history: history, forms: list.forms) else { throw AssessmentError.noForms }
                 let version = list.forms.first { $0.formId == plan.formId }?.version
                 let f = try await loadForm(id: plan.formId, version: version, client: client)
@@ -202,9 +217,25 @@ final class AssessmentEngine {
         capture.finishSoon()
     }
 
-    /// "Non so" in grammatica e lessico.
+    /// "Riascolta" il brano d'ascolto (una volta per brano).
+    func replayPassage() {
+        guard canReplay else { return }
+        deliverDecision(true)
+    }
+
+    /// "Vai alle domande" dopo il primo ascolto del brano.
+    func continueToQuestions() {
+        guard canContinue else { return }
+        deliverDecision(false)
+    }
+
+    /// "Non so": grammatica e lessico, domande chiuse e domande aperte dell'ascolto.
     func skip() {
         guard canSkip else { return }
+        if stepKind == .question {
+            deliverChoice(nil)
+            return
+        }
         skipRequested = true
         player.stop()
         capture.cancel()
@@ -269,6 +300,7 @@ final class AssessmentEngine {
         capture.cancel()
         player.stop()
         deliverChoice(nil)
+        deliverDecision(false)
     }
 
     private func runSection(_ n: Int) async {
@@ -372,9 +404,9 @@ final class AssessmentEngine {
             let isParagraph = item.id.hasSuffix("-rp")
             let config = UtteranceCapture.Config(
                 referenceText: item.text,
-                maxSeconds: isParagraph ? 80 : 25,
-                endSilence: .milliseconds(isParagraph ? 2500 : 1800),
-                noSpeechSeconds: 20,
+                maxSeconds: isParagraph ? 100 : 30,
+                endSilence: .milliseconds(isParagraph ? 3000 : 2200),
+                noSpeechSeconds: 25,
                 segmentationSilenceMs: isParagraph ? 2000 : 800
             )
             rereadUsed = false
@@ -402,8 +434,10 @@ final class AssessmentEngine {
         var done: [AssessRequest.SpeakingTask] = []
         for (i, task) in tasks.enumerated() {
             stepIndex = i
+            let taskOutline: [String] = task.outline ?? []
             setStep(.speakingPrep, title: "Compito \(i + 1) di \(tasks.count)", prompt: task.prompt,
-                    instruction: "Ascolta la consegna, hai qualche secondo per pensare.")
+                    instruction: "Ascolta la consegna e leggi la traccia: hai qualche secondo per pensare.",
+                    outline: taskOutline)
             activity = .playing
             await player.speakOnce(task.prompt, client: client)
             try Task.checkCancellation()
@@ -413,11 +447,12 @@ final class AssessmentEngine {
                 try await Task.sleep(for: .seconds(1))
                 left -= 1
             }
-            setStep(.speaking, title: "Compito \(i + 1) di \(tasks.count)", prompt: task.prompt, instruction: "Parla.")
+            setStep(.speaking, title: "Compito \(i + 1) di \(tasks.count)", prompt: task.prompt,
+                    instruction: "Parla. Quando hai finito, tocca «Ho finito».", outline: taskOutline)
             canFinish = true
             startTicker(seconds: task.maxSeconds)
             let output = try await listen(client, .init(
-                referenceText: nil, maxSeconds: Double(task.maxSeconds), endSilence: .seconds(4), noSpeechSeconds: 15
+                referenceText: nil, maxSeconds: Double(task.maxSeconds), endSilence: .seconds(5), noSpeechSeconds: 20
             ))
             tickerTask?.cancel()
             canFinish = false
@@ -455,8 +490,8 @@ final class AssessmentEngine {
         var results: [AssessRequest.ListeningPassage] = []
         for (i, passage) in passages.enumerated() {
             stepIndex = i
-            setStep(.listening, title: "Brano \(i + 1) di \(passages.count)", prompt: "",
-                    instruction: "Ascolta: il brano si sente una volta sola.")
+            let passageTitle: String = "Brano \(i + 1) di \(passages.count)"
+            setStep(.listening, title: passageTitle, prompt: "", instruction: "Ascolta il brano.")
             activity = .processing
             guard let audio = try await audioTasks[i].value else {
                 notices.append("Sezione ascolto saltata: il server non ha le voci del test.")
@@ -466,23 +501,66 @@ final class AssessmentEngine {
             await player.speakOnce(audio: audio)
             try Task.checkCancellation()
 
+            // Riascolto: una volta sola per brano, con l'audio già scaricato (nessuna seconda chiamata al proxy).
+            var replayed = false
+            setStep(.listening, title: passageTitle, prompt: "",
+                    instruction: "Hai sentito il brano. Puoi riascoltarlo una volta sola, poi rispondi alle domande.")
+            activity = .idle
+            canReplay = true
+            canContinue = true
+            let wantsReplay: Bool = await waitForDecision()
+            try Task.checkCancellation()
+            canReplay = false
+            canContinue = false
+            if wantsReplay {
+                replayed = true
+                setStep(.listening, title: passageTitle, prompt: "", instruction: "Ascolta di nuovo il brano.")
+                activity = .playing
+                await player.speakOnce(audio: audio)
+                try Task.checkCancellation()
+            }
+
             var closed: [AssessRequest.ClosedAnswer] = []
             for (qi, q) in passage.questions.enumerated() {
-                setStep(.question, title: "Brano \(i + 1) di \(passages.count) · domanda \(qi + 1) di \(passage.questions.count)",
-                        prompt: q.text, instruction: "Rispondi con A, B o C, a voce o toccando.", options: q.options)
+                setStep(.question, title: "\(passageTitle) · domanda \(qi + 1) di \(passage.questions.count)",
+                        prompt: q.text, instruction: "Rispondi con A, B o C, a voce o toccando. Se non lo sai, tocca «Non so».",
+                        options: q.options)
+                canSkip = true
                 let chosen = try await askClosed(client, q)
+                canSkip = false
                 closed.append(.init(id: q.id, chosen: chosen, correct: chosen == q.answer))
             }
 
-            setStep(.openQuestion, title: "Brano \(i + 1) di \(passages.count) · domanda aperta",
-                    prompt: passage.open.text, instruction: "Rispondi a voce.")
+            setStep(.openQuestion, title: "\(passageTitle) · domanda aperta",
+                    prompt: passage.open.text, instruction: "Rispondi a voce, con frasi semplici. Se non lo sai, tocca «Non so».")
+            canSkip = true
+            skipRequested = false
             activity = .playing
             await player.speakOnce(passage.open.text, client: client)
             try Task.checkCancellation()
-            let output = try await listen(client, .init(referenceText: nil, maxSeconds: 45, endSilence: .seconds(3), noSpeechSeconds: 15))
-            results.append(.init(id: passage.id, closed: closed, openTranscript: String((output?.text ?? "").prefix(2000))))
+            var openText = ""
+            if !skipRequested {
+                let output = try await listen(client, .init(referenceText: nil, maxSeconds: 75, endSilence: .seconds(4), noSpeechSeconds: 20))
+                if !skipRequested { openText = output?.text ?? "" }
+            }
+            canSkip = false
+            results.append(.init(id: passage.id, closed: closed, openTranscript: String(openText.prefix(2000)), replayed: replayed))
         }
         draft.listening = .init(passages: results)
+    }
+
+    /// Attende la scelta tra "Riascolta" (true) e "Vai alle domande" (false).
+    private func waitForDecision() async -> Bool {
+        if Task.isCancelled { return false }
+        return await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
+            decisionContinuation = c
+        }
+    }
+
+    private func deliverDecision(_ replay: Bool) {
+        guard let c = decisionContinuation else { return }
+        decisionContinuation = nil
+        c.resume(returning: replay)
     }
 
     private func deliverChoice(_ value: String?) {
@@ -495,7 +573,7 @@ final class AssessmentEngine {
     /// dell'opzione). Se la voce non è chiara si richiede una volta, poi la risposta resta `null`.
     private func askClosed(_ client: ProxyClient, _ q: AssessmentForm.Question) async throws -> String? {
         let spoken = q.text + " " + q.options.map { "\($0.key): \($0.text)" }.joined(separator: ". ") + ". A, B or C?"
-        let config = UtteranceCapture.Config(referenceText: nil, maxSeconds: 20, endSilence: .milliseconds(1500), noSpeechSeconds: 12)
+        let config = UtteranceCapture.Config(referenceText: nil, maxSeconds: 30, endSilence: .milliseconds(2000), noSpeechSeconds: 20)
         activity = .playing
         let driver = Task { [weak self] in
             guard let self else { return }
@@ -567,7 +645,7 @@ final class AssessmentEngine {
             try Task.checkCancellation()
             var text = ""
             if !skipRequested {
-                let output = try await listen(client, .init(referenceText: nil, maxSeconds: 25, endSilence: .milliseconds(2500), noSpeechSeconds: 12))
+                let output = try await listen(client, .init(referenceText: nil, maxSeconds: 40, endSilence: .milliseconds(3500), noSpeechSeconds: 20))
                 if !skipRequested { text = output?.text ?? "" }
             }
             canSkip = false
@@ -600,13 +678,16 @@ final class AssessmentEngine {
     }
 
     private func setStep(_ kind: StepKind, title: String, prompt: String, instruction: String,
-                         options: [AssessmentForm.Option] = []) {
+                         options: [AssessmentForm.Option] = [], outline: [String] = []) {
         stepKind = kind
         stepTitle = title
         promptText = prompt
         instructionText = instruction
         self.options = options
+        self.outline = outline
         canReread = false
+        canReplay = false
+        canContinue = false
         canSkip = false
         canFinish = false
         partialText = ""
@@ -620,10 +701,13 @@ final class AssessmentEngine {
         promptText = ""
         instructionText = ""
         options = []
+        outline = []
         activity = .idle
         partialText = ""
         secondsRemaining = nil
         canReread = false
+        canReplay = false
+        canContinue = false
         canSkip = false
         canFinish = false
     }

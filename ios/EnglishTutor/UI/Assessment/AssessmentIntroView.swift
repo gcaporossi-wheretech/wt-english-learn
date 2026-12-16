@@ -25,8 +25,11 @@ struct AssessmentIntroView: View {
                     .font(.largeTitle.bold())
                     .foregroundStyle(AppColor.fg)
                     .accessibilityAddTraits(.isHeader)
-                Text("Quattro sezioni, circa 20 minuti in tutto. Puoi fermarti e riprendere da dove sei rimasto. Durante il test il tutor non corregge: il feedback arriva alla fine.")
+                Text("Quattro sezioni, circa 25 minuti in tutto. Puoi fermarti e riprendere da dove sei rimasto. Durante il test il tutor non corregge: il feedback arriva alla fine.")
                     .font(.body)
+                    .foregroundStyle(AppColor.fg)
+                Text("Non è un esame: parti dalle cose facili e il test sale piano piano. Se una domanda è troppo difficile tocca «Non so» e vai avanti. Nell'ascolto puoi riascoltare ogni brano una volta.")
+                    .font(.callout)
                     .foregroundStyle(AppColor.fg)
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(AssessmentEngine.sections) { (s: AssessmentEngine.SectionInfo) in

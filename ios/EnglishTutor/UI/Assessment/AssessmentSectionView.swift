@@ -72,6 +72,9 @@ struct AssessmentSectionView: View {
             if engine.stepKind == .question {
                 optionButtons
             }
+            if !engine.outline.isEmpty && (engine.stepKind == .speakingPrep || engine.stepKind == .speaking) {
+                outlineView
+            }
             if let seconds = engine.secondsRemaining, engine.stepKind == .speaking || engine.stepKind == .speakingPrep {
                 Text(engine.stepKind == .speakingPrep ? "Preparati: \(seconds) s" : "Tempo: \(seconds) s")
                     .font(.title3.monospacedDigit())
@@ -80,6 +83,24 @@ struct AssessmentSectionView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Traccia del parlato: 2-3 punti in inglese, sempre visibili durante la preparazione e la risposta.
+    private var outlineView: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("You can talk about:")
+                .font(.callout.bold())
+                .foregroundStyle(AppColor.fg)
+                .englishText()
+            ForEach(engine.outline, id: \.self) { (point: String) in
+                Text("• " + point)
+                    .font(.body)
+                    .foregroundStyle(AppColor.fg)
+                    .englishText()
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
     }
 
     private var optionButtons: some View {
@@ -120,8 +141,14 @@ struct AssessmentSectionView: View {
 
     @ViewBuilder
     private var controls: some View {
-        if engine.canReread || engine.canFinish || engine.canSkip {
+        if engine.canReread || engine.canFinish || engine.canSkip || engine.canReplay || engine.canContinue {
             VStack(spacing: 12) {
+                if engine.canContinue {
+                    BigActionButton(title: "Vai alle domande", systemImage: "arrow.right") { engine.continueToQuestions() }
+                }
+                if engine.canReplay {
+                    BigActionButton(title: "Riascolta (una volta)", systemImage: "arrow.counterclockwise", kind: .secondary) { engine.replayPassage() }
+                }
                 if engine.canReread {
                     BigActionButton(title: "Rileggi", systemImage: "arrow.counterclockwise", kind: .secondary) { engine.reread() }
                 }

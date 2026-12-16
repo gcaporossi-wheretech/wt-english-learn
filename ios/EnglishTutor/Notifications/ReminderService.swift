@@ -22,7 +22,7 @@ final class ReminderService {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [Self.identifier])
         guard AppSettings.reminderEnabled else { return }
-        let results = AssessmentAnalytics.completedResults(in: DataStore.shared.context)
+        let results = AssessmentAnalytics.currentResults(in: DataStore.shared.context)
         guard let last = results.last else { return }
 
         let weeks = AppSettings.reminderWeeks
@@ -32,7 +32,7 @@ final class ReminderService {
 
         let content = UNMutableNotificationContent()
         content.title = "Test di livello"
-        content.body = "Sono passate \(weeks) settimane: 20 minuti per vedere i tuoi progressi."
+        content.body = "Sono passate \(weeks) settimane: 25 minuti per vedere i tuoi progressi."
         content.sound = .default
         content.userInfo = ["action": "openAssessment"]
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
@@ -45,7 +45,7 @@ final class ReminderService {
 
     /// Quanti giorni mancano al prossimo test consigliato (negativo se scaduto); nil se non c'è mai stato un test.
     func daysUntilNextTest(now: Date = Date()) -> Int? {
-        guard let last = AssessmentAnalytics.completedResults(in: DataStore.shared.context).last else { return nil }
+        guard let last = AssessmentAnalytics.currentResults(in: DataStore.shared.context).last else { return nil }
         let due = last.takenAt.addingTimeInterval(Double(AppSettings.reminderWeeks) * 7 * 86400)
         return Int((due.timeIntervalSince(now) / 86400).rounded(.up))
     }

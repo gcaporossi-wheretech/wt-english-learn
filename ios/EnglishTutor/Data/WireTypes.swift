@@ -173,6 +173,8 @@ struct AssessRequest: Codable, Sendable, Equatable {
         let id: String
         let closed: [ClosedAnswer]
         let openTranscript: String
+        /// true se ha riascoltato il brano (una volta, v2); nil nei test salvati con la v1. È un'informazione per Opus, non una penalità.
+        var replayed: Bool?
     }
     struct ListeningSection: Codable, Sendable, Equatable { var passages: [ListeningPassage] }
 
@@ -361,6 +363,8 @@ struct AssessmentForm: Codable, Sendable, Equatable {
         let prepSeconds: Int
         let maxSeconds: Int
         let criteria: [String]
+        /// Traccia ("You can talk about"): 2-3 punti mostrati a schermo. Assente nelle forme v1.
+        let outline: [String]?
     }
     struct Speaking: Codable, Sendable, Equatable { let tasks: [SpeakingTask] }
     struct Option: Codable, Sendable, Equatable, Identifiable {
@@ -385,7 +389,7 @@ struct AssessmentForm: Codable, Sendable, Equatable {
         let targetLevel: String?
         let voice: String
         let accent: String?
-        let speed: String               // normal | fast
+        let speed: String               // slow | normal | fast (il test iniziale usa solo slow e normal)
         let text: String
         let questions: [Question]
         let open: OpenQuestion

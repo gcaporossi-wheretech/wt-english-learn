@@ -6,17 +6,18 @@ L'app non ha percorsi di apprendimento: il cuore è la conversazione libera con 
 
 - **Misure confrontabili nel tempo**: stessa struttura, stessa durata, stessa rubrica, stessi modelli e soglie a ogni test. Cambiano solo i contenuti (forme parallele di pari difficoltà), così non si migliora perché si ricorda il test.
 - **Misure oggettive dove esistono**: la pronuncia la misura Azure Speech, l'ascolto si corregge con risposte attese. Claude valuta solo quello che richiede giudizio (parlato spontaneo), con rubrica fissa e output strutturato.
-- **Durata contenuta**: circa 20 minuti, fattibile in una pausa. Si può interrompere e riprendere per sezione.
+- **Durata contenuta**: circa 25 minuti, fattibile in una pausa. Si può interrompere e riprendere per sezione.
+- **Accessibile**: il test iniziale non deve scoraggiare. Parte da brani A2 a velocità lenta e sale fino a B2+, usa parole ad alta frequenza, dà una traccia per il parlato, permette un riascolto per brano e un "Non so" ovunque (didattica §5.8). Un test troppo difficile non misura: restituisce solo "sotto il livello minimo".
 - **Il test non insegna**: durante il test il tutor non corregge. Il feedback arriva alla fine, nel profilo.
 
-## Struttura del test (circa 20 minuti)
+## Struttura del test (circa 25 minuti)
 
 | Sezione | Durata | Cosa fa | Come si misura |
 |---|---|---|---|
-| 1. Lettura ad alta voce | 4 min | 6 frasi e un breve paragrafo tecnico (GIS) da leggere | Azure Pronunciation Assessment **scripted**: accuratezza, fluenza, completezza, prosodia, fonemi deboli. Più preciso del parlato libero perché il testo atteso è noto |
-| 2. Parlato spontaneo | 7 min | 4 compiti da 60-90 secondi: presentarsi e descrivere il proprio ruolo, spiegare un progetto a un non tecnico, sostenere un'opinione, gestire una domanda difficile in una demo | Trascrizione e pronuncia unscripted (Azure) + valutazione di Claude Opus 5.5 con rubrica CEFR in 5 criteri: range, accuratezza grammaticale, fluenza e coerenza, interazione, lessico professionale |
-| 3. Ascolto | 6 min | 5 brani sintetizzati con voci neurali Azure di accenti e velocità diverse: messaggio vocale, pezzo di riunione, domanda da conferenza, accento britannico e americano | 2-3 domande a risposta chiusa per brano, corrette in automatico; più una domanda aperta valutata da Claude |
-| 4. Grammatica e lessico | 3 min | 12 frasi da completare o correggere a voce: tempi verbali, preposizioni, articoli, false friends, ordine delle parole | Risposta attesa con tolleranza, controllata da Claude |
+| 1. Lettura ad alta voce | 4 min | 6 frasi e un breve paragrafo di tema professionale (GIS), con parole semplici, da leggere | Azure Pronunciation Assessment **scripted**: accuratezza, fluenza, completezza, prosodia, fonemi deboli. Più preciso del parlato libero perché il testo atteso è noto |
+| 2. Parlato spontaneo | 8 min | 4 compiti da 90-120 secondi al massimo, ognuno con una traccia di 2-3 punti ("You can talk about") sempre a schermo: presentarsi e descrivere il proprio ruolo, spiegare un progetto a un non tecnico, sostenere un'opinione, gestire una domanda difficile in una demo | Trascrizione e pronuncia unscripted (Azure) + valutazione di Claude Opus 5.5 con rubrica CEFR in 5 criteri: range, accuratezza grammaticale, fluenza e coerenza, interazione, lessico professionale |
+| 3. Ascolto | 7 min | 5 brani sintetizzati con voci neurali Azure, dal più facile (A2) al più difficile (B2+), a velocità lenta (primi tre) o normale (ultimi due), mai veloce: messaggio vocale, pezzo di riunione, domanda da conferenza, telefonata con un partner, comunicazione interna. Ogni brano si può riascoltare una volta | 2-3 domande a risposta chiusa per brano, corrette in automatico; più una domanda aperta valutata da Claude |
+| 4. Grammatica e lessico | 4 min | 12 frasi da completare o correggere a voce, con "Non so" sempre disponibile: tempi verbali, preposizioni, articoli, false friends, ordine delle parole | Risposta attesa con tolleranza, controllata da Claude |
 
 ## Risultato: il profilo
 
@@ -45,7 +46,7 @@ I punti deboli attivi diventano i `weakPoints` che il proxy passa al tutor dalla
 
 ## Dati
 
-Ogni test produce un record (data, forma usata, versione rubrica, modello, misure grezze, profilo). Nell'app iOS stanno in SwiftData (modello `AssessmentResult`, con sync iCloud più avanti) insieme alle sessioni; la PWA resta solo un banco di prova. Il proxy non conserva nulla.
+Ogni test produce un record (data, forma usata, versione rubrica, modello, misure grezze, profilo, e per ogni brano d'ascolto se è stato riascoltato). Nell'app iOS stanno in SwiftData (modello `AssessmentResult`, con sync iCloud più avanti) insieme alle sessioni; la PWA resta solo un banco di prova. Il proxy non conserva nulla.
 
 ## Attività (Jira, epic ENGL-22)
 

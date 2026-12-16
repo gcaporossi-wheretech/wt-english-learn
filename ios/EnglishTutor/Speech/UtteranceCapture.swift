@@ -111,14 +111,16 @@ final class UtteranceCapture {
         pa.enableProsodyAssessment()
         try pa.apply(to: recognizer)
 
-        recognizer.addRecognizingEventHandler { [weak self] _, evt in
+        // @Sendable: l'SDK chiama i gestori su un suo thread. Senza, la closure eredita l'isolamento al
+        // MainActor della classe e il controllo di Swift 6 fa terminare l'app (crash del 16/12/2026).
+        recognizer.addRecognizingEventHandler { @Sendable [weak self] _, evt in
             let text = evt.result.text ?? ""
-            Task { @MainActor in self?.handlePartial(text, gen) }
+            Task { @MainActor [weak self] in self?.handlePartial(text, gen) }
         }
-        recognizer.addRecognizedEventHandler { [weak self] _, evt in
+        recognizer.addRecognizedEventHandler { @Sendable [weak self] _, evt in
             guard evt.result.reason == .recognizedSpeech, let text = evt.result.text, !text.isEmpty else { return }
             let json = evt.result.properties?.getPropertyBy(.speechServiceResponseJsonResult) ?? ""
-            Task { @MainActor in self?.handleRecognized(text, json: json, gen) }
+            Task { @MainActor [weak self] in self?.handleRecognized(text, json: json, gen) }
         }
         try recognizer.startContinuousRecognition()
         self.recognizer = recognizer

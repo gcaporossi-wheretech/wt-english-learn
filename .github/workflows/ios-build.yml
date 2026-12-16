@@ -16,9 +16,9 @@ concurrency:
 
 jobs:
   build:
-    # Apple Silicon: circa tre volte più veloce dell'Intel. Il 14/12/2026 questi runner restavano in
-    # coda; se succede di nuovo, tornare a macos-26-intel.
-    runs-on: macos-26
+    # Intel: i runner macOS arm64 (macos-26) non prendono i job per carenza di capacità. Riprovato il
+    # 16/12/2026 con il repository pubblico: annullato dopo 15 minuti di coda.
+    runs-on: macos-26-intel
     timeout-minutes: 30
     defaults:
       run:

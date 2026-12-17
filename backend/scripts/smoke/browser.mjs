@@ -66,7 +66,18 @@ check("esercizio avviato", true);
 if (real) {
   // Con il tutor vero l'esercizio dura quanti giri decide lui: si risponde finché l'app non torna
   // alla conversazione (il pulsante "Esci dall'esercizio" sparisce) o per al massimo 10 giri.
-  for (let i = 0; i < 10 && (await page.locator("#exitExBtn").isVisible()); i++) await say("I've worked here for ten years.");
+  for (let i = 0; i < 10 && (await page.locator("#exitExBtn").isVisible()); i++) {
+    // Alla chiusura l'app lancia da sola l'analisi e apre la finestra: da lì non si scrive più.
+    if (await page.locator("#reviewDialog[open]").count()) break;
+    try { await say("I've worked here for ten years."); } catch (e) {
+      const state = await page.evaluate(() => ({ review: !!document.querySelector("#reviewDialog[open]"), exit: !document.querySelector("#exitExBtn").hidden, status: document.querySelector("#status").innerText, last: document.querySelector("#transcript").innerText.slice(-300) }));
+      console.log("stato al timeout del giro " + (i + 1) + ": " + JSON.stringify(state));
+      await page.screenshot({ path: `${shots}/pwa-timeout.png` });
+      break;
+    }
+  }
+  await page.waitForFunction(() => !!document.querySelector("#reviewDialog[open]") || document.querySelector("#exitExBtn").hidden, null, { timeout: 130000 }).catch(() => {});
+  if (await page.locator("#reviewDialog[open]").count()) await page.click("#reviewDialog button[value=ok]").catch(() => {});
   await page.waitForTimeout(4000);
   const after = await page.locator("#transcript").innerText();
   check("esercizio svolto con risposte del tutor", after.length > 300, after.slice(-200).replace(/\n/g, " / "));

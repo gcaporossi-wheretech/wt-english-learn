@@ -11,7 +11,9 @@ import SwiftData
 /// - `-uiTestToken <valore>`: salva il valore come token di accesso nel Keychain (mai stampato).
 /// - `-uiTestAutoConversation`: apre da sola la chiacchierata libera e invia un turno testuale (vedi `UITestDriver`).
 /// - `-uiTestAutoExercise`: avvia da solo l'esercizio consigliato (serve `-uiTestSampleData`).
-/// Con uno dei due `-uiTestAuto...` il motore scrive su stdout righe `UITEST ...` a ogni cambio di stato.
+/// - `-uiTestAutoAssessment intro|reading|speaking|listening|grammar`: apre da solo il test di livello e lo porta
+///   all'inizio di quella sezione (serve `-uiTestSkipOnboarding`; vedi `UITestDriver`).
+/// Con uno dei `-uiTestAuto...` il motore scrive su stdout righe `UITEST ...` a ogni cambio di stato.
 enum UITestOptions {
     private static let arguments: [String] = ProcessInfo.processInfo.arguments
 
@@ -20,8 +22,15 @@ enum UITestOptions {
     static var sampleData: Bool { arguments.contains("-uiTestSampleData") }
     static var autoConversation: Bool { arguments.contains("-uiTestAutoConversation") }
     static var autoExercise: Bool { arguments.contains("-uiTestAutoExercise") }
-    /// Vero solo con uno dei due argomenti automatici: attiva diagnostica e tolleranza del microfono.
-    static var diagnostics: Bool { autoConversation || autoExercise }
+    /// Sezione del test di livello da aprire (`intro`, `reading`, `speaking`, `listening`, `grammar`); nil se assente o non valido.
+    static var autoAssessment: String? {
+        guard let index = arguments.firstIndex(of: "-uiTestAutoAssessment"), index + 1 < arguments.count else { return nil }
+        let value: String = arguments[index + 1]
+        let valid: [String] = ["intro", "reading", "speaking", "listening", "grammar"]
+        return valid.contains(value) ? value : nil
+    }
+    /// Vero solo con uno degli argomenti automatici: attiva diagnostica e tolleranza del microfono.
+    static var diagnostics: Bool { autoConversation || autoExercise || autoAssessment != nil }
 
     /// Riga di diagnostica per il log del simulatore. Non fa nulla senza gli argomenti automatici.
     static func log(_ message: String) {
@@ -68,6 +77,10 @@ enum UITestDriver {
 
     static func run(router: AppRouter) async {
         guard UITestOptions.diagnostics else { return }
+        if let target = UITestOptions.autoAssessment {
+            await runAssessment(target: target, router: router)
+            return
+        }
         let engine: ConversationEngine = ConversationEngine.shared
         Task { await monitor(engine) }
         guard UITestOptions.skipOnboarding else {
@@ -103,6 +116,106 @@ enum UITestDriver {
             UITestOptions.log("turno testuale inviato, turni=" + String(engine.session?.turns.count ?? 0))
         } else {
             UITestOptions.log("turno NON inviato: stato=" + describe(engine.state))
+        }
+    }
+
+    // MARK: Test di livello
+
+    private static func describe(_ phase: AssessmentEngine.Phase) -> String {
+        switch phase {
+        case .idle: return "idle"
+        case .preparing: return "preparing"
+        case .intro(let section): return "intro(" + String(section) + ")"
+        case .running: return "running"
+        case .sectionError(let message): return "sectionError(" + message + ")"
+        case .computing: return "computing"
+        case .profileFailed(let message): return "profileFailed(" + message + ")"
+        case .failed(let message): return "failed(" + message + ")"
+        case .completed: return "completed"
+        }
+    }
+
+    private static func runAssessment(target: String, router: AppRouter) async {
+        guard UITestOptions.skipOnboarding else {
+            UITestOptions.log("test serve -uiTestSkipOnboarding: nessun avvio automatico")
+            return
+        }
+        let engine: AssessmentEngine = AssessmentEngine.shared
+        Task { await monitorAssessment(engine) }
+        try? await Task.sleep(for: .seconds(1.5))
+        UITestOptions.log("test avvio test di livello, sezione richiesta=" + target)
+        router.openAssessment()
+        if target == "intro" { return }
+
+        var number: Int = 1
+        if target == "speaking" { number = 2 }
+        if target == "listening" { number = 3 }
+        if target == "grammar" { number = 4 }
+
+        try? await Task.sleep(for: .seconds(1))
+        await engine.prepare(restart: true)
+        guard case .intro = engine.phase else {
+            UITestOptions.log("test preparazione NON riuscita: fase=" + describe(engine.phase))
+            return
+        }
+        UITestOptions.log("test forma scaricata: " + (engine.form?.formId ?? "?") + " versione=" + String(engine.form?.version ?? 0))
+        engine.uiTestJump(toSection: number)
+        try? await Task.sleep(for: .seconds(2.5))
+        UITestOptions.log("test inizio sezione " + String(number))
+        engine.beginSection()
+        if target == "listening" { await driveListening(engine) }
+    }
+
+    /// Brano d'ascolto: lo lascia suonare, poi usa i metodi pubblici del motore come i pulsanti della vista.
+    private static func driveListening(_ engine: AssessmentEngine) async {
+        var replayDone: Bool = false
+        for _ in 0..<1200 {
+            try? await Task.sleep(for: .milliseconds(500))
+            if engine.stepKind == AssessmentEngine.StepKind.question {
+                UITestOptions.log("test prima domanda chiusa visibile: " + engine.currentItemId)
+                return
+            }
+            if case .sectionError = engine.phase { return }
+            if case .failed = engine.phase { return }
+            if engine.canReplay || engine.canContinue {
+                // Si lascia visibile la schermata con i pulsanti prima di toccarli.
+                try? await Task.sleep(for: .seconds(6))
+                if engine.canReplay && !replayDone {
+                    replayDone = true
+                    UITestOptions.log("test simulo Riascolta")
+                    engine.replayPassage()
+                } else if engine.canContinue {
+                    UITestOptions.log("test simulo Vai alle domande")
+                    engine.continueToQuestions()
+                }
+            }
+        }
+    }
+
+    /// Controlla il motore del test ogni 100 ms e scrive una riga a ogni cambiamento (mai il token).
+    private static func monitorAssessment(_ engine: AssessmentEngine) async {
+        var last: String = ""
+        while !Task.isCancelled {
+            var line: String = "test fase=" + describe(engine.phase)
+            line += " sezione=" + String(engine.section)
+            line += " passo=" + engine.stepKind.rawValue
+            line += " n=" + String(engine.stepIndex + 1) + "/" + String(engine.stepCount)
+            line += " item=" + (engine.currentItemId.isEmpty ? "-" : engine.currentItemId)
+            line += " attivita=" + String(describing: engine.activity)
+            line += " opzioni=" + String(engine.options.count)
+            line += " traccia=" + String(engine.outline.count)
+            line += " nonSo=" + (engine.canSkip ? "si" : "no")
+            line += " riascolta=" + (engine.canReplay ? "si" : "no")
+            line += " vaiAlleDomande=" + (engine.canContinue ? "si" : "no")
+            line += " riascoltoUsato=" + (engine.uiTestReplayUsed ? "si" : "no")
+            if !engine.uiTestAudioNote.isEmpty { line += " audio[" + engine.uiTestAudioNote + "]" }
+            if !engine.notices.isEmpty { line += " avvisi[" + engine.notices.joined(separator: " | ") + "]" }
+            if let kind = engine.errorKind { line += " tipoErrore=" + String(describing: kind) }
+            if line != last {
+                UITestOptions.log(line)
+                last = line
+            }
+            try? await Task.sleep(for: .milliseconds(100))
         }
     }
 

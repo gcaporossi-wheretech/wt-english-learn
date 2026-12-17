@@ -93,7 +93,6 @@ Fonti: [documentazione Apple](https://developer.apple.com/documentation/carplay/
 
 - Prima prova sul telefono: la build 4 è su TestFlight dal 15/12/2026 (senza CarPlay), ma ascolto, barge-in e voce non sono ancora stati provati su un dispositivo.
 - Richiesta ad Apple dell'entitlement CarPlay.
-- Schermate di `docs/ux-ui.md` (tab, onboarding, conversazione, riepilogo, esercizi, registro, test, profilo, grafici, impostazioni) sopra le API di `ARCHITETTURA.md`.
 - Verifica in CI della nuova logica (mai compilata) e prova sul telefono di: test di livello (Azure scripted, ascolto con voci), esercizi a voce, promemoria, pausa/ripresa, CarPlay.
 - Pulsante "Termina" in CarPlay: non aggiunto (non risulta che `CPVoiceControlTemplate` ammetta pulsanti nella barra); la fine è a voce.
 - Livello del microfono (`inputLevel`): approssimato dall'attività di riconoscimento; un misuratore vero richiede un flusso audio proprio verso Azure.

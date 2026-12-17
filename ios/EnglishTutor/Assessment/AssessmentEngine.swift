@@ -74,6 +74,11 @@ final class AssessmentEngine {
     private(set) var result: AssessmentResult?
     private(set) var completedResult: AssessmentResult?
     private(set) var form: AssessmentForm?
+    /// Id dell'item mostrato (frase, compito, brano, domanda). Letto solo dalla diagnostica `UITEST`.
+    private(set) var currentItemId = ""
+    /// Solo prove in CI (`-uiTestAutoAssessment`): stato dell'audio del brano e uso del riascolto.
+    private(set) var uiTestAudioNote = ""
+    private(set) var uiTestReplayUsed = false
 
     @ObservationIgnored private let capture = UtteranceCapture()
     @ObservationIgnored private let player = SpeechPlayer()
@@ -285,6 +290,26 @@ final class AssessmentEngine {
         }
     }
 
+    // MARK: - Prove automatiche in CI
+
+    /// Solo con `-uiTestAutoAssessment`, dopo `prepare()`: finge un test in corso arrivato alla sezione `n`
+    /// (come una ripresa con `nextSection` impostato). Il codice delle sezioni resta quello vero.
+    func uiTestJump(toSection n: Int) {
+        guard UITestOptions.autoAssessment != nil, case .intro = phase, let r = result else { return }
+        let target: Int = min(max(n, 1), 4)
+        r.nextSection = target
+        section = target
+        phase = .intro(section: target)
+    }
+
+    /// Solo prove in CI: tiene ferma la schermata per qualche secondo prima di usare il microfono,
+    /// così si fa in tempo a catturarla. Senza l'argomento non fa nulla.
+    private func uiTestHold(_ label: String) async {
+        guard UITestOptions.autoAssessment != nil else { return }
+        UITestOptions.log("test pausa di 25 s prima del microfono (" + label + ")")
+        try? await Task.sleep(for: .seconds(25))
+    }
+
     // MARK: - Esecuzione delle sezioni
 
     private func startRun(_ n: Int) {
@@ -312,8 +337,20 @@ final class AssessmentEngine {
         resetStep()
         do {
             guard let client = ProxyClient.current else { throw ProxyError.tokenMissing }
-            guard await AudioSessionManager.requestMicrophone() else { throw ProxyError.microphoneDenied }
-            try AudioSessionManager.activate()
+            if UITestOptions.autoAssessment != nil {
+                // Solo prove in CI: senza microfono si prosegue lo stesso e si registra cosa succede.
+                let granted: Bool = await AudioSessionManager.requestMicrophone()
+                UITestOptions.log("test microfono permesso=" + (granted ? "si" : "no"))
+                do {
+                    try AudioSessionManager.activate()
+                    UITestOptions.log("test sessione audio attivata")
+                } catch {
+                    UITestOptions.log("test sessione audio ERRORE: " + String(describing: error))
+                }
+            } else {
+                guard await AudioSessionManager.requestMicrophone() else { throw ProxyError.microphoneDenied }
+                try AudioSessionManager.activate()
+            }
             switch n {
             case 1: try await runReading(client)
             case 2: try await runSpeaking(client)
@@ -354,6 +391,10 @@ final class AssessmentEngine {
         if n < 4 {
             section = n + 1
             phase = .intro(section: n + 1)
+        } else if UITestOptions.autoAssessment != nil {
+            // Prova in CI: le sezioni precedenti non sono state svolte, il profilo non va chiesto a Opus.
+            UITestOptions.log("test ultima sezione conclusa: profilo NON richiesto (prova automatica)")
+            phase = .idle
         } else {
             await finalize()
         }
@@ -414,7 +455,7 @@ final class AssessmentEngine {
             repeat {
                 rereadRequested = false
                 setStep(.reading, title: isParagraph ? "Brano finale" : "Frase \(i + 1) di \(items.count - 1)",
-                        prompt: item.text, instruction: "Leggi ad alta voce.")
+                        prompt: item.text, instruction: "Leggi ad alta voce.", id: item.id)
                 canReread = !rereadUsed
                 output = try await listen(client, config)
             } while rereadRequested
@@ -437,7 +478,7 @@ final class AssessmentEngine {
             let taskOutline: [String] = task.outline ?? []
             setStep(.speakingPrep, title: "Compito \(i + 1) di \(tasks.count)", prompt: task.prompt,
                     instruction: "Ascolta la consegna e leggi la traccia: hai qualche secondo per pensare.",
-                    outline: taskOutline)
+                    outline: taskOutline, id: task.id)
             activity = .playing
             await player.speakOnce(task.prompt, client: client)
             try Task.checkCancellation()
@@ -448,7 +489,7 @@ final class AssessmentEngine {
                 left -= 1
             }
             setStep(.speaking, title: "Compito \(i + 1) di \(tasks.count)", prompt: task.prompt,
-                    instruction: "Parla. Quando hai finito, tocca «Ho finito».", outline: taskOutline)
+                    instruction: "Parla. Quando hai finito, tocca «Ho finito».", outline: taskOutline, id: task.id)
             canFinish = true
             startTicker(seconds: task.maxSeconds)
             let output = try await listen(client, .init(
@@ -491,20 +532,30 @@ final class AssessmentEngine {
         for (i, passage) in passages.enumerated() {
             stepIndex = i
             let passageTitle: String = "Brano \(i + 1) di \(passages.count)"
-            setStep(.listening, title: passageTitle, prompt: "", instruction: "Ascolta il brano.")
+            setStep(.listening, title: passageTitle, prompt: "", instruction: "Ascolta il brano.", id: passage.id)
             activity = .processing
+            uiTestReplayUsed = false
+            let fetchStart: Date = Date()
             guard let audio = try await audioTasks[i].value else {
+                uiTestAudioNote = "scaricato=no (voce non supportata dal server)"
                 notices.append("Sezione ascolto saltata: il server non ha le voci del test.")
                 return
             }
+            let fetchMs: Int = Int(Date().timeIntervalSince(fetchStart) * 1000)
+            let audioInfo: String = "brano=" + passage.id + " velocita=" + passage.speed + " scaricato=si byte=" + String(audio.count)
+                + " attesaScaricamentoMs=" + String(fetchMs)
+            uiTestAudioNote = audioInfo + " riprodotto=in corso"
             activity = .playing
-            await player.speakOnce(audio: audio)
+            let playStart: Date = Date()
+            let played: Bool = await player.speakOnce(audio: audio)
+            let playMs: Int = Int(Date().timeIntervalSince(playStart) * 1000)
+            uiTestAudioNote = audioInfo + " riprodotto=" + (played ? "si" : "no") + " durataMs=" + String(playMs)
             try Task.checkCancellation()
 
             // Riascolto: una volta sola per brano, con l'audio già scaricato (nessuna seconda chiamata al proxy).
             var replayed = false
             setStep(.listening, title: passageTitle, prompt: "",
-                    instruction: "Hai sentito il brano. Puoi riascoltarlo una volta sola, poi rispondi alle domande.")
+                    instruction: "Hai sentito il brano. Puoi riascoltarlo una volta sola, poi rispondi alle domande.", id: passage.id)
             activity = .idle
             canReplay = true
             canContinue = true
@@ -514,9 +565,13 @@ final class AssessmentEngine {
             canContinue = false
             if wantsReplay {
                 replayed = true
-                setStep(.listening, title: passageTitle, prompt: "", instruction: "Ascolta di nuovo il brano.")
+                uiTestReplayUsed = true
+                setStep(.listening, title: passageTitle, prompt: "", instruction: "Ascolta di nuovo il brano.", id: passage.id)
                 activity = .playing
-                await player.speakOnce(audio: audio)
+                let replayStart: Date = Date()
+                let replayPlayed: Bool = await player.speakOnce(audio: audio)
+                let replayMs: Int = Int(Date().timeIntervalSince(replayStart) * 1000)
+                uiTestAudioNote = audioInfo + " riascolto=si riprodotto=" + (replayPlayed ? "si" : "no") + " durataMs=" + String(replayMs)
                 try Task.checkCancellation()
             }
 
@@ -524,7 +579,7 @@ final class AssessmentEngine {
             for (qi, q) in passage.questions.enumerated() {
                 setStep(.question, title: "\(passageTitle) · domanda \(qi + 1) di \(passage.questions.count)",
                         prompt: q.text, instruction: "Rispondi con A, B o C, a voce o toccando. Se non lo sai, tocca «Non so».",
-                        options: q.options)
+                        options: q.options, id: q.id)
                 canSkip = true
                 let chosen = try await askClosed(client, q)
                 canSkip = false
@@ -532,7 +587,7 @@ final class AssessmentEngine {
             }
 
             setStep(.openQuestion, title: "\(passageTitle) · domanda aperta",
-                    prompt: passage.open.text, instruction: "Rispondi a voce, con frasi semplici. Se non lo sai, tocca «Non so».")
+                    prompt: passage.open.text, instruction: "Rispondi a voce, con frasi semplici. Se non lo sai, tocca «Non so».", id: passage.open.id)
             canSkip = true
             skipRequested = false
             activity = .playing
@@ -578,6 +633,8 @@ final class AssessmentEngine {
         let driver = Task { [weak self] in
             guard let self else { return }
             await self.player.speakOnce(spoken, client: client)
+            if Task.isCancelled { return }
+            await self.uiTestHold("domanda chiusa")
             if Task.isCancelled { return }
             for attempt in 0..<2 {
                 self.activity = .listening
@@ -637,7 +694,7 @@ final class AssessmentEngine {
         var answers: [AssessRequest.GrammarAnswer] = []
         for (i, item) in items.enumerated() {
             stepIndex = i
-            setStep(.grammar, title: "Frase \(i + 1) di \(items.count)", prompt: item.prompt, instruction: item.instruction)
+            setStep(.grammar, title: "Frase \(i + 1) di \(items.count)", prompt: item.prompt, instruction: item.instruction, id: item.id)
             canSkip = true
             skipRequested = false
             activity = .playing
@@ -667,6 +724,8 @@ final class AssessmentEngine {
     /// Ascolta una risposta. Ritorna nil solo se la registrazione è stata interrotta da "Rileggi" o "Non so";
     /// negli altri casi di annullamento (uscita dal test) lancia `CancellationError`.
     private func listen(_ client: ProxyClient, _ config: UtteranceCapture.Config) async throws -> UtteranceCapture.Output? {
+        await uiTestHold("registrazione")
+        try Task.checkCancellation()
         let token = try await speechToken(client)
         activity = .listening
         partialText = ""
@@ -678,7 +737,8 @@ final class AssessmentEngine {
     }
 
     private func setStep(_ kind: StepKind, title: String, prompt: String, instruction: String,
-                         options: [AssessmentForm.Option] = [], outline: [String] = []) {
+                         options: [AssessmentForm.Option] = [], outline: [String] = [], id: String = "") {
+        currentItemId = id
         stepKind = kind
         stepTitle = title
         promptText = prompt
@@ -696,6 +756,7 @@ final class AssessmentEngine {
     }
 
     private func resetStep() {
+        currentItemId = ""
         stepKind = .none
         stepTitle = ""
         promptText = ""

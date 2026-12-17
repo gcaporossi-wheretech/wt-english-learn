@@ -12,6 +12,8 @@ struct TopicPickerView: View {
     @State private var isLoading = true
     @State private var errorMessage: String?
     @State private var ownText = ""
+    /// Tema aperto per leggere il riassunto completo e la frase d'apertura.
+    @State private var expandedId: String?
 
     var body: some View {
         NavigationStack {
@@ -19,6 +21,7 @@ struct TopicPickerView: View {
                 ownSection
                 newsSection
             }
+            .listSectionSpacing(.compact)
             .navigationTitle("Argomento")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -29,34 +32,48 @@ struct TopicPickerView: View {
             .task { await load() }
         }
         .presentationDetents([.large])
+        .capDynamicType()
     }
 
+    private var trimmedOwn: String {
+        ownText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func startOwn() {
+        guard !trimmedOwn.isEmpty else { return }
+        onPick(ProxyClient.Topic.own(trimmedOwn))
+        dismiss()
+    }
+
+    /// Una riga sola: campo di testo, pulsante a voce a destra. Il tasto Invio avvia l'argomento scritto.
     private var ownSection: some View {
         Section("Il tuo argomento") {
+            HStack(spacing: 10) {
+                TextField("Scrivi un argomento", text: $ownText)
+                    .appFont(.body)
+                    .textInputAutocapitalization(.sentences)
+                    .submitLabel(.go)
+                    .onSubmit { startOwn() }
+                Button("Parla di questo") { startOwn() }
+                    .appFont(.callout, weight: .semibold)
+                    .buttonStyle(.borderless)
+                    .disabled(trimmedOwn.isEmpty)
+            }
             Button {
                 onPick(nil)
                 dismiss()
             } label: {
                 Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Scelgo io a voce").font(.headline)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Scelgo io a voce").appFont(.body).foregroundStyle(AppColor.fg)
                         Text("Avvia e di' al tutor di cosa vuoi parlare.")
-                            .font(.callout)
+                            .appFont(.caption)
                             .foregroundStyle(AppColor.fgMuted)
                     }
                 } icon: {
                     Image(systemName: "mic.fill")
                 }
             }
-            TextField("Oppure scrivi un argomento", text: $ownText)
-                .textInputAutocapitalization(.sentences)
-            Button("Parla di questo") {
-                let trimmed = ownText.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !trimmed.isEmpty else { return }
-                onPick(ProxyClient.Topic.own(trimmed))
-                dismiss()
-            }
-            .disabled(ownText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
     }
 
@@ -66,26 +83,22 @@ struct TopicPickerView: View {
             if isLoading {
                 HStack(spacing: 12) {
                     ProgressView()
-                    Text("Cerco le notizie di oggi…")
+                    Text("Cerco le notizie di oggi…").appFont(.callout)
                 }
             } else if let errorMessage {
-                VStack(spacing: 12) {
+                VStack(spacing: 8) {
                     ContentUnavailableView("Notizie non disponibili", systemImage: "wifi.exclamationmark",
                                            description: Text(errorMessage))
                     Button("Riprova") { Task { await load() } }
                 }
             } else if topics.isEmpty {
                 Text("Oggi non ho trovato temi. Riprova più tardi.")
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
                 Button("Riprova") { Task { await load() } }
             } else {
                 ForEach(topics) { (topic: ProxyClient.Topic) in
-                    Button {
-                        onPick(topic)
-                        dismiss()
-                    } label: {
-                        topicRow(topic)
-                    }
+                    topicRow(topic)
                 }
             }
         }
@@ -93,12 +106,58 @@ struct TopicPickerView: View {
 
     private func topicRow(_ topic: ProxyClient.Topic) -> some View {
         let meta: String = [topic.area, topic.source].compactMap { $0 }.joined(separator: " · ")
+        let isOpen: Bool = expandedId == topic.id
         return VStack(alignment: .leading, spacing: 4) {
-            Text(topic.title).font(.headline).foregroundStyle(AppColor.fg)
-            Text(topic.summary).font(.callout).foregroundStyle(AppColor.fgMuted).lineLimit(3)
-            Text(meta).font(.caption).foregroundStyle(AppColor.fgMuted)
+            HStack(alignment: .top, spacing: 8) {
+                Button {
+                    onPick(topic)
+                    dismiss()
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(topic.title)
+                            .appFont(.headline)
+                            .foregroundStyle(AppColor.fg)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(meta)
+                            .appFont(.caption)
+                            .foregroundStyle(AppColor.accent)
+                            .lineLimit(1)
+                        if !isOpen {
+                            Text(topic.summary)
+                                .appFont(.subheadline)
+                                .foregroundStyle(AppColor.fgMuted)
+                                .lineLimit(1)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                Button {
+                    expandedId = isOpen ? nil : topic.id
+                } label: {
+                    Image(systemName: isOpen ? "chevron.up.circle" : "chevron.down.circle")
+                        .appFont(.title3)
+                        .foregroundStyle(AppColor.fgMuted)
+                        .frame(width: 32, height: 32)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isOpen ? "Nascondi i dettagli" : "Mostra i dettagli")
+            }
+            if isOpen {
+                Text(topic.summary)
+                    .appFont(.subheadline)
+                    .foregroundStyle(AppColor.fg)
+                if !topic.opener.isEmpty {
+                    Text("Il tutor comincia con: \u{201C}\(topic.opener)\u{201D}")
+                        .appFont(.footnote)
+                        .foregroundStyle(AppColor.fgMuted)
+                }
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 2)
     }
 
     private func load() async {

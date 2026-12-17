@@ -84,6 +84,7 @@ jobs:
           shot 05-progressi -uiTestSkipOnboarding -uiTestSampleData -uiTestTab progressi
           shot 06-impostazioni -uiTestSkipOnboarding -uiTestSampleData -uiTestSettings
           shot 07-vuota-progressi -uiTestSkipOnboarding -uiTestTab progressi
+          shot 07b-scegli-argomento -uiTestSkipOnboarding -uiTestToken "$APP_TOKEN" -uiTestTopicPicker
           # Conversazione ed esercizio veri contro il proxy (turno utente inviato come testo: in CI non
           # c'è microfono). Servono il secret APP_TOKEN e la variabile PROXY_BASE_URL.
           if [ -n "$APP_TOKEN" ]; then

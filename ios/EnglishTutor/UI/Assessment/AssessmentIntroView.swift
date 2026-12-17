@@ -20,16 +20,16 @@ struct AssessmentIntroView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text("Test di livello")
-                    .font(.largeTitle.bold())
+                    .appFont(.largeTitle, weight: .bold)
                     .foregroundStyle(AppColor.fg)
                     .accessibilityAddTraits(.isHeader)
                 Text("Quattro sezioni, circa 25 minuti in tutto. Puoi fermarti e riprendere da dove sei rimasto. Durante il test il tutor non corregge: il feedback arriva alla fine.")
-                    .font(.body)
+                    .appFont(.body)
                     .foregroundStyle(AppColor.fg)
                 Text("Non è un esame: parti dalle cose facili e il test sale piano piano. Se una domanda è troppo difficile tocca «Non so» e vai avanti. Nell'ascolto puoi riascoltare ogni brano una volta.")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fg)
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(AssessmentEngine.sections) { (s: AssessmentEngine.SectionInfo) in
@@ -38,12 +38,12 @@ struct AssessmentIntroView: View {
                 }
                 .cardStyle()
                 Label("Cerca un posto silenzioso e usa le cuffie se puoi.", systemImage: "headphones")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
                 buttons
                 if !hasCompletedTest {
                     Text("Il test iniziale va fatto due volte a pochi giorni di distanza per tarare la misura.")
-                        .font(.footnote)
+                        .appFont(.footnote)
                         .foregroundStyle(AppColor.fgMuted)
                 }
             }
@@ -55,7 +55,7 @@ struct AssessmentIntroView: View {
         let icon: String = s.number >= 1 && s.number <= Self.icons.count ? Self.icons[s.number - 1] : "checklist"
         return Label {
             Text("\(s.number) \(s.title), \(s.minutes) min")
-                .font(.body)
+                .appFont(.body)
                 .foregroundStyle(AppColor.fg)
         } icon: {
             Image(systemName: icon).foregroundStyle(AppColor.accent)
@@ -68,7 +68,7 @@ struct AssessmentIntroView: View {
             let section: Int = min(max(running.nextSection, 1), 4)
             if running.isStale() {
                 Text("Il test in corso è fermo da più di 7 giorni: conviene ricominciare.")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
                 BigActionButton(title: "Ricomincia", systemImage: "arrow.counterclockwise") { onStart(true) }
             } else {

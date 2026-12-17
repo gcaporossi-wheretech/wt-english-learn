@@ -11,18 +11,18 @@ struct ScoreRing: View {
         let clamped: Int = min(max(value, 0), 100)
         VStack(spacing: 4) {
             ZStack {
-                Circle().stroke(AppColor.fgMuted.opacity(0.2), lineWidth: 6)
+                Circle().stroke(AppColor.fgMuted.opacity(0.2), lineWidth: 5)
                 Circle()
                     .trim(from: 0, to: CGFloat(clamped) / 100.0)
-                    .stroke(Score.color(clamped), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                    .stroke(Score.color(clamped), style: StrokeStyle(lineWidth: 5, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 Text("\(clamped)")
-                    .font(.title2.bold().monospacedDigit())
+                    .appFont(.title2, weight: .bold, monospacedDigit: true)
                     .foregroundStyle(AppColor.fg)
             }
-            .frame(width: 72, height: 72)
+            .frame(width: 60, height: 60)
             Text(label)
-                .font(.caption)
+                .appFont(.caption)
                 .foregroundStyle(AppColor.fgMuted)
                 .multilineTextAlignment(.center)
         }
@@ -39,11 +39,11 @@ struct ScoreChip: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Text(label).font(.caption).foregroundStyle(AppColor.fg)
-            Text("\(value)").font(.footnote.bold().monospacedDigit()).foregroundStyle(Score.color(value))
+            Text(label).appFont(.caption).foregroundStyle(AppColor.fg)
+            Text("\(value)").appFont(.footnote, weight: .bold, monospacedDigit: true).foregroundStyle(Score.color(value))
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
         .background(Score.color(value).opacity(0.14), in: Capsule())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
@@ -59,12 +59,12 @@ struct CEFRBadge: View {
     var body: some View {
         let text: String = level ?? "n/d"
         let spoken: String = level.map { $0.replacingOccurrences(of: "+", with: " più") } ?? "non valutabile"
-        let font: Font = large ? Font.title2.bold() : Font.headline
+        let style: AppText = large ? AppText.title2 : AppText.headline
         Text(text)
-            .font(font)
+            .appFont(style, weight: Font.Weight.bold)
             .foregroundStyle(AppColor.accent)
-            .padding(.horizontal, large ? 16 : 10)
-            .padding(.vertical, large ? 8 : 4)
+            .padding(.horizontal, large ? 14 : 10)
+            .padding(.vertical, large ? 6 : 3)
             .background(AppColor.accent.opacity(0.12), in: Capsule())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Livello \(spoken)")
@@ -77,10 +77,10 @@ struct CategoryTag: View {
 
     var body: some View {
         Text(Taxonomy.shared.titleIt(categoryId))
-            .font(.caption.bold())
+            .appFont(.caption, weight: .bold)
             .foregroundStyle(AppColor.accent)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
             .background(AppColor.accent.opacity(0.12), in: Capsule())
     }
 }
@@ -93,10 +93,10 @@ struct PhonemeChip: View {
     var body: some View {
         let text: String = score.map { "/\(ipa)/ \($0)" } ?? "/\(ipa)/"
         Text(text)
-            .font(.footnote.monospacedDigit())
+            .appFont(.footnote, monospacedDigit: true)
             .foregroundStyle(AppColor.warn)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
             .background(AppColor.warn.opacity(0.14), in: Capsule())
             .accessibilityLabel("Suono \(ipa)")
     }
@@ -107,10 +107,10 @@ struct SectionHeader: View {
 
     var body: some View {
         Text(title)
-            .font(.headline)
+            .appFont(.headline)
             .foregroundStyle(AppColor.fg)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 8)
+            .padding(.top, 4)
             .accessibilityAddTraits(.isHeader)
     }
 }
@@ -131,7 +131,7 @@ struct StepIndicator: View {
                 }
             }
             if let label {
-                Text(label).font(.footnote).foregroundStyle(AppColor.fgMuted)
+                Text(label).appFont(.footnote).foregroundStyle(AppColor.fgMuted)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -147,14 +147,14 @@ struct StateBanner: View {
     var action: (() -> Void)? = nil
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 10) {
             Image(systemName: systemImage)
                 .foregroundStyle(AppColor.warn)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 8) {
-                Text(message).font(.callout).foregroundStyle(AppColor.fg)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(message).appFont(.callout).foregroundStyle(AppColor.fg)
                 if let actionTitle, let action {
-                    Button(actionTitle, action: action).font(.callout.bold())
+                    Button(actionTitle, action: action).appFont(.callout, weight: .bold)
                 }
             }
         }
@@ -162,21 +162,24 @@ struct StateBanner: View {
     }
 }
 
-/// Stile dei pulsanti grandi (altezza minima 60).
+/// Stile dei pulsanti grandi (altezza 48, oppure 44 nella versione compatta).
 struct BigButtonStyle: ButtonStyle {
     enum Kind { case primary, secondary, destructive }
     let kind: Kind
+    var compact: Bool = false
 
     func makeBody(configuration: Configuration) -> some View {
         let fill: Color = kind == .primary ? AppColor.accent : (kind == .destructive ? AppColor.bad.opacity(0.12) : AppColor.accent.opacity(0.12))
         let text: Color = kind == .primary ? AppColor.onAccent : (kind == .destructive ? AppColor.bad : AppColor.accent)
+        let height: CGFloat = compact ? AppMetric.compactButtonHeight : AppMetric.buttonHeight
         return configuration.label
-            .font(.headline)
+            .appFont(.headline)
             .foregroundStyle(text)
             .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: 60)
-            .padding(.horizontal, 16)
-            .background(fill, in: RoundedRectangle(cornerRadius: 16))
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, minHeight: height)
+            .padding(.horizontal, 12)
+            .background(fill, in: RoundedRectangle(cornerRadius: 12))
             .opacity(configuration.isPressed ? 0.75 : 1.0)
     }
 }
@@ -185,13 +188,14 @@ struct BigActionButton: View {
     let title: String
     let systemImage: String
     var kind: BigButtonStyle.Kind = .primary
+    var compact: Bool = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Label(title, systemImage: systemImage)
         }
-        .buttonStyle(BigButtonStyle(kind: kind))
+        .buttonStyle(BigButtonStyle(kind: kind, compact: compact))
     }
 }
 
@@ -216,7 +220,7 @@ struct DeltaLabel: View {
             if let symbol { Image(systemName: symbol).accessibilityHidden(true) }
             Text(text).monospacedDigit()
         }
-        .font(.footnote.bold())
+        .appFont(.footnote, weight: .bold)
         .foregroundStyle(color)
         .accessibilityLabel(spokenText)
     }

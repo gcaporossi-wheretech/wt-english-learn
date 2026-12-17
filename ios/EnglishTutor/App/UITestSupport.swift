@@ -7,6 +7,8 @@ import SwiftData
 /// - `-uiTestSkipOnboarding`: non presenta l'onboarding.
 /// - `-uiTestTab parla|esercizi|sessioni|progressi`: scheda iniziale.
 /// - `-uiTestSettings`: apre subito le Impostazioni (da usare insieme a `-uiTestSkipOnboarding`).
+/// - `-uiTestTopicPicker`: apre subito la scelta dell'argomento, come il pulsante "Scegli un argomento" (da usare insieme
+///   a `-uiTestSkipOnboarding`).
 /// - `-uiTestSampleData`: archivio SwiftData in memoria con dati d'esempio (vedi `UITestSupport`).
 /// - `-uiTestToken <valore>`: salva il valore come token di accesso nel Keychain (mai stampato).
 /// - `-uiTestAutoConversation`: apre da sola la chiacchierata libera e invia un turno testuale (vedi `UITestDriver`).
@@ -19,6 +21,8 @@ enum UITestOptions {
 
     static var skipOnboarding: Bool { arguments.contains("-uiTestSkipOnboarding") }
     static var openSettings: Bool { arguments.contains("-uiTestSettings") }
+    /// Apre da sola la scelta dell'argomento; richiede `-uiTestSkipOnboarding`.
+    static var openTopicPicker: Bool { arguments.contains("-uiTestTopicPicker") && skipOnboarding }
     static var sampleData: Bool { arguments.contains("-uiTestSampleData") }
     static var autoConversation: Bool { arguments.contains("-uiTestAutoConversation") }
     static var autoExercise: Bool { arguments.contains("-uiTestAutoExercise") }

@@ -31,6 +31,7 @@ struct ExercisesView: View {
             }
             .screenBackground()
             .navigationTitle("Esercizi")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 
@@ -70,10 +71,10 @@ struct ExercisesView: View {
     private func recommendedCard(_ point: WeakPoint) -> some View {
         let proposal: ExerciseProposal? = WeakPointRegistry.shared.exercise(forKey: point.key)
         return VStack(alignment: .leading, spacing: 8) {
-            Text(point.label).font(.headline).foregroundStyle(AppColor.fg).englishText()
+            Text(point.label).appFont(.headline).foregroundStyle(AppColor.fg).englishText()
             if let proposal {
                 Text("\(proposal.minutes) minuti · \(proposal.exerciseTitleIt)")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
                 Button("Inizia") { router.startExercise(proposal) }
                     .buttonStyle(.borderedProminent)

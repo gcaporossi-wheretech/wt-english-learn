@@ -58,7 +58,7 @@ struct WeakPointsView: View {
         List {
             Section {
                 Text("Il tutor presta più attenzione a questi punti nelle correzioni e nei primi minuti di conversazione.")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
             } header: {
                 Text("Su cosa insiste il tutor")
@@ -150,15 +150,15 @@ struct WeakPointDetailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(point.label).font(.title2.bold()).foregroundStyle(AppColor.fg).englishText()
+            Text(point.label).appFont(.title2, weight: .bold).foregroundStyle(AppColor.fg).englishText()
             AdaptiveStack(spacing: 8) {
                 CategoryTag(categoryId: point.category)
                 Text(WeakPointStats.statusLabel(point.status))
-                    .font(.footnote)
+                    .appFont(.footnote)
                     .foregroundStyle(AppColor.fgMuted)
             }
             if let text = Taxonomy.shared.category(point.category)?.description, !text.isEmpty {
-                Text(text).font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text(text).appFont(.callout).foregroundStyle(AppColor.fgMuted)
             }
         }
     }
@@ -206,7 +206,7 @@ struct WeakPointDetailView: View {
                             SessionDetailView(session: linked)
                         } label: {
                             Label("Vai alla sessione del \(Fmt.day(linked.startedAt))", systemImage: "clock.arrow.circlepath")
-                                .font(.footnote)
+                                .appFont(.footnote)
                                 .frame(minHeight: 44, alignment: .leading)
                         }
                     }

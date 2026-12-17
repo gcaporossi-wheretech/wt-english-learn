@@ -65,8 +65,9 @@ struct PronunciationStrip: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            AdaptiveStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 112), spacing: 6, alignment: .leading)],
+                      alignment: .leading, spacing: 6) {
                 ScoreChip(label: "Pronuncia", value: scores.overall)
                 ScoreChip(label: "Accuratezza", value: scores.accuracy)
                 ScoreChip(label: "Fluenza", value: scores.fluency)
@@ -85,12 +86,12 @@ struct PronunciationStrip: View {
     private var weakWords: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Da curare")
-                .font(.caption)
+                .appFont(.caption)
                 .foregroundStyle(AppColor.fgMuted)
             ForEach(shownWords, id: \.word) { (w: PronunciationSummary.Word) in
                 HStack(spacing: 6) {
                     Text(w.word)
-                        .font(.footnote.bold())
+                        .appFont(.footnote, weight: .bold)
                         .foregroundStyle(AppColor.warn)
                         .englishText()
                     ForEach(w.phonemes, id: \.p) { (ph: PronunciationSummary.Phoneme) in
@@ -99,6 +100,69 @@ struct PronunciationStrip: View {
                 }
             }
         }
+    }
+}
+
+/// Punteggi dell'ultimo turno su una riga sola (colore solo sul numero) e, sotto, al massimo due parole da curare.
+/// Toccando la riga si apre il foglio con il dettaglio.
+struct PronunciationLine: View {
+    let summary: PronunciationSummary
+
+    @State private var showWords = false
+
+    private func part(_ label: String, _ value: Int) -> AttributedString {
+        var text = AttributedString(label + " ")
+        var number = AttributedString(String(value))
+        number.foregroundColor = Score.color(value)
+        text.append(number)
+        return text
+    }
+
+    private var scoresText: AttributedString {
+        var out: AttributedString = part("Pronuncia", summary.overall)
+        out.append(AttributedString(" · "))
+        out.append(part("Acc.", summary.accuracy))
+        out.append(AttributedString(" · "))
+        out.append(part("Flu.", summary.fluency))
+        if let p = summary.prosody {
+            out.append(AttributedString(" · "))
+            out.append(part("Pros.", p))
+        }
+        return out
+    }
+
+    private var weakWordsText: String {
+        let names: [String] = summary.words.prefix(2).map { (w: PronunciationSummary.Word) -> String in w.word }
+        return "Da curare: " + names.joined(separator: ", ")
+    }
+
+    var body: some View {
+        Button {
+            if !summary.words.isEmpty { showWords = true }
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(scoresText)
+                    .appFont(.caption, monospacedDigit: true)
+                    .foregroundStyle(AppColor.fgMuted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                if !summary.words.isEmpty {
+                    Text(weakWordsText)
+                        .appFont(.caption)
+                        .foregroundStyle(AppColor.warn)
+                        .englishText()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $showWords) { WeakWordsSheet(summary: summary) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Pronuncia \(summary.overall), accuratezza \(summary.accuracy), fluenza \(summary.fluency)")
+        .accessibilityHint(summary.words.isEmpty ? "" : "Mostra le parole da curare")
     }
 }
 
@@ -116,12 +180,13 @@ struct TurnBubble: View {
         let opensWords: Bool = showPronunciation && !(summary?.words.isEmpty ?? true)
         let traits: AccessibilityTraits = opensWords ? AccessibilityTraits.isButton : AccessibilityTraits()
         let hint: String = opensWords ? "Mostra le parole da curare" : ""
-        VStack(alignment: isUser ? .trailing : .leading, spacing: 6) {
+        VStack(alignment: isUser ? .trailing : .leading, spacing: 4) {
             Text(attributedContent(summary))
-                .font(.body)
+                .appFont(.transcript)
                 .foregroundStyle(AppColor.fg)
                 .englishText()
-                .padding(12)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
                 .background(isUser ? AppColor.surface : AppColor.tutorBubble, in: RoundedRectangle(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.primary.opacity(isUser ? 0.08 : 0), lineWidth: 1))
                 .contentShape(RoundedRectangle(cornerRadius: 12))
@@ -206,6 +271,7 @@ struct WeakWordsSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .capDynamicType()
     }
 
     private func wordRow(_ w: PronunciationSummary.Word) -> some View {
@@ -215,12 +281,12 @@ struct WeakWordsSheet: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(w.word)
-                    .font(.headline)
+                    .appFont(.headline)
                     .foregroundStyle(AppColor.fg)
                     .englishText()
                 Spacer()
                 Text("\(w.accuracy)")
-                    .font(.headline.monospacedDigit())
+                    .appFont(.headline, monospacedDigit: true)
                     .foregroundStyle(Score.color(w.accuracy))
             }
             if !w.phonemes.isEmpty {

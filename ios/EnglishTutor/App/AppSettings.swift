@@ -11,6 +11,7 @@ enum SettingsKey {
     static let reminderSnoozedUntil = "reminderSnoozedUntil"  // secondi dal 1970, "Più tardi" della card promemoria
     static let initialVoiceSpeed = "initialVoiceSpeed"        // "auto" | "normal" | "slow"
     static let turnPauseMs = "turnPauseMs"                    // 1500 | 2500 | 4000
+    static let micSensitivity = "micSensitivity"              // "low" | "medium" | "high"
     static let legacyWeakPoints = "weakPoints"
 }
 
@@ -26,6 +27,7 @@ enum AppSettings {
             SettingsKey.reminderEnabled: false,
             SettingsKey.reminderWeeks: 4,
             SettingsKey.hapticsEnabled: true,
+            SettingsKey.micSensitivity: "low",
         ])
     }
 
@@ -98,6 +100,13 @@ enum AppSettings {
         let stored: Int = defaults.integer(forKey: SettingsKey.turnPauseMs)
         let ms: Int = stored == 1500 || stored == 4000 ? stored : 2500
         return Duration.milliseconds(ms)
+    }
+
+    /// Sensibilità del microfono: `low` (predefinita) accetta solo voce vicina, `high` lascia passare tutto.
+    /// Con cuffie o auricolari il cancello non si usa, qualunque sia il valore (vedi `MicrophoneGate`).
+    static var micSensitivity: MicSensitivity {
+        get { MicSensitivity(rawValue: defaults.string(forKey: SettingsKey.micSensitivity) ?? "low") ?? .low }
+        set { defaults.set(newValue.rawValue, forKey: SettingsKey.micSensitivity) }
     }
 
     /// Vecchio campo libero dei punti deboli (prima del registro).

@@ -22,9 +22,9 @@ struct SessionDetailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(SessionLabels.title(session)).font(.headline).foregroundStyle(AppColor.fg)
+            Text(SessionLabels.title(session)).appFont(.headline).foregroundStyle(AppColor.fg)
             Text("\(Fmt.dayTime(session.startedAt)) · \(Fmt.duration(session.duration))")
-                .font(.callout)
+                .appFont(.callout)
                 .foregroundStyle(AppColor.fgMuted)
         }
     }
@@ -42,7 +42,7 @@ struct SessionDetailView: View {
         if analysis.isRunning(session) {
             HStack(spacing: 12) {
                 ProgressView()
-                Text("Sto analizzando la sessione…").font(.callout)
+                Text("Sto analizzando la sessione…").appFont(.callout)
             }
             .cardStyle()
         } else if session.analysisState == .done {
@@ -50,20 +50,20 @@ struct SessionDetailView: View {
                 SessionSummaryView(session: session)
             } label: {
                 Label("Vedi riepilogo", systemImage: "doc.text.magnifyingglass")
-                    .font(.headline)
+                    .appFont(.headline)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .cardStyle()
             }
             .buttonStyle(.plain)
         } else if session.analysisState == .tooShort {
             Text("Sessione troppo breve per un riepilogo.")
-                .font(.callout)
+                .appFont(.callout)
                 .foregroundStyle(AppColor.fgMuted)
         } else {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Riepilogo non ancora generato").font(.headline).foregroundStyle(AppColor.fg)
+                Text("Riepilogo non ancora generato").appFont(.headline).foregroundStyle(AppColor.fg)
                 if let err = analysis.errors[session.id] {
-                    Text(err).font(.callout).foregroundStyle(AppColor.warn)
+                    Text(err).appFont(.callout).foregroundStyle(AppColor.warn)
                 }
                 Button("Genera adesso") {
                     Task { await analysis.analyze(session) }
@@ -105,7 +105,7 @@ struct SessionDetailView: View {
             .padding(.top, 8)
         } label: {
             Label(list.count == 1 ? "1 correzione" : "\(list.count) correzioni", systemImage: "pencil.and.outline")
-                .font(.callout)
+                .appFont(.callout)
                 .foregroundStyle(AppColor.warn)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

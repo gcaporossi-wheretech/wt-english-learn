@@ -64,13 +64,32 @@ Avvio: `EnglishTutorApp` mostra `OnboardingView` come `fullScreenCover` finché 
 
 Il colore non è mai l'unico segnale: ogni punteggio ha numero, e ogni stato ha icona e testo. Le correzioni didattiche usano `warn`; `bad` solo per errori di sistema e registrazione.
 
-### Tipografia (solo stili di sistema, Dynamic Type fino ad `accessibility3`)
+### Tipografia e densità (scala compatta, ENGL-22)
 
-`largeTitle` titoli schermata; `title2.bold` numeri grandi (livello CEFR, punteggio); `headline` titoli card; `body` trascritto e correzioni; `callout` stato della conversazione; `footnote.monospacedDigit()` metriche; `caption` fonti e date. Le frasi inglesi della didattica usano `body` con `.environment(\.locale, Locale(identifier: "en"))` perché VoiceOver le legga con voce inglese (vedi 9).
+Usata sul solo iPhone, in verticale. La scala è definita in un posto solo, `UI/Theme/Theme.swift` (`AppText`, `AppMetric`), e si applica con `.appFont(.stile)`. I nomi ricalcano gli stili di sistema, le dimensioni sono più piccole e scalano con Dynamic Type (`@ScaledMetric` relativo allo stile omonimo).
+
+| Stile | Prima (pt) | Ora (pt) | Uso |
+|---|---|---|---|
+| `largeTitle` | 34 | 24 | titolo dentro una schermata (Riepilogo, onboarding) |
+| `title` / `title2` / `title3` | 28 / 22 / 20 | 21 / 18 / 17 | numeri grandi, consegna dell'esercizio (`title3`) |
+| `headline` | 17 semibold | 15 semibold | titoli di card e righe |
+| `body` | 17 | 15 | testo corrente |
+| `transcript` | 17 | 14 | fumetti del trascritto |
+| `callout` | 16 | 14 | stato, testo di card |
+| `subheadline` / `footnote` | 15 / 13 | 13 / 13 | secondario, metriche |
+| `caption` / `caption2` | 12 / 11 | 12 / 11 | date, fonti, riga dei punteggi |
+
+Misure (`AppMetric`): margine schermo 16, padding card 12 (era 16), spazio tra sezioni 16 (era 24), pulsanti 48 (era 60) e 44 nella versione `compact` usata in conversazione, esercizio e test, indicatore vocale 56 (era 120 e 100), `ScoreRing` 60 (era 72), raggio dei pulsanti 12.
+
+I titoli delle schede (Parla, Esercizi, Sessioni, Progressi) sono in linea (`.inline`), non "large title": recuperano circa 50 pt.
+
+**Tetto a Dynamic Type.** `capDynamicType()` (`.dynamicTypeSize(...DynamicTypeSize.xLarge)`) è applicato alle radici: `RootTabView`, `CoverHost`, `TopicPickerView` e `WeakWordsSheet`; gli altri sheet lo ereditano. Motivo: con impostazioni di sistema molto grandi il trascritto, i punteggi e i pulsanti occupavano l'intero schermo (verificato su una schermata reale) e il messaggio del tutor scorreva fuori vista. Fino a `xLarge` il testo cresce di circa il 12%; oltre non cresce più. Con il tetto `AdaptiveStack` (passa in verticale da `accessibility1`) non scatta mai: i pulsanti della conversazione sono comunque sempre affiancati.
+
+Altre scelte: le frasi inglesi usano `.englishText()` come prima; niente testo d'intestazione con `lineLimit(1)` (a capo o `minimumScaleFactor`); le schermate a tutto schermo con contenuto variabile (errori, introduzione di sezione del test) sono scorrevoli e non più `Spacer` centrati, che a testo lungo spingevano il titolo sotto la barra di stato. Scelta dell'argomento: campo di testo e pulsante su una riga, quattro temi in righe compatte (titolo completo, area, una riga di riassunto); il tasto a destra apre riassunto completo e frase d'apertura.
 
 ### Spaziature e forme
 
-Griglia da 4 pt: 8 tra elementi correlati, 16 margine schermo e padding card, 24 tra sezioni. Raggio 12 per card e fumetti, 16 per le card grandi, capsule per chip e badge. Bersaglio minimo 44x44 pt (60x60 per i controlli della conversazione). Card: `surface`, nessuna ombra, bordo `Color.primary.opacity(0.08)`.
+Griglia da 4 pt: 8 tra elementi correlati, 16 margine schermo, 12 padding card, 16 tra sezioni (vedi la scala compatta sopra). Raggio 12 per card e fumetti, 16 per le card grandi, capsule per chip e badge. Bersaglio minimo 44x44 pt (anche per i controlli della conversazione). Card: `surface`, nessuna ombra, bordo `Color.primary.opacity(0.08)`.
 
 ### Icone SF Symbols
 
@@ -99,7 +118,7 @@ Griglia da 4 pt: 8 tra elementi correlati, 16 margine schermo e padding card, 24
 | Componente | Parametri | Note |
 |---|---|---|
 | `VoiceStateIndicator` | `state: ConversationEngine.State`, `size` | Cerchio con simbolo e animazione per stato; vedi 5 |
-| `BigActionButton` | `title`, `systemImage`, `role`, `action` | Altezza 60, larghezza piena, `accent`; stile primario/secondario |
+| `BigActionButton` | `title`, `systemImage`, `kind`, `compact`, `action` | Altezza 48 (44 con `compact`), larghezza piena, `accent`; stile primario/secondario/distruttivo |
 | `TurnBubble` | `turn: Turn`, `showPronunciation: Bool`, `corrections: [Correction]` | Fumetto con parole deboli sottolineate |
 | `PronunciationStrip` | `summary: PronunciationSummary`, `compact: Bool` | 3-4 `ScoreChip` + parole da curare |
 | `PhonemeChip` | `ipa: String`, `score: Int?` | Capsula "/θ/ 52" |
@@ -193,11 +212,13 @@ Gli esercizi sono brevi (2-4 minuti, 5-8 prompt), a voce, senza leggere: il tuto
 
 Scopo: parlare senza guardare lo schermo; lo schermo conferma ciò che accade. Struttura verticale, `fullScreenCover`, nessuna tab bar.
 
-1. **Barra alta**: a sinistra argomento (`footnote`, es. "Libera" o titolo del tema, 1 riga), a destra timer "03:42" (`monospacedDigit`).
-2. **Trascritto** (`ScrollView` con `TurnBubble`, scroll automatico all'ultimo turno, riga "live" per `partialText` in corsivo e `fgMuted`).
-3. **`PronunciationStrip`** compatto dell'ultimo turno utente (`engine.lastPronunciation`): tre `ScoreChip` (Pronuncia, Fluenza, Prosodia) e fino a 3 parole da curare con `PhonemeChip`. Resta visibile fino al turno utente successivo. Nel fumetto dell'utente le parole con `accuracy < 80` sono sottolineate ondulate `warn` (come nella PWA).
-4. **`VoiceStateIndicator`** (centro-basso, 120 pt) con etichetta `callout` sotto.
-5. **Controlli** (riga di due pulsanti 60 pt): "Pausa" (`pause.fill`) e "Termina" (`flag.checkered`).
+1. **Barra alta**: argomento a sinistra (`footnote`, fino a 3 righe: va a capo, non si taglia), timer "03:42" a destra (`monospacedDigit`).
+2. **Trascritto** (`ScrollView` con `TurnBubble`, `transcript` 14 pt), che prende tutto lo spazio residuo (priorità di layout maggiore). Scorrimento automatico: se l'ultimo messaggio è del tutor si scorre all'**inizio** di quel messaggio (così si legge per intero mentre parla; se è più lungo dello spazio si scorre a mano), se parla l'utente si segue il testo parziale (riga "live", corsivo, `fgMuted`). Si può sempre rileggere fino al primo messaggio.
+3. **`PronunciationLine`** sotto il trascritto: una riga sola, "Pronuncia 83 · Acc. 93 · Flu. 98 · Pros. 75" in `caption`, colore solo sul numero, e una riga "Da curare: parola, parola" (al massimo due). Il tocco apre `WeakWordsSheet` con il dettaglio. Resta fino al turno utente successivo. Nel fumetto dell'utente le parole con `accuracy < 80` restano evidenziate.
+4. **Stato**: `VoiceStateIndicator` da 56 pt a sinistra; a destra l'etichetta (`callout` semibold, es. "Il tutor parla") e, nei primi 3 turni, una riga `caption` "Puoi interromperlo parlando". Nessun troncamento.
+5. **Controlli**: una riga di due pulsanti da 44 pt affiancati ("Pausa" / "Riprendi" e "Termina"), a qualsiasi dimensione di testo.
+
+Esercizio e test usano gli stessi componenti: indicatore 56 pt accanto all'etichetta, pulsanti `compact` in una riga (Pausa, Salta, Esci), consegna in `title3`.
 
 ### Stati
 
@@ -312,7 +333,7 @@ L'URL del proxy resta una configurazione di build (`PROXY_BASE_URL`). Se serve c
 ## 9. Accessibilità
 
 - **VoiceOver**: ogni `ScoreRing` ha `accessibilityLabel("Pronuncia")` e `accessibilityValue("72 su 100, da migliorare")`; ogni `CEFRBadge` "Livello B2 più". La `CorrectionCard` è un unico elemento: "Hai detto: <originale>. Meglio: <corretta>. <Categoria>. <spiegazione>." I contenuti inglesi hanno `.accessibilityLanguage("en-US")`. In `ConversationView` il cambio di stato è annunciato con `AccessibilityNotification.Announcement` ("Ti ascolto", "Il tutor sta pensando", "Il tutor parla"); il trascritto non rilegge i nuovi turni da solo (il tutor parla già: due voci insieme sono inutili). Ordine di lettura: stato, trascritto, controlli. Le parole sottolineate sono incluse in `accessibilityLabel` del turno ("parole da curare: ...").
-- **Dynamic Type**: solo stili di sistema; layout che passano in verticale con `ViewThatFits`/`dynamicTypeSize >= .accessibility1`; griglia livelli (7.4) da 2 a 1 colonna; `ScoreChip` in `HStack` -> `VStack`. Niente testo troncato nei pulsanti: `lineLimit(nil)`.
+- **Dynamic Type**: scala compatta con `@ScaledMetric` e tetto a `xLarge` (vedi 3, Tipografia); `AdaptiveStack` resta per un eventuale tetto più alto; griglia livelli (7.4) da 2 a 1 colonna; `ScoreChip` in `HStack` -> `VStack`. Niente testo troncato nei pulsanti: `lineLimit(nil)`.
 - **Riduci movimento** (`accessibilityReduceMotion`): niente pulsazione né onde, solo cambio di simbolo; il grafico non anima l'ingresso. **Differenzia senza colore**: ogni stato ha simbolo e testo (già previsto). **Aumenta contrasto**: bordi card a `fg` al 30%.
 - **Controllo vocale / Voice Control**: etichette dei pulsanti identiche al testo visibile ("Termina", "Pausa", "Riprendi").
 - **Aptico** (`sensoryFeedback`): `.impact(.soft)` ingresso in ascolto, `.impact(.light)` barge-in, `.impact(.medium)` pausa/ripresa, `.success` esito corretto in esercizio e riepilogo pronto, `.warning` correzione in esercizio, `.error` errore di sistema. Mai durante il test, tranne l'avvio ascolto. Disattivabile da Impostazioni **[NUOVO: `Toggle` "Feedback tattile"]**.

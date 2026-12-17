@@ -23,8 +23,11 @@ final class ConversationEngine {
     private(set) var lastPronunciation: PronunciationSummary?
     private(set) var session: TutorSession?
     private(set) var latenciesMs: [Int] = []
-    /// Livello del microfono 0-1 (approssimato dall'attività di riconoscimento: pulsa mentre parli).
+    /// Livello reale del microfono 0-1, aggiornato una decina di volte al secondo. Senza cancello (cuffie,
+    /// sensibilità alta, ripiego) è approssimato dall'attività di riconoscimento: pulsa mentre parli.
     private(set) var inputLevel: Double = 0
+    /// Cancello del microfono aperto (sta passando voce). Senza cancello vale sempre true: tutto passa.
+    private(set) var isGateOpen = true
     private(set) var wrapUpState: WrapUpState = .none
     /// Ultima sessione chiusa (per aprire il riepilogo): impostata da `stop()`.
     private(set) var lastEndedSession: TutorSession?
@@ -49,10 +52,17 @@ final class ConversationEngine {
     private init() {
         recognizer.onPartial = { [weak self] text in
             guard let self else { return }
+            // Mentre il tutor parla un parziale non ancora accettato come barge-in è rumore o eco: si scarta.
+            if state == .speaking { return }
             partialText = text
-            if state == .listening { inputLevel = 1 }
+            if state == .listening, recognizer.liveInput == nil { inputLevel = 1 }
         }
-        recognizer.onSpeechStarted = { [weak self] in self?.userStartedSpeaking() }
+        recognizer.onSpeechStarted = { [weak self] text in self?.userStartedSpeaking(partial: text) }
+        recognizer.onFatal = { [weak self] error in
+            guard let self else { return }
+            stop()
+            setError(ProxyError.from(error))
+        }
         recognizer.onTurn = { [weak self] turn in self?.userFinished(turn) }
         // Telefonata, Siri: pausa automatica. Non riparte da sola.
         interruptionObserver = NotificationCenter.default.addObserver(
@@ -205,6 +215,7 @@ final class ConversationEngine {
         finalizeSession()
         partialText = ""
         inputLevel = 0
+        isGateOpen = true
         state = .idle
     }
 
@@ -223,6 +234,7 @@ final class ConversationEngine {
         }
         partialText = ""
         inputLevel = 0
+        isGateOpen = true
         state = .idle
     }
 
@@ -275,6 +287,7 @@ final class ConversationEngine {
         recognizer.stop()
         partialText = ""
         inputLevel = 0
+        isGateOpen = true
         state = .paused
     }
 
@@ -309,13 +322,22 @@ final class ConversationEngine {
 
     // MARK: - Turni
 
-    private func userStartedSpeaking() {
+    private func userStartedSpeaking(partial: String) {
         // Barge-in: se parli mentre il tutor parla, il tutor si ferma e ti ascolta.
-        if state == .speaking {
-            player.stop()
-            replyTask?.cancel()
-            state = .listening
+        guard state == .speaking else { return }
+        // Con l'altoparlante del telefono un rumore o l'eco residua non devono zittire il tutor: servono
+        // almeno due parole e, se c'è il cancello, il cancello aperto senza interruzioni per ~400 ms.
+        // Con le cuffie resta com'è: basta qualunque parziale.
+        if AudioSessionManager.currentRouteKind() == .builtInSpeaker {
+            let words: Int = partial.split(whereSeparator: { $0.isWhitespace }).count
+            guard words >= MicGateTuning.bargeInMinWords else { return }
+            if let live = recognizer.liveInput {
+                guard live.isOpen, live.openSeconds >= MicGateTuning.bargeInMinOpenSeconds else { return }
+            }
         }
+        player.stop()
+        replyTask?.cancel()
+        state = .listening
     }
 
     private func userFinished(_ turn: SpeechRecognizerService.Turn) {
@@ -422,7 +444,15 @@ final class ConversationEngine {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(80))
                 guard let self else { return }
-                if inputLevel > 0 { inputLevel = max(0, inputLevel - 0.12) }
+                recognizer.setTutorSpeaking(state == .speaking)
+                if let live = recognizer.liveInput {
+                    // Livello reale dal cancello: sale subito, scende con un po' di inerzia.
+                    inputLevel = live.level > inputLevel ? live.level : inputLevel * 0.6 + live.level * 0.4
+                    isGateOpen = live.isOpen
+                } else {
+                    isGateOpen = true
+                    if inputLevel > 0 { inputLevel = max(0, inputLevel - 0.12) }
+                }
             }
         }
     }

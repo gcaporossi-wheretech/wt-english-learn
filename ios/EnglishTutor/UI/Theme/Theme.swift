@@ -85,6 +85,83 @@ enum Fmt {
     }
 }
 
+/// Scala tipografica compatta, definita qui e solo qui (docs/ux-ui.md, "Scala tipografica").
+/// I casi hanno i nomi degli stili di sistema, ma le dimensioni sono più piccole e scalano con
+/// Dynamic Type (fino al tetto messo alla radice con `capDynamicType()`).
+enum AppText {
+    case largeTitle, title, title2, title3, headline, body, callout, subheadline, footnote, caption, caption2
+    /// Testo dei fumetti del trascritto.
+    case transcript
+
+    /// Dimensione in punti con il testo di sistema predefinito.
+    var size: CGFloat {
+        switch self {
+        case .largeTitle: return 24
+        case .title: return 21
+        case .title2: return 18
+        case .title3: return 17
+        case .headline: return 15
+        case .body: return 15
+        case .callout: return 14
+        case .subheadline: return 13
+        case .footnote: return 13
+        case .caption: return 12
+        case .caption2: return 11
+        case .transcript: return 14
+        }
+    }
+
+    var weight: Font.Weight {
+        switch self {
+        case .headline: return Font.Weight.semibold
+        default: return Font.Weight.regular
+        }
+    }
+
+    var relativeTo: Font.TextStyle {
+        switch self {
+        case .largeTitle: return Font.TextStyle.largeTitle
+        case .title: return Font.TextStyle.title
+        case .title2: return Font.TextStyle.title2
+        case .title3: return Font.TextStyle.title3
+        case .headline: return Font.TextStyle.headline
+        case .body, .transcript: return Font.TextStyle.body
+        case .callout: return Font.TextStyle.callout
+        case .subheadline: return Font.TextStyle.subheadline
+        case .footnote: return Font.TextStyle.footnote
+        case .caption: return Font.TextStyle.caption
+        case .caption2: return Font.TextStyle.caption2
+        }
+    }
+}
+
+/// Misure comuni (docs/ux-ui.md): margini, padding, altezze.
+enum AppMetric {
+    static let margin: CGFloat = 16
+    static let cardPadding: CGFloat = 12
+    static let sectionSpacing: CGFloat = 16
+    static let buttonHeight: CGFloat = 48
+    static let compactButtonHeight: CGFloat = 44
+    static let voiceIndicator: CGFloat = 56
+}
+
+struct AppFontModifier: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    private let weight: Font.Weight
+    private let monospacedDigit: Bool
+
+    init(style: AppText, weight: Font.Weight?, monospacedDigit: Bool) {
+        self._size = ScaledMetric(wrappedValue: style.size, relativeTo: style.relativeTo)
+        self.weight = weight ?? style.weight
+        self.monospacedDigit = monospacedDigit
+    }
+
+    func body(content: Content) -> some View {
+        let base: Font = Font.system(size: size, weight: weight)
+        return content.font(monospacedDigit ? base.monospacedDigit() : base)
+    }
+}
+
 /// Card del design system: superficie, raggio 12, bordo sottile (più marcato con "Aumenta contrasto").
 struct CardStyle: ViewModifier {
     @Environment(\.colorSchemeContrast) private var contrast
@@ -92,7 +169,7 @@ struct CardStyle: ViewModifier {
     func body(content: Content) -> some View {
         let border: Color = contrast == .increased ? AppColor.fg.opacity(0.3) : Color.primary.opacity(0.08)
         return content
-            .padding(16)
+            .padding(AppMetric.cardPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(AppColor.surface, in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(border, lineWidth: 1))
@@ -101,6 +178,15 @@ struct CardStyle: ViewModifier {
 
 extension View {
     func cardStyle() -> some View { modifier(CardStyle()) }
+
+    /// Font della scala compatta (vedi `AppText`).
+    func appFont(_ style: AppText, weight: Font.Weight? = nil, monospacedDigit: Bool = false) -> some View {
+        modifier(AppFontModifier(style: style, weight: weight, monospacedDigit: monospacedDigit))
+    }
+
+    /// Tetto a Dynamic Type: un'impostazione di sistema molto grande non rompe il layout. Da usare sulle radici
+    /// (schede, cover, sheet).
+    func capDynamicType() -> some View { dynamicTypeSize(...DynamicTypeSize.xLarge) }
 
     /// Frasi inglesi: la voce di VoiceOver le legge in inglese.
     func englishText() -> some View { environment(\.locale, Locale(identifier: "en")) }

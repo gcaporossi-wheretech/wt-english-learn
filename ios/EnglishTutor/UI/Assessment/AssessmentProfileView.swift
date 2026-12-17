@@ -31,7 +31,7 @@ struct AssessmentProfileView: View {
     var body: some View {
         ScrollView {
             if let profile = result.profile {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 16) {
                     header(profile)
                     areasSection(profile)
                     scoresSection
@@ -44,7 +44,7 @@ struct AssessmentProfileView: View {
                 .padding(16)
             } else {
                 Text("Profilo non disponibile.")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
                     .padding(16)
             }
@@ -59,14 +59,14 @@ struct AssessmentProfileView: View {
     private func header(_ profile: AssessmentProfile) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if isFresh {
-                Text("Il tuo profilo").font(.largeTitle.bold()).foregroundStyle(AppColor.fg)
+                Text("Il tuo profilo").appFont(.largeTitle, weight: .bold).foregroundStyle(AppColor.fg)
                     .accessibilityAddTraits(.isHeader)
             }
             HStack(spacing: 12) {
                 CEFRBadge(level: profile.overall.level)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Livello complessivo").font(.headline).foregroundStyle(AppColor.fg)
-                    Text(Fmt.day(result.takenAt)).font(.callout).foregroundStyle(AppColor.fgMuted)
+                    Text("Livello complessivo").appFont(.headline).foregroundStyle(AppColor.fg)
+                    Text(Fmt.day(result.takenAt)).appFont(.callout).foregroundStyle(AppColor.fgMuted)
                 }
             }
         }
@@ -84,7 +84,7 @@ struct AssessmentProfileView: View {
 
     private func areasSection(_ profile: AssessmentProfile) -> some View {
         let items: [AreaItem] = areaItems(profile)
-        let columns: [GridItem] = [GridItem(.adaptive(minimum: 150), spacing: 12)]
+        let columns: [GridItem] = [GridItem(.adaptive(minimum: 140), spacing: 12)]
         return VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "Livelli per area")
             LazyVGrid(columns: columns, spacing: 12) {
@@ -97,7 +97,7 @@ struct AssessmentProfileView: View {
 
     private func areaCell(_ item: AreaItem) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(item.title).font(.callout).foregroundStyle(AppColor.fgMuted)
+            Text(item.title).appFont(.callout).foregroundStyle(AppColor.fgMuted)
             HStack(spacing: 8) {
                 CEFRBadge(level: item.criterion.level, large: false)
                 areaDelta(item)
@@ -145,7 +145,7 @@ struct AssessmentProfileView: View {
     private var scoresSection: some View {
         let items: [RingItem] = ringItems
         if !items.isEmpty {
-            let columns: [GridItem] = [GridItem(.adaptive(minimum: 90), spacing: 12)]
+            let columns: [GridItem] = [GridItem(.adaptive(minimum: 76), spacing: 12)]
             VStack(alignment: .leading, spacing: 12) {
                 SectionHeader(title: "Punteggi")
                 LazyVGrid(columns: columns, spacing: 16) {
@@ -191,7 +191,7 @@ struct AssessmentProfileView: View {
             HStack(spacing: 8) {
                 PhonemeChip(ipa: s.ipa)
                 Text(s.words.joined(separator: ", "))
-                    .font(.body)
+                    .appFont(.body)
                     .foregroundStyle(AppColor.fg)
                     .englishText()
             }
@@ -199,7 +199,7 @@ struct AssessmentProfileView: View {
                 Button {
                     Task { await player.speakOnce(word, client: ProxyClient.current) }
                 } label: {
-                    Label("Ascolta", systemImage: "speaker.wave.2.fill").font(.callout)
+                    Label("Ascolta", systemImage: "speaker.wave.2.fill").appFont(.callout)
                 }
                 .frame(minHeight: 44)
             }
@@ -212,10 +212,10 @@ struct AssessmentProfileView: View {
         return VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Come ti parlerà il tutor")
             Text("Parlerà a velocità \(Self.speedWord(advice.startSpeed)) con lessico \(Self.vocabWord(advice.vocabularyComplexity)).")
-                .font(.body)
+                .appFont(.body)
                 .foregroundStyle(AppColor.fg)
             if let notes = advice.notes, !notes.isEmpty {
-                Text(notes).font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text(notes).appFont(.callout).foregroundStyle(AppColor.fgMuted)
             }
         }
     }
@@ -243,12 +243,12 @@ struct AssessmentProfileView: View {
         VStack(alignment: .leading, spacing: 6) {
             if !profile.reliability.insufficientSections.isEmpty {
                 Text("Alcune parti non erano valutabili: \(profile.reliability.insufficientSections.joined(separator: ", ")).")
-                    .font(.footnote)
+                    .appFont(.footnote)
                     .foregroundStyle(AppColor.fgMuted)
             }
             if let prev = previous, prev.rubricVersion != result.rubricVersion || prev.model != result.model {
                 Text("La valutazione usa una versione diversa: il confronto è indicativo.")
-                    .font(.footnote)
+                    .appFont(.footnote)
                     .foregroundStyle(AppColor.fgMuted)
             }
         }

@@ -6,23 +6,24 @@ struct AssessmentSectionView: View {
     let engine: AssessmentEngine
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 8) {
             Text(engine.stepTitle)
-                .font(.footnote)
+                .appFont(.footnote)
                 .foregroundStyle(AppColor.fgMuted)
                 .multilineTextAlignment(.center)
+                .padding(.horizontal, AppMetric.margin)
             ScrollView {
                 promptArea
                     .padding(.horizontal, 16)
             }
             noticesView
-            VoiceStateIndicator(activity: engine.activity, size: 100)
+            VoiceStateIndicator(activity: engine.activity, size: AppMetric.voiceIndicator)
             Text(activityLabel)
-                .font(.callout)
+                .appFont(.callout)
                 .foregroundStyle(AppColor.fg)
             if engine.activity == .listening && !engine.partialText.isEmpty {
                 Text(engine.partialText)
-                    .font(.callout)
+                    .appFont(.callout)
                     .italic()
                     .foregroundStyle(AppColor.fgMuted)
                     .lineLimit(3)
@@ -30,7 +31,7 @@ struct AssessmentSectionView: View {
             }
             controls
         }
-        .padding(.bottom, 16)
+        .padding(.bottom, 8)
     }
 
     private var activityLabel: String {
@@ -46,10 +47,10 @@ struct AssessmentSectionView: View {
 
     @ViewBuilder
     private var promptArea: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 12) {
             if !engine.instructionText.isEmpty {
                 Text(engine.instructionText)
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
             }
             switch engine.stepKind {
@@ -64,7 +65,7 @@ struct AssessmentSectionView: View {
             default:
                 if !engine.promptText.isEmpty {
                     Text(engine.promptText)
-                        .font(.title2)
+                        .appFont(.title3)
                         .foregroundStyle(AppColor.fg)
                         .englishText()
                 }
@@ -77,7 +78,7 @@ struct AssessmentSectionView: View {
             }
             if let seconds = engine.secondsRemaining, engine.stepKind == .speaking || engine.stepKind == .speakingPrep {
                 Text(engine.stepKind == .speakingPrep ? "Preparati: \(seconds) s" : "Tempo: \(seconds) s")
-                    .font(.title3.monospacedDigit())
+                    .appFont(.title3, monospacedDigit: true)
                     .foregroundStyle(AppColor.accent)
                     .frame(maxWidth: .infinity)
             }
@@ -89,12 +90,12 @@ struct AssessmentSectionView: View {
     private var outlineView: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("You can talk about:")
-                .font(.callout.bold())
+                .appFont(.callout, weight: .bold)
                 .foregroundStyle(AppColor.fg)
                 .englishText()
             ForEach(engine.outline, id: \.self) { (point: String) in
                 Text("• " + point)
-                    .font(.body)
+                    .appFont(.body)
                     .foregroundStyle(AppColor.fg)
                     .englishText()
             }
@@ -110,8 +111,8 @@ struct AssessmentSectionView: View {
                     engine.choose(option.key)
                 } label: {
                     HStack(alignment: .top, spacing: 12) {
-                        Text(option.key).font(.headline).foregroundStyle(AppColor.accent)
-                        Text(option.text).font(.body).foregroundStyle(AppColor.fg).englishText()
+                        Text(option.key).appFont(.headline).foregroundStyle(AppColor.accent)
+                        Text(option.text).appFont(.body).foregroundStyle(AppColor.fg).englishText()
                             .multilineTextAlignment(.leading)
                         Spacer(minLength: 0)
                     }
@@ -129,7 +130,7 @@ struct AssessmentSectionView: View {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(engine.notices, id: \.self) { (note: String) in
                     Label(note, systemImage: "info.circle")
-                        .font(.footnote)
+                        .appFont(.footnote)
                         .foregroundStyle(AppColor.warn)
                 }
             }
@@ -142,24 +143,24 @@ struct AssessmentSectionView: View {
     @ViewBuilder
     private var controls: some View {
         if engine.canReread || engine.canFinish || engine.canSkip || engine.canReplay || engine.canContinue {
-            VStack(spacing: 12) {
+            VStack(spacing: 8) {
                 if engine.canContinue {
-                    BigActionButton(title: "Vai alle domande", systemImage: "arrow.right") { engine.continueToQuestions() }
+                    BigActionButton(title: "Vai alle domande", systemImage: "arrow.right", compact: true) { engine.continueToQuestions() }
                 }
                 if engine.canReplay {
-                    BigActionButton(title: "Riascolta (una volta)", systemImage: "arrow.counterclockwise", kind: .secondary) { engine.replayPassage() }
+                    BigActionButton(title: "Riascolta (una volta)", systemImage: "arrow.counterclockwise", kind: .secondary, compact: true) { engine.replayPassage() }
                 }
                 if engine.canReread {
-                    BigActionButton(title: "Rileggi", systemImage: "arrow.counterclockwise", kind: .secondary) { engine.reread() }
+                    BigActionButton(title: "Rileggi", systemImage: "arrow.counterclockwise", kind: .secondary, compact: true) { engine.reread() }
                 }
                 if engine.canFinish {
-                    BigActionButton(title: "Ho finito", systemImage: "checkmark", kind: .secondary) { engine.finishSpeaking() }
+                    BigActionButton(title: "Ho finito", systemImage: "checkmark", kind: .secondary, compact: true) { engine.finishSpeaking() }
                 }
                 if engine.canSkip {
-                    BigActionButton(title: "Non so", systemImage: "forward.fill", kind: .secondary) { engine.skip() }
+                    BigActionButton(title: "Non so", systemImage: "forward.fill", kind: .secondary, compact: true) { engine.skip() }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, AppMetric.margin)
         }
     }
 }

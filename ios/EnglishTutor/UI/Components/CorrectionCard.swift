@@ -40,7 +40,7 @@ struct CorrectionCard: View {
                     listen()
                 } label: {
                     Label(isSpeaking ? "Riproduzione…" : "Ascolta", systemImage: "speaker.wave.2.fill")
-                        .font(.callout)
+                        .appFont(.callout)
                 }
                 .disabled(isSpeaking)
                 .frame(minHeight: 44)
@@ -55,12 +55,12 @@ struct CorrectionCard: View {
                 CategoryTag(categoryId: categoryId)
                 if let dateText {
                     Spacer()
-                    Text(dateText).font(.caption).foregroundStyle(AppColor.fgMuted)
+                    Text(dateText).appFont(.caption).foregroundStyle(AppColor.fgMuted)
                 }
             }
             if !original.isEmpty {
                 Text(original)
-                    .font(.body)
+                    .appFont(.body)
                     .strikethrough()
                     .foregroundStyle(AppColor.warn)
                     .englishText()
@@ -68,11 +68,11 @@ struct CorrectionCard: View {
             if !corrected.isEmpty {
                 HStack(alignment: .top, spacing: 6) {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(AppColor.good).accessibilityHidden(true)
-                    Text(corrected).font(.body).foregroundStyle(AppColor.good).englishText()
+                    Text(corrected).appFont(.body).foregroundStyle(AppColor.good).englishText()
                 }
             }
             if !explanation.isEmpty {
-                Text(explanation).font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text(explanation).appFont(.callout).foregroundStyle(AppColor.fgMuted)
             }
         }
         .accessibilityElement(children: .ignore)

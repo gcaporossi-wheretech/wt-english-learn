@@ -27,7 +27,7 @@ struct ProgressTabView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 16) {
                     if !network.isOnline {
                         StateBanner(message: "Sei offline: vedi solo i dati salvati.", systemImage: "wifi.exclamationmark")
                     }
@@ -41,6 +41,7 @@ struct ProgressTabView: View {
             }
             .screenBackground()
             .navigationTitle("Progressi")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
@@ -60,13 +61,13 @@ struct ProgressTabView: View {
                 AssessmentProfileView(result: latest, isFresh: false, onPrimary: nil)
             } label: {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Livello attuale").font(.headline).foregroundStyle(AppColor.fg)
+                    Text("Livello attuale").appFont(.headline).foregroundStyle(AppColor.fg)
                     HStack(spacing: 12) {
                         CEFRBadge(level: latest.profile?.overall.level)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Test del \(Fmt.day(latest.takenAt))").font(.callout).foregroundStyle(AppColor.fgMuted)
+                            Text("Test del \(Fmt.day(latest.takenAt))").appFont(.callout).foregroundStyle(AppColor.fgMuted)
                             if completed.count > 1, let start = completed.last?.profile?.overall.level {
-                                Text("Partenza: \(start)").font(.callout).foregroundStyle(AppColor.fgMuted)
+                                Text("Partenza: \(start)").appFont(.callout).foregroundStyle(AppColor.fgMuted)
                             }
                         }
                     }
@@ -76,8 +77,8 @@ struct ProgressTabView: View {
             .buttonStyle(.plain)
         } else {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Non hai ancora un livello misurato").font(.headline).foregroundStyle(AppColor.fg)
-                Text("Fai il test di livello (25 minuti)").font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text("Non hai ancora un livello misurato").appFont(.headline).foregroundStyle(AppColor.fg)
+                Text("Fai il test di livello (25 minuti)").appFont(.callout).foregroundStyle(AppColor.fgMuted)
                 Button("Inizia") { router.openAssessment() }
                     .buttonStyle(.borderedProminent)
                     .tint(AppColor.accent)
@@ -93,7 +94,7 @@ struct ProgressTabView: View {
             let stale: Bool = running.isStale()
             VStack(alignment: .leading, spacing: 8) {
                 Label("Test in corso: sezione \(section) di 4", systemImage: "checklist")
-                    .font(.headline)
+                    .appFont(.headline)
                     .foregroundStyle(AppColor.fg)
                 Button(stale ? "Ricomincia" : "Riprendi") { router.openAssessment(restart: stale) }
                     .buttonStyle(.borderedProminent)
@@ -105,11 +106,11 @@ struct ProgressTabView: View {
                 if days > 0 {
                     Label(days == 1 ? "Prossimo test consigliato tra 1 giorno" : "Prossimo test consigliato tra \(days) giorni",
                           systemImage: "bell.badge.fill")
-                        .font(.callout)
+                        .appFont(.callout)
                         .foregroundStyle(AppColor.fg)
                     if let due = nextTestDate {
                         Text("Data consigliata: \(Fmt.day(due))")
-                            .font(.footnote)
+                            .appFont(.footnote)
                             .foregroundStyle(AppColor.fgMuted)
                     }
                     Button("Fai il test adesso") { router.openAssessment() }
@@ -117,7 +118,7 @@ struct ProgressTabView: View {
                         .tint(AppColor.accent)
                 } else {
                     Label("È ora di rifare il test", systemImage: "bell.badge.fill")
-                        .font(.headline)
+                        .appFont(.headline)
                         .foregroundStyle(AppColor.fg)
                     Button("Inizia") { router.openAssessment() }
                         .buttonStyle(.borderedProminent)
@@ -143,7 +144,7 @@ struct ProgressTabView: View {
             SectionHeader(title: "Punti deboli attivi")
             if activePoints.isEmpty {
                 Text("Nessun punto debole attivo per ora.")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
             }
             ForEach(activePoints, id: \.key) { (p: WeakPoint) in
@@ -158,7 +159,7 @@ struct ProgressTabView: View {
                 WeakPointsView()
             } label: {
                 Label("Vedi il registro", systemImage: "list.bullet")
-                    .font(.callout)
+                    .appFont(.callout)
                     .frame(minHeight: 44)
             }
         }
@@ -175,9 +176,9 @@ struct ProgressTabView: View {
                     } label: {
                         HStack(spacing: 12) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(Fmt.day(r.takenAt)).font(.headline).foregroundStyle(AppColor.fg)
+                                Text(Fmt.day(r.takenAt)).appFont(.headline).foregroundStyle(AppColor.fg)
                                 Text(r.kind == "baseline" ? "Iniziale" : "Periodico")
-                                    .font(.footnote)
+                                    .appFont(.footnote)
                                     .foregroundStyle(AppColor.fgMuted)
                             }
                             Spacer()

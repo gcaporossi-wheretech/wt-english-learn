@@ -26,20 +26,20 @@ struct ExerciseResultView: View {
         if analysis.isRunning(session) {
             centered {
                 ProgressView()
-                Text("Calcolo l'esito…").font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text("Calcolo l'esito…").appFont(.callout).foregroundStyle(AppColor.fgMuted)
             }
         } else if session.analysisState == .done, let review = session.review {
             resultView(review.exerciseResult, review: review)
         } else if session.analysisState == .tooShort {
             centered {
                 Text("Esercizio troppo breve per calcolare l'esito.")
-                    .font(.headline)
+                    .appFont(.headline)
                     .multilineTextAlignment(.center)
             }
         } else if session.analysisState == .failed || analysis.errors[session.id] != nil {
             centered {
                 Text(analysis.errors[session.id] ?? "Non sono riuscito a calcolare l'esito.")
-                    .font(.headline)
+                    .appFont(.headline)
                     .multilineTextAlignment(.center)
                 BigActionButton(title: "Riprova", systemImage: "arrow.clockwise") {
                     Task { await analysis.analyze(session) }
@@ -48,7 +48,7 @@ struct ExerciseResultView: View {
         } else {
             centered {
                 ProgressView()
-                Text("Calcolo l'esito…").font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text("Calcolo l'esito…").appFont(.callout).foregroundStyle(AppColor.fgMuted)
             }
         }
     }
@@ -66,12 +66,12 @@ struct ExerciseResultView: View {
         let isRepeat: Bool = (proposal?.exerciseType ?? "").contains("repeat")
         let scores: PronScores? = isRepeat ? SessionStats.average(of: session) : nil
         return ScrollView {
-            VStack(spacing: 20) {
-                Text("Esercizio concluso").font(.largeTitle.bold()).foregroundStyle(AppColor.fg)
+            VStack(spacing: 12) {
+                Text("Esercizio concluso").appFont(.largeTitle, weight: .bold).foregroundStyle(AppColor.fg)
                     .accessibilityAddTraits(.isHeader)
                 if result.itemsAttempted > 0 {
                     Text("\(result.firstAttemptCorrect) su \(result.itemsAttempted) corrette")
-                        .font(.title2.bold())
+                        .appFont(.title2, weight: .bold)
                         .foregroundStyle(AppColor.accent)
                     VStack(alignment: .leading, spacing: 6) {
                         detailLine(symbol: "checkmark.circle.fill", color: AppColor.good,
@@ -83,7 +83,7 @@ struct ExerciseResultView: View {
                     }
                     .cardStyle()
                 } else {
-                    Text("Nessuna risposta valutata.").font(.callout).foregroundStyle(AppColor.fgMuted)
+                    Text("Nessuna risposta valutata.").appFont(.callout).foregroundStyle(AppColor.fgMuted)
                 }
                 if let scores { ScoreRing(value: scores.overall, label: "Pronuncia") }
                 if let onRepeat {
@@ -145,7 +145,7 @@ struct ExerciseResultView: View {
 
     private func detailLine(symbol: String, color: Color, text: String) -> some View {
         Label {
-            Text(text).font(.callout).foregroundStyle(AppColor.fg)
+            Text(text).appFont(.callout).foregroundStyle(AppColor.fg)
         } icon: {
             Image(systemName: symbol).foregroundStyle(color)
         }

@@ -14,7 +14,7 @@ struct OnboardingView: View {
     private let totalSteps = 4
 
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 16) {
             StepIndicator(current: step, total: totalSteps)
                 .padding(.top, 16)
             ScrollView {
@@ -43,15 +43,15 @@ struct OnboardingView: View {
     private var welcomeStep: some View {
         VStack(alignment: .leading, spacing: 16) {
             Image(systemName: "bubble.left.and.bubble.right.fill")
-                .font(.system(size: 56))
+                .font(.system(size: 44))
                 .foregroundStyle(AppColor.accent)
                 .accessibilityHidden(true)
             Text("Il tuo tutor di inglese")
-                .font(.largeTitle.bold())
+                .appFont(.largeTitle, weight: .bold)
                 .foregroundStyle(AppColor.fg)
                 .accessibilityAddTraits(.isHeader)
             Text("Parli, il tutor ti risponde e ti corregge. Alla fine di ogni sessione vedi cosa migliorare.")
-                .font(.body)
+                .appFont(.body)
                 .foregroundStyle(AppColor.fg)
         }
     }
@@ -59,17 +59,17 @@ struct OnboardingView: View {
     private var accessStep: some View {
         let host: String = AppConfig.proxyBaseURL.host ?? AppConfig.proxyBaseURL.absoluteString
         return VStack(alignment: .leading, spacing: 16) {
-            Text("Accesso").font(.largeTitle.bold()).foregroundStyle(AppColor.fg)
+            Text("Accesso").appFont(.largeTitle, weight: .bold).foregroundStyle(AppColor.fg)
                 .accessibilityAddTraits(.isHeader)
             SecureField("Token di accesso", text: $token)
                 .textContentType(.password)
                 .padding(12)
                 .background(AppColor.surface, in: RoundedRectangle(cornerRadius: 12))
             LabeledContent("Server", value: host)
-                .font(.callout)
+                .appFont(.callout)
             if let verifyError {
                 Label(verifyError, systemImage: "exclamationmark.triangle.fill")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.bad)
             }
         }
@@ -78,17 +78,17 @@ struct OnboardingView: View {
     private var microphoneStep: some View {
         VStack(alignment: .leading, spacing: 16) {
             Image(systemName: micDenied ? "mic.slash.fill" : "mic.fill")
-                .font(.system(size: 56))
+                .font(.system(size: 44))
                 .foregroundStyle(micDenied ? AppColor.bad : AppColor.accent)
                 .accessibilityHidden(true)
-            Text("Microfono").font(.largeTitle.bold()).foregroundStyle(AppColor.fg)
+            Text("Microfono").appFont(.largeTitle, weight: .bold).foregroundStyle(AppColor.fg)
                 .accessibilityAddTraits(.isHeader)
             Text("Per conversare serve il microfono. L'audio viene riconosciuto da Azure Speech e non viene conservato dal server.")
-                .font(.body)
+                .appFont(.body)
                 .foregroundStyle(AppColor.fg)
             if micDenied {
                 Text("Il microfono è disattivato. Senza non posso ascoltarti.")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.bad)
                 Button("Apri Impostazioni di iOS") { openSystemSettings() }
                     .frame(minHeight: 44)
@@ -99,15 +99,15 @@ struct OnboardingView: View {
     private var testStep: some View {
         VStack(alignment: .leading, spacing: 16) {
             Image(systemName: "checklist")
-                .font(.system(size: 56))
+                .font(.system(size: 44))
                 .foregroundStyle(AppColor.accent)
                 .accessibilityHidden(true)
             Text("Facciamo il test di livello")
-                .font(.largeTitle.bold())
+                .appFont(.largeTitle, weight: .bold)
                 .foregroundStyle(AppColor.fg)
                 .accessibilityAddTraits(.isHeader)
             Text("Dura circa 25 minuti e puoi interromperlo e riprenderlo per sezione. Serve a tarare il tutor sul tuo livello.")
-                .font(.body)
+                .appFont(.body)
                 .foregroundStyle(AppColor.fg)
         }
     }

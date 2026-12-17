@@ -29,6 +29,8 @@ final class UtteranceCapture {
     var onPartial: ((String) -> Void)?
 
     private var recognizer: SPXSpeechRecognizer?
+    /// Cancello di livello sul microfono (altoparlante del telefono); nil con cuffie, `high` o ripiego.
+    private var gate: MicrophoneGate?
     private var config: Config?
     private var texts: [String] = []
     private var segments: [[String: Any]] = []
@@ -98,7 +100,27 @@ final class UtteranceCapture {
         speechConfig.outputFormat = .detailed
         speechConfig.setPropertyTo(String(config.segmentationSilenceMs), by: .speechSegmentationSilenceTimeoutMs)
 
-        let audioConfig = SPXAudioConfiguration()
+        // Come nella conversazione: con l'altoparlante del telefono passa dal cancello; se non parte o
+        // l'avvio fallisce, ripiego sul microfono aperto dall'SDK. Un guasto a registrazione avviata
+        // (engine fermato) qui non si riavvia: la risposta resta vuota e il test la tratta come tale.
+        if MicrophoneGate.isWanted(),
+           let started = MicrophoneGate.start(sensitivity: AppSettings.micSensitivity, onFailure: { @Sendable kind in
+               UITestOptions.log("cancello test di livello guasto: " + String(describing: kind))
+           }) {
+            do {
+                self.recognizer = try beginRecognition(speechConfig, audioConfig: started.audioConfig, config: config, gen)
+                self.gate = started.gate
+                return
+            } catch {
+                started.gate.stop()
+                UITestOptions.log("test di livello: cancello ERRORE, ripiego: " + String(describing: error))
+            }
+        }
+        self.recognizer = try beginRecognition(speechConfig, audioConfig: SPXAudioConfiguration(), config: config, gen)
+    }
+
+    private func beginRecognition(_ speechConfig: SPXSpeechConfiguration, audioConfig: SPXAudioConfiguration,
+                                  config: Config, _ gen: Int) throws -> SPXSpeechRecognizer {
         let recognizer = try SPXSpeechRecognizer(speechConfiguration: speechConfig, audioConfiguration: audioConfig)
 
         let pa = try SPXPronunciationAssessmentConfiguration(
@@ -123,7 +145,7 @@ final class UtteranceCapture {
             Task { @MainActor [weak self] in self?.handleRecognized(text, json: json, gen) }
         }
         try recognizer.startContinuousRecognition()
-        self.recognizer = recognizer
+        return recognizer
     }
 
     private func teardown() {
@@ -133,6 +155,8 @@ final class UtteranceCapture {
         generation += 1
         try? recognizer?.stopContinuousRecognition()
         recognizer = nil
+        gate?.stop()
+        gate = nil
     }
 
     private func handlePartial(_ text: String, _ gen: Int) {

@@ -93,6 +93,26 @@ jobs:
             shot 09-esercizio -uiTestSkipOnboarding -uiTestSampleData -uiTestToken "$APP_TOKEN" -uiTestAutoExercise
             sleep 20
             xcrun simctl io "$UDID" screenshot shots/09b-esercizio-dopo.png
+            # Test di livello: ogni sezione sulla forma vera scaricata dal proxy.
+            shot 10-test-intro -uiTestSkipOnboarding -uiTestToken "$APP_TOKEN" -uiTestAutoAssessment intro
+            shot 11-test-lettura -uiTestSkipOnboarding -uiTestToken "$APP_TOKEN" -uiTestAutoAssessment reading
+            sleep 8
+            xcrun simctl io "$UDID" screenshot shots/11b-test-lettura.png
+            shot 12-test-parlato -uiTestSkipOnboarding -uiTestToken "$APP_TOKEN" -uiTestAutoAssessment speaking
+            sleep 8
+            xcrun simctl io "$UDID" screenshot shots/12b-test-parlato.png
+            shot 13-test-grammatica -uiTestSkipOnboarding -uiTestToken "$APP_TOKEN" -uiTestAutoAssessment grammar
+            sleep 8
+            xcrun simctl io "$UDID" screenshot shots/13b-test-grammatica.png
+            # Ascolto: brano lento ascoltato due volte (riascolto simulato), poi la prima domanda.
+            shot 14-test-ascolto -uiTestSkipOnboarding -uiTestToken "$APP_TOKEN" -uiTestAutoAssessment listening
+            for i in $(seq 1 30); do
+              grep -q "prima domanda chiusa visibile" shots/14-test-ascolto.out 2>/dev/null && break
+              [ "$i" = 8 ] && xcrun simctl io "$UDID" screenshot shots/14b-test-ascolto-scelta.png
+              sleep 8
+            done
+            sleep 3
+            xcrun simctl io "$UDID" screenshot shots/14c-test-ascolto-domanda.png
           fi
           xcrun simctl spawn "$UDID" log show --last 12m --predicate 'process == "EnglishTutor"' --style compact > shots/app.log 2>&1 || true
           # Il token non deve restare negli artifact.

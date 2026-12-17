@@ -28,3 +28,6 @@ Pods/
 # OS
 .DS_Store
 Thumbs.db
+
+# Worktree e impostazioni locali di Claude Code
+.claude/

@@ -46,7 +46,7 @@ struct SessionSummaryView: View {
             Spacer()
             ProgressView()
             Text("Sto analizzando la sessione… di solito 10-20 secondi")
-                .font(.callout)
+                .appFont(.callout)
                 .foregroundStyle(AppColor.fgMuted)
                 .multilineTextAlignment(.center)
             BigActionButton(title: "Chiudi, lo guarderò dopo", systemImage: "xmark", kind: .secondary) { close() }
@@ -59,15 +59,15 @@ struct SessionSummaryView: View {
         VStack(spacing: 16) {
             Spacer()
             Image(systemName: retry ? "exclamationmark.triangle.fill" : "clock")
-                .font(.largeTitle)
+                .appFont(.largeTitle)
                 .foregroundStyle(retry ? AppColor.bad : AppColor.fgMuted)
                 .accessibilityHidden(true)
             Text(text)
-                .font(.headline)
+                .appFont(.headline)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(AppColor.fg)
             if retry {
-                Text("Il trascritto resta salvato.").font(.callout).foregroundStyle(AppColor.fgMuted)
+                Text("Il trascritto resta salvato.").appFont(.callout).foregroundStyle(AppColor.fgMuted)
                 BigActionButton(title: "Riprova", systemImage: "arrow.clockwise") {
                     Task { await analysis.analyze(session) }
                 }
@@ -96,7 +96,7 @@ private struct SummaryContent: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 16) {
                 header
                 pronunciationSection
                 correctionsSection
@@ -114,16 +114,16 @@ private struct SummaryContent: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
             if asCover {
-                Text("Riepilogo").font(.largeTitle.bold()).foregroundStyle(AppColor.fg)
+                Text("Riepilogo").appFont(.largeTitle, weight: .bold).foregroundStyle(AppColor.fg)
                     .accessibilityAddTraits(.isHeader)
             }
             let topic: String = session.topicTitle ?? "Chiacchierata libera"
             Text("\(Fmt.dayTime(session.startedAt)) · \(Fmt.duration(session.duration)) · \(topic)")
-                .font(.callout)
+                .appFont(.callout)
                 .foregroundStyle(AppColor.fgMuted)
             if !review.summary.overallComment.isEmpty {
                 Text(review.summary.overallComment)
-                    .font(.body)
+                    .appFont(.body)
                     .foregroundStyle(AppColor.fg)
                     .padding(.top, 4)
             }
@@ -180,7 +180,7 @@ private struct SummaryContent: View {
             let change: AssessmentAnalytics.Change = abs(diff) < 2 ? .stable : (diff > 0 ? .up(Double(diff)) : .down(Double(diff)))
             HStack(spacing: 8) {
                 Text("Rispetto alle ultime \(prev.count) sessioni:")
-                    .font(.footnote)
+                    .appFont(.footnote)
                     .foregroundStyle(AppColor.fgMuted)
                 DeltaLabel(change: change, isLevel: false)
             }
@@ -247,7 +247,7 @@ private struct SummaryContent: View {
                 SectionHeader(title: "Punti di forza")
                 ForEach(Array(items.enumerated()), id: \.offset) { pair in
                     Label {
-                        Text(pair.element).font(.body).foregroundStyle(AppColor.fg)
+                        Text(pair.element).appFont(.body).foregroundStyle(AppColor.fg)
                     } icon: {
                         Image(systemName: "star.fill").foregroundStyle(AppColor.good)
                     }
@@ -273,7 +273,7 @@ private struct SummaryContent: View {
         let proposal: ExerciseProposal? = WeakPointRegistry.shared.exercise(forKey: "\(item.category)/\(item.pattern)")
         return VStack(alignment: .leading, spacing: 8) {
             Label {
-                Text(item.advice).font(.body).foregroundStyle(AppColor.fg)
+                Text(item.advice).appFont(.body).foregroundStyle(AppColor.fg)
             } icon: {
                 Image(systemName: "arrow.triangle.2.circlepath").foregroundStyle(AppColor.accent)
             }
@@ -294,8 +294,8 @@ private struct SummaryContent: View {
                 SectionHeader(title: "Espressioni da imparare")
                 ForEach(Array(items.enumerated()), id: \.offset) { pair in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(pair.element.expression).font(.body.bold()).foregroundStyle(AppColor.fg).englishText()
-                        Text(pair.element.meaning).font(.callout).foregroundStyle(AppColor.fgMuted)
+                        Text(pair.element.expression).appFont(.body, weight: .bold).foregroundStyle(AppColor.fg).englishText()
+                        Text(pair.element.meaning).appFont(.callout).foregroundStyle(AppColor.fgMuted)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }

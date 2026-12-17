@@ -39,6 +39,7 @@ struct SessionsListView: View {
             }
             .screenBackground()
             .navigationTitle("Sessioni")
+            .navigationBarTitleDisplayMode(.inline)
             .confirmationDialog(
                 "Eliminare la sessione?",
                 isPresented: deleteBinding,
@@ -81,7 +82,7 @@ struct SessionsListView: View {
             if !network.isOnline {
                 Section {
                     Label("Sei offline: vedi solo i dati salvati.", systemImage: "wifi.exclamationmark")
-                        .font(.callout)
+                        .appFont(.callout)
                 }
             }
             ForEach(groups) { (group: MonthGroup) in
@@ -112,15 +113,15 @@ struct SessionRow: View {
     var body: some View {
         let scores: PronScores? = SessionStats.average(of: session)
         VStack(alignment: .leading, spacing: 6) {
-            Text(Fmt.dayTime(session.startedAt)).font(.headline)
-            Text(SessionLabels.title(session)).font(.callout).foregroundStyle(AppColor.fgMuted).lineLimit(2)
+            Text(Fmt.dayTime(session.startedAt)).appFont(.headline)
+            Text(SessionLabels.title(session)).appFont(.callout).foregroundStyle(AppColor.fgMuted).lineLimit(3)
             AdaptiveStack(spacing: 8) {
-                Text(Fmt.duration(session.duration)).font(.footnote).foregroundStyle(AppColor.fgMuted)
+                Text(Fmt.duration(session.duration)).appFont(.footnote).foregroundStyle(AppColor.fgMuted)
                 if let scores { ScoreChip(label: "Pronuncia", value: scores.overall) }
                 statusText
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 2)
     }
 
     @ViewBuilder
@@ -129,12 +130,12 @@ struct SessionRow: View {
         case .done:
             if let review = session.review {
                 let n: Int = review.corrections.count
-                Text(n == 1 ? "1 correzione" : "\(n) correzioni").font(.footnote).foregroundStyle(AppColor.fgMuted)
+                Text(n == 1 ? "1 correzione" : "\(n) correzioni").appFont(.footnote).foregroundStyle(AppColor.fgMuted)
             }
         case .pending:
-            Text("Analisi in attesa").font(.footnote).foregroundStyle(AppColor.fgMuted)
+            Text("Analisi in attesa").appFont(.footnote).foregroundStyle(AppColor.fgMuted)
         case .failed:
-            Text("Analisi non riuscita").font(.footnote).foregroundStyle(AppColor.warn)
+            Text("Analisi non riuscita").appFont(.footnote).foregroundStyle(AppColor.warn)
         case .none, .tooShort:
             EmptyView()
         }

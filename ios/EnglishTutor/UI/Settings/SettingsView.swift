@@ -27,6 +27,8 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.hapticsEnabled) private var haptics = true
     @AppStorage(SettingsKey.initialVoiceSpeed) private var initialSpeed = "auto"
     @AppStorage(SettingsKey.turnPauseMs) private var turnPauseMs = 2500
+    /// "low" | "medium" | "high": la logica sta nel motore, che legge questa chiave.
+    @AppStorage("micSensitivity") private var micSensitivity = "low"
 
     @State private var token = Keychain.get("appToken") ?? ""
     @State private var proxyURL = AppSettings.proxyBaseURLOverride ?? ""
@@ -56,6 +58,7 @@ struct SettingsView: View {
             }
             .navigationTitle("Impostazioni")
             .navigationBarTitleDisplayMode(.inline)
+            .listSectionSpacing(.compact)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Chiudi") { dismiss() }
@@ -85,7 +88,7 @@ struct SettingsView: View {
                 .autocorrectionDisabled()
                 .keyboardType(.URL)
             if let urlError {
-                Text(urlError).font(.footnote).foregroundStyle(AppColor.bad)
+                Text(urlError).appFont(.footnote).foregroundStyle(AppColor.bad)
             }
             LabeledContent("Server", value: currentHost)
             Button("Verifica connessione") { verify() }
@@ -129,14 +132,14 @@ struct SettingsView: View {
 
     private var tutorSection: some View {
         let active: [WeakPoint] = points.filter { $0.status == "active" }
-        return Section("Tutor") {
+        return Section {
             if active.isEmpty {
                 Text("Nessun punto debole attivo: si calcolano dal test di livello e dalle sessioni.")
-                    .font(.footnote)
+                    .appFont(.footnote)
                     .foregroundStyle(AppColor.fgMuted)
             }
             ForEach(active, id: \.key) { (p: WeakPoint) in
-                Text(p.label).font(.callout).englishText()
+                Text(p.label).appFont(.callout).englishText()
             }
             Picker("Velocità iniziale della voce", selection: $initialSpeed) {
                 Text("Automatica (dal test)").tag("auto")
@@ -148,9 +151,18 @@ struct SettingsView: View {
                 Text("Normale (2,5 s)").tag(2500)
                 Text("Lunga (4 s): ho tempo per pensare").tag(4000)
             }
+            Picker("Sensibilità del microfono", selection: $micSensitivity) {
+                Text("Bassa").tag("low")
+                Text("Media").tag("medium")
+                Text("Alta").tag("high")
+            }
             NavigationLink("Gestisci") {
                 WeakPointsView(allowsPractice: false)
             }
+        } header: {
+            Text("Tutor")
+        } footer: {
+            Text("Sensibilità del microfono. Bassa: solo la mia voce vicina (altoparlante, ambienti rumorosi). Media: intermedia. Alta: come prima (cuffie, stanza silenziosa).")
         }
     }
 
@@ -180,7 +192,7 @@ struct SettingsView: View {
                 ShareLink("Condividi l'esportazione", item: exportURL)
             }
             if let exportError {
-                Text(exportError).font(.footnote).foregroundStyle(AppColor.bad)
+                Text(exportError).appFont(.footnote).foregroundStyle(AppColor.bad)
             }
             Button("Elimina tutti i dati", role: .destructive) { showDeleteConfirm = true }
         }

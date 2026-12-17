@@ -60,20 +60,20 @@ struct WeakPointRow: View {
         let trend: Int = WeakPointStats.trend(point)
         VStack(alignment: .leading, spacing: 6) {
             Text(point.label)
-                .font(.headline)
+                .appFont(.headline)
                 .foregroundStyle(AppColor.fg)
                 .englishText()
             AdaptiveStack(spacing: 8) {
                 CategoryTag(categoryId: point.category)
                 Text(recent == 1 ? "1 volta in 30 giorni" : "\(recent) volte in 30 giorni")
-                    .font(.footnote)
+                    .appFont(.footnote)
                     .foregroundStyle(AppColor.fgMuted)
                 Image(systemName: trendSymbol(trend))
                     .foregroundStyle(AppColor.fgMuted)
                     .accessibilityLabel(trendText(trend))
                 if point.status == "active" {
                     Text("Attivo")
-                        .font(.caption.bold())
+                        .appFont(.caption, weight: .bold)
                         .foregroundStyle(AppColor.onAccent)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)

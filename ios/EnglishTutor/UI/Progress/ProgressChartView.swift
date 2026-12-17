@@ -79,7 +79,7 @@ struct ProgressChartView: View {
             }
             if pts.isEmpty {
                 Text("Nessun dato per questa metrica.")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
             } else {
                 chart(pts, baseline: baseline)
@@ -87,7 +87,7 @@ struct ProgressChartView: View {
             }
             if results.count == 1 {
                 Text("Il grafico si riempie dal secondo test.")
-                    .font(.footnote)
+                    .appFont(.footnote)
                     .foregroundStyle(AppColor.fgMuted)
             }
         }
@@ -110,7 +110,7 @@ struct ProgressChartView: View {
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     .foregroundStyle(AppColor.fgMuted)
                     .annotation(position: .top, alignment: .leading) {
-                        Text("Partenza").font(.caption2).foregroundStyle(AppColor.fgMuted)
+                        Text("Partenza").appFont(.caption2).foregroundStyle(AppColor.fgMuted)
                     }
             }
             ForEach(markers, id: \.self) { (d: Date) in
@@ -118,7 +118,7 @@ struct ProgressChartView: View {
                     .lineStyle(StrokeStyle(lineWidth: 1))
                     .foregroundStyle(AppColor.warn.opacity(0.6))
                     .annotation(position: .top, alignment: .leading) {
-                        Text("Rubrica aggiornata").font(.caption2).foregroundStyle(AppColor.warn)
+                        Text("Rubrica aggiornata").appFont(.caption2).foregroundStyle(AppColor.warn)
                     }
             }
         }
@@ -182,7 +182,7 @@ struct ProgressChartView: View {
             let index: Int = pts.firstIndex(where: { $0.id == p.id }) ?? 0
             VStack(alignment: .leading, spacing: 4) {
                 Text("\(Fmt.day(p.date)): \(valueText(p.value))")
-                    .font(.callout.bold())
+                    .appFont(.callout, weight: .bold)
                     .foregroundStyle(AppColor.fg)
                 if let baseline, index > 0, p.current {
                     deltaRow(title: "Rispetto alla partenza:", from: baseline, to: p.value, calibration: calibration)
@@ -192,13 +192,13 @@ struct ProgressChartView: View {
                         deltaRow(title: "Rispetto al test precedente:", from: pts[index - 1].value, to: p.value, calibration: calibration)
                     } else {
                         Text("Il test precedente usava una versione diversa del test: nessun confronto.")
-                            .font(.footnote)
+                            .appFont(.footnote)
                             .foregroundStyle(AppColor.fgMuted)
                     }
                 }
                 if calibration == nil {
                     Text("La soglia di rumore è provvisoria finché non hai fatto due test iniziali: leggi le variazioni come indicative.")
-                        .font(.footnote)
+                        .appFont(.footnote)
                         .foregroundStyle(AppColor.fgMuted)
                 }
             }
@@ -210,7 +210,7 @@ struct ProgressChartView: View {
             metric: metric.rawValue, from: from, to: to, calibration: calibration
         )
         return HStack(spacing: 8) {
-            Text(title).font(.footnote).foregroundStyle(AppColor.fgMuted)
+            Text(title).appFont(.footnote).foregroundStyle(AppColor.fgMuted)
             DeltaLabel(change: change, isLevel: metric.isLevel)
         }
     }

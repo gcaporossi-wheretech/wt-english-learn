@@ -24,12 +24,14 @@ struct RootTabView: View {
                 .tag(AppTab.progress)
         }
         .tint(AppColor.accent)
+        .capDynamicType()
         .environment(router)
         .fullScreenCover(isPresented: coverBinding) {
             CoverHost()
+                .capDynamicType()
                 .environment(router)
         }
-        .sheet(isPresented: $showUITestSettings) { SettingsView() }
+        .sheet(isPresented: $showUITestSettings) { SettingsView().capDynamicType() }
         .onChange(of: notifications.openAssessmentRequested) { _, requested in
             if requested { handleNotificationTap() }
         }

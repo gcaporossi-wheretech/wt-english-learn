@@ -8,7 +8,7 @@ struct ParlaView: View {
     @Query(sort: \WeakPoint.score, order: .reverse) private var points: [WeakPoint]
 
     @State private var showSettings = false
-    @State private var showTopics = false
+    @State private var showTopics = UITestOptions.openTopicPicker
     @State private var pendingTopic: ProxyClient.Topic?
     @State private var hasPendingStart = false
     @State private var snoozeTick = 0
@@ -24,17 +24,18 @@ struct ParlaView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: 12) {
                     banners
                     reminderCard
                     actionButtons
                     exerciseCard
                     lastSessionRow
                 }
-                .padding(16)
+                .padding(AppMetric.margin)
             }
             .screenBackground()
             .navigationTitle("Parla")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
@@ -73,7 +74,7 @@ struct ParlaView: View {
     }
 
     private var actionButtons: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 8) {
             BigActionButton(title: "Chiacchierata libera", systemImage: "text.bubble.fill") {
                 router.startConversation(topic: nil, useDefault: true)
             }
@@ -136,11 +137,11 @@ struct ParlaView: View {
 
     private func reminderBox(title: String, text: String, primary: String, showLater: Bool,
                              action: @escaping () -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             Label(title, systemImage: "bell.badge.fill")
-                .font(.headline)
+                .appFont(.headline)
                 .foregroundStyle(AppColor.fg)
-            Text(text).font(.callout).foregroundStyle(AppColor.fgMuted)
+            Text(text).appFont(.callout).foregroundStyle(AppColor.fgMuted)
             HStack(spacing: 12) {
                 Button(primary, action: action)
                     .buttonStyle(.borderedProminent)
@@ -162,10 +163,10 @@ struct ParlaView: View {
     private var exerciseCard: some View {
         if points.contains(where: { $0.status == "active" }),
            let proposal = WeakPointRegistry.shared.recommendedExercise() {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Esercizio consigliato").font(.headline).foregroundStyle(AppColor.fg)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Esercizio consigliato").appFont(.headline).foregroundStyle(AppColor.fg)
                 Text("\(proposal.categoryTitleIt), \(proposal.minutes) minuti")
-                    .font(.callout)
+                    .appFont(.callout)
                     .foregroundStyle(AppColor.fgMuted)
                 Button("Prova") { router.startExercise(proposal) }
                     .buttonStyle(.borderedProminent)
@@ -183,7 +184,7 @@ struct ParlaView: View {
             } label: {
                 HStack {
                     Text("Ultima sessione: \(Fmt.day(last.startedAt)), \(Fmt.duration(last.duration))")
-                        .font(.callout)
+                        .appFont(.callout)
                         .foregroundStyle(AppColor.fg)
                         .multilineTextAlignment(.leading)
                     Spacer()

@@ -72,8 +72,8 @@ struct AssessmentFlowView: View {
                     .frame(minWidth: 44, minHeight: 44)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        .padding(.horizontal, AppMetric.margin)
+        .padding(.vertical, 4)
     }
 
     private var sectionLabel: String {
@@ -170,17 +170,20 @@ struct AssessmentFlowView: View {
     private func progress(_ text: String) -> some View {
         centered {
             ProgressView()
-            Text(text).font(.callout).foregroundStyle(AppColor.fgMuted).multilineTextAlignment(.center)
+            Text(text).appFont(.callout).foregroundStyle(AppColor.fgMuted).multilineTextAlignment(.center)
         }
     }
 
     private func centered<Inner: View>(@ViewBuilder _ inner: () -> Inner) -> some View {
-        VStack(spacing: 16) {
-            Spacer()
-            inner()
-            Spacer()
+        ScrollView {
+            VStack(spacing: 12) {
+                inner()
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 48)
+            .padding(AppMetric.margin)
         }
-        .padding(16)
+        .scrollBounceBehavior(.basedOnSize)
     }
 
     // MARK: Promemoria
@@ -219,17 +222,23 @@ struct AssessmentSectionIntroView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Spacer()
-            Text("Sezione \(section) di 4 · \(info.title)")
-                .font(.title.bold())
-                .foregroundStyle(AppColor.fg)
-                .accessibilityAddTraits(.isHeader)
-            Text("Circa \(info.minutes) minuti").font(.callout).foregroundStyle(AppColor.fgMuted)
-            Text(text).font(.body).foregroundStyle(AppColor.fg)
-            Spacer()
+        VStack(spacing: 12) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Sezione \(section) di 4 · \(info.title)")
+                        .appFont(.title2, weight: .bold)
+                        .foregroundStyle(AppColor.fg)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Circa \(info.minutes) minuti").appFont(.callout).foregroundStyle(AppColor.fgMuted)
+                    Text(text).appFont(.body).foregroundStyle(AppColor.fg)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 16)
+            }
+            .scrollBounceBehavior(.basedOnSize)
             BigActionButton(title: "Inizio", systemImage: "play.fill", action: onBegin)
         }
-        .padding(16)
+        .padding(.horizontal, AppMetric.margin)
+        .padding(.bottom, 12)
     }
 }

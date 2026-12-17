@@ -63,31 +63,39 @@ struct ConversationView: View {
         case .starting: return "Preparo il microfono…"
         case .listening: return "Ti ascolto"
         case .thinking: return engine.wrapUpState == .speaking ? "Il tutor sta concludendo…" : "Il tutor sta pensando…"
-        case .speaking: return userTurns <= 3 ? "Il tutor parla. Puoi interromperlo parlando." : "Parla il tutor"
+        case .speaking: return "Il tutor parla"
         case .paused: return "In pausa"
         case .error(let message): return message
         }
     }
 
+    /// Riga secondaria, solo nei primi turni.
+    private var stateHint: String? {
+        if engine.state == .speaking && userTurns <= 3 { return "Puoi interromperlo parlando" }
+        return nil
+    }
+
     // MARK: Parti
 
     private var topBar: some View {
-        HStack {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(engine.session?.topicTitle ?? "Libera")
-                .font(.footnote)
+                .appFont(.footnote)
                 .foregroundStyle(AppColor.fgMuted)
-                .lineLimit(1)
-            Spacer()
+                .lineLimit(3)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
             TimelineView(.periodic(from: .now, by: 1.0)) { context in
                 let start: Date = engine.session?.startedAt ?? context.date
                 Text(Fmt.clock(context.date.timeIntervalSince(start)))
-                    .font(.footnote.monospacedDigit())
+                    .appFont(.footnote, monospacedDigit: true)
                     .foregroundStyle(AppColor.fgMuted)
+                    .fixedSize()
             }
             .accessibilityHidden(true)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, AppMetric.margin)
+        .padding(.vertical, 6)
     }
 
     @ViewBuilder
@@ -100,8 +108,7 @@ struct ConversationView: View {
     }
 
     private func errorContent(_ message: String) -> some View {
-        VStack {
-            Spacer()
+        ScrollView {
             ErrorPanel(
                 kind: engine.errorKind,
                 message: message,
@@ -109,61 +116,79 @@ struct ConversationView: View {
                 secondaryTitle: turns.isEmpty ? "Chiudi" : "Termina",
                 onSecondary: { router.endConversation(summarize: true) }
             )
-            Spacer()
+            .padding(.top, 24)
         }
-        .padding(.horizontal, 16)
+        .scrollBounceBehavior(.basedOnSize)
+        .padding(.horizontal, AppMetric.margin)
     }
 
     private var conversationContent: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 8) {
             TranscriptList(turns: turns, partial: engine.state == .listening ? engine.partialText : "")
+                .layoutPriority(1)
             if let p = engine.lastPronunciation {
-                PronunciationStrip(summary: p, compact: true)
-                    .padding(.horizontal, 16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                PronunciationLine(summary: p)
+                    .padding(.horizontal, AppMetric.margin)
             }
-            VoiceStateIndicator(state: engine.state, level: engine.inputLevel, size: 120)
-            Text(stateLabel)
-                .font(.callout)
-                .foregroundStyle(AppColor.fg)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 16)
+            statusRow
             controls
         }
+    }
+
+    /// Indicatore piccolo e stato su due righe al massimo, affiancati.
+    private var statusRow: some View {
+        HStack(spacing: 12) {
+            VoiceStateIndicator(state: engine.state, level: engine.inputLevel, size: AppMetric.voiceIndicator)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(stateLabel)
+                    .appFont(.callout, weight: .semibold)
+                    .foregroundStyle(AppColor.fg)
+                    .multilineTextAlignment(.leading)
+                if let hint = stateHint {
+                    Text(hint)
+                        .appFont(.caption)
+                        .foregroundStyle(AppColor.fgMuted)
+                        .multilineTextAlignment(.leading)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, AppMetric.margin)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
     private var controls: some View {
         if isPreparing {
-            BigActionButton(title: "Annulla", systemImage: "xmark", kind: .secondary) {
+            BigActionButton(title: "Annulla", systemImage: "xmark", kind: .secondary, compact: true) {
                 engine.discardAndStop()
                 router.closeCover()
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 16)
+            .padding(.horizontal, AppMetric.margin)
+            .padding(.bottom, 8)
         } else if isClosed {
-            BigActionButton(title: "Chiudi", systemImage: "xmark", kind: .secondary) {
+            BigActionButton(title: "Chiudi", systemImage: "xmark", kind: .secondary, compact: true) {
                 router.closeCover()
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 16)
+            .padding(.horizontal, AppMetric.margin)
+            .padding(.bottom, 8)
         } else {
-            AdaptiveStack(spacing: 16) {
+            HStack(spacing: 12) {
                 if engine.state == .paused {
-                    BigActionButton(title: "Riprendi", systemImage: "play.fill") {
+                    BigActionButton(title: "Riprendi", systemImage: "play.fill", compact: true) {
                         Task { await engine.resume() }
                     }
                 } else {
-                    BigActionButton(title: "Pausa", systemImage: "pause.fill", kind: .secondary) {
+                    BigActionButton(title: "Pausa", systemImage: "pause.fill", kind: .secondary, compact: true) {
                         engine.pause()
                     }
                 }
-                BigActionButton(title: "Termina", systemImage: "flag.checkered", kind: .destructive) {
+                BigActionButton(title: "Termina", systemImage: "flag.checkered", kind: .destructive, compact: true) {
                     showEndDialog = true
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 16)
+            .padding(.horizontal, AppMetric.margin)
+            .padding(.bottom, 8)
         }
     }
 
@@ -213,7 +238,8 @@ struct ConversationView: View {
     }
 }
 
-/// Trascritto con scorrimento automatico e riga "live" per il testo parziale.
+/// Trascritto: scorre da solo. Se l'ultimo messaggio è del tutor mostra l'INIZIO di quel messaggio (si legge per
+/// intero scorrendo a mano); se parla l'utente segue il testo parziale. Si può sempre rileggere fino al primo.
 struct TranscriptList: View {
     let turns: [Turn]
     let partial: String
@@ -221,30 +247,34 @@ struct TranscriptList: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: 12) {
+                LazyVStack(spacing: 8) {
                     ForEach(turns, id: \.index) { (turn: Turn) in
                         TurnBubble(turn: turn).id(turn.index)
                     }
                     if !partial.isEmpty {
                         Text(partial)
+                            .appFont(.transcript)
                             .italic()
                             .foregroundStyle(AppColor.fgMuted)
                             .frame(maxWidth: .infinity, alignment: .trailing)
                             .id("partial")
                     }
                 }
-                .padding(16)
+                .padding(.horizontal, AppMetric.margin)
+                .padding(.vertical, 8)
             }
-            .onChange(of: turns.count) { _, _ in scrollToEnd(proxy) }
-            .onChange(of: partial) { _, _ in scrollToEnd(proxy) }
+            .onAppear { scrollToCurrent(proxy) }
+            .onChange(of: turns.count) { _, _ in scrollToCurrent(proxy) }
+            .onChange(of: partial) { _, _ in scrollToCurrent(proxy) }
         }
     }
 
-    private func scrollToEnd(_ proxy: ScrollViewProxy) {
+    private func scrollToCurrent(_ proxy: ScrollViewProxy) {
         if !partial.isEmpty {
             proxy.scrollTo("partial", anchor: .bottom)
         } else if let last = turns.last {
-            proxy.scrollTo(last.index, anchor: .bottom)
+            let anchor: UnitPoint = last.role == "assistant" ? UnitPoint.top : UnitPoint.bottom
+            proxy.scrollTo(last.index, anchor: anchor)
         }
     }
 }

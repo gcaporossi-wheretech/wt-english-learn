@@ -15,15 +15,15 @@ struct ErrorPanel: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(systemName: symbolName)
-                .font(.largeTitle)
+                .appFont(.largeTitle)
                 .foregroundStyle(AppColor.bad)
                 .accessibilityHidden(true)
             Text(titleText)
-                .font(.headline)
+                .appFont(.headline)
                 .foregroundStyle(AppColor.fg)
                 .multilineTextAlignment(.center)
             Text(message)
-                .font(.callout)
+                .appFont(.callout)
                 .foregroundStyle(AppColor.fgMuted)
                 .multilineTextAlignment(.center)
             actions
